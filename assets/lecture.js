@@ -21,17 +21,27 @@ document.addEventListener("DOMContentLoaded", function () {
   var hubEmpty = document.getElementById("hubEmpty");
   var hubResetBtn = document.getElementById("hubResetBtn");
   if (hubCourseList && catalog.length) {
-    var courses = [];
+    var categoryOrder = ["数学", "物理", "计算机"];
+    var categories = [];
     catalog.forEach(function (item) {
-      if (item.course && courses.indexOf(item.course) === -1) courses.push(item.course);
+      var cat = item.category || item.course;
+      if (cat && categories.indexOf(cat) === -1) categories.push(cat);
     });
-    var activeCourse = "ALL";
+    categories.sort(function (a, b) {
+      var ia = categoryOrder.indexOf(a);
+      var ib = categoryOrder.indexOf(b);
+      if (ia === -1 && ib === -1) return 0;
+      if (ia === -1) return 1;
+      if (ib === -1) return -1;
+      return ia - ib;
+    });
+    var activeCategory = "ALL";
     var query = "";
     var lastVisit = readLastVisit();
 
     function matchesQuery(item, q) {
       if (!q) return true;
-      var hay = [item.title, item.shortTitle, item.course, item.summary]
+      var hay = [item.title, item.shortTitle, item.category, item.course, item.summary]
         .concat((item.sections || []).map(function (s) { return s.label; }))
         .join(" ")
         .toLowerCase();
@@ -41,8 +51,9 @@ document.addEventListener("DOMContentLoaded", function () {
     function renderHubList() {
       var q = query.trim().toLowerCase();
       var filtered = catalog.filter(function (item) {
-        var okCourse = activeCourse === "ALL" || item.course === activeCourse;
-        return okCourse && matchesQuery(item, q);
+        var cat = item.category || item.course;
+        var okCat = activeCategory === "ALL" || cat === activeCategory;
+        return okCat && matchesQuery(item, q);
       });
       hubCourseList.innerHTML = "";
       if (hubEmpty) hubEmpty.hidden = filtered.length > 0;
@@ -103,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (hubFilterBar) {
-      if (courses.length > 1) {
+      if (categories.length > 1) {
         hubFilterBar.hidden = false;
         hubFilterBar.innerHTML = "";
         var allBtn = document.createElement("button");
@@ -111,19 +122,19 @@ document.addEventListener("DOMContentLoaded", function () {
         allBtn.className = "hub-filter-btn is-active";
         allBtn.textContent = "全部";
         allBtn.addEventListener("click", function () {
-          activeCourse = "ALL";
+          activeCategory = "ALL";
           syncFilterButtons(allBtn);
           renderHubList();
         });
         hubFilterBar.appendChild(allBtn);
 
-        courses.forEach(function (courseName) {
+        categories.forEach(function (catName) {
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "hub-filter-btn";
-          btn.textContent = courseName;
+          btn.textContent = catName;
           btn.addEventListener("click", function () {
-            activeCourse = courseName;
+            activeCategory = catName;
             syncFilterButtons(btn);
             renderHubList();
           });
@@ -160,7 +171,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (hubResetBtn) {
       hubResetBtn.addEventListener("click", function () {
-        activeCourse = "ALL";
+        activeCategory = "ALL";
         query = "";
         if (hubSearchInput) hubSearchInput.value = "";
         if (hubFilterBar) syncFilterButtons(hubFilterBar.querySelector(".hub-filter-btn"));
@@ -195,10 +206,11 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       var titleNode = document.createTextNode(item.shortTitle || item.title);
       a.appendChild(titleNode);
-      if (item.course) {
+      var metaLabel = item.category || item.course;
+      if (metaLabel) {
         var sub = document.createElement("span");
         sub.className = "toc-course-meta";
-        sub.textContent = item.course + (item.date ? " · " + item.date : "");
+        sub.textContent = metaLabel + (item.date ? " · " + item.date : "");
         a.appendChild(sub);
       }
       li.appendChild(a);
@@ -458,7 +470,38 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* 5. Sidenotes collision-free layout */
+  /* 5. Code block copy button (progressive enhancement) */
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    Array.prototype.slice.call(document.querySelectorAll(".lecture-main pre")).forEach(function (pre) {
+      if (pre.parentElement && pre.parentElement.classList.contains("code-block-wrap")) return;
+      var wrap = document.createElement("div");
+      wrap.className = "code-block-wrap";
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "code-copy-btn";
+      btn.textContent = "复制";
+      btn.setAttribute("aria-label", "复制代码");
+      var timer = null;
+      btn.addEventListener("click", function () {
+        var codeEl = pre.querySelector("code");
+        var text = codeEl ? codeEl.textContent : pre.textContent;
+        navigator.clipboard.writeText(text).then(function () {
+          clearTimeout(timer);
+          btn.textContent = "已复制";
+          btn.classList.add("is-copied");
+          timer = setTimeout(function () {
+            btn.textContent = "复制";
+            btn.classList.remove("is-copied");
+          }, 1600);
+        }).catch(function () {});
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  /* 6. Sidenotes collision-free layout */
   var mainEl = document.querySelector(".lecture-main");
   Array.prototype.slice.call(document.querySelectorAll(".sidenote-wrap")).forEach(function (wrap) {
     var btn = wrap.querySelector(".sidenote-toggle");
