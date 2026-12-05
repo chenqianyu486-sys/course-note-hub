@@ -16,23 +16,62 @@
   <div class="hub-shell">
     <main id="hubMain" tabindex="-1">
       <header class="hub-header">
-        <h1 class="hub-title">课程复习笔记</h1>
-        <a class="hub-repo-link" href="https://github.com/chenqianyu486-sys/course-note-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="hub-title-group">
+          <div class="hub-kicker">Course Note Hub</div>
+          <h1 class="hub-title">课程复习笔记</h1>
+        </div>
+        <div class="hub-header-meta">
+          <span class="hub-stat" id="hubStat">1 门课程 · 1 篇</span>
+          <a class="hub-repo-link" href="https://github.com/chenqianyu486-sys/course-note-hub" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
       </header>
 
-      <div class="hub-filter-bar" id="hubFilterBar" aria-label="按课程筛选" hidden></div>
+      <div class="hub-toolbar">
+        <div class="hub-search-wrap">
+          <svg class="hub-search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.8"/>
+            <line x1="10.7" y1="10.7" x2="14" y2="14"/>
+          </svg>
+          <input class="hub-search-input" id="hubSearchInput" type="search" placeholder="检索课程、章节或关键词…" autocomplete="off" aria-label="检索课程或章节">
+          <kbd class="hub-search-kbd" id="hubSearchKbd" aria-hidden="true">/</kbd>
+        </div>
+        <div class="hub-filter-bar" id="hubFilterBar" aria-label="按课程筛选" hidden></div>
+      </div>
 
       <ul class="course-list" id="hubCourseList">
-        <li>
+        <li class="course-entry">
           <a class="course-item" href="notes/pde-quiz-review.html">
-            <div class="course-item-row">
-              <span class="course-item-title">偏微分方程（PDE）小测复习手册</span>
-              <span class="course-item-date">2026-12-05</span>
+            <span class="course-index" aria-hidden="true">01</span>
+            <div class="course-body">
+              <div class="course-item-row">
+                <span class="course-item-title">偏微分方程（PDE）小测复习手册</span>
+                <span class="course-item-right">
+                  <span class="course-item-date">2026-12-05</span>
+                  <span class="course-item-arrow" aria-hidden="true">→</span>
+                </span>
+              </div>
+              <p class="course-item-desc"><span class="course-subject">偏微分方程</span><span class="course-sep" aria-hidden="true">·</span>莱布尼茨公式、化标准型、行波法、分离变量、ODE 级数解、Bessel 与 Legendre 方程</p>
             </div>
-            <p class="course-item-desc">偏微分方程 · 莱布尼茨公式、化标准型、行波法、分离变量、ODE 级数解、Bessel 与 Legendre 方程</p>
           </a>
+          <details class="course-chapters">
+            <summary>章节直达（7）</summary>
+            <ul class="course-chapter-list">
+              <li><a href="notes/pde-quiz-review.html#sec-1">1 莱布尼茨公式</a></li>
+              <li><a href="notes/pde-quiz-review.html#sec-2">2 叠加原理与化标准型</a></li>
+              <li><a href="notes/pde-quiz-review.html#sec-3">3 行波法与延拓法</a></li>
+              <li><a href="notes/pde-quiz-review.html#sec-4">4 分离变量法与共振</a></li>
+              <li><a href="notes/pde-quiz-review.html#sec-5">5 ODE 级数解</a></li>
+              <li><a href="notes/pde-quiz-review.html#sec-6">6 Bessel 与 Legendre</a></li>
+              <li><a href="notes/pde-quiz-review.html#sec-7">7 要点核对与自测题</a></li>
+            </ul>
+          </details>
         </li>
       </ul>
+
+      <div class="hub-empty" id="hubEmpty" hidden>
+        <p>未找到匹配的课程或章节。</p>
+        <button class="hub-reset-btn" id="hubResetBtn" type="button">清除筛选</button>
+      </div>
 
       <footer class="hub-footer">
         <p>本站笔记由本人使用 AI 总结个人课程笔记整理生成，可能存在错误，仅供复习参考。</p>

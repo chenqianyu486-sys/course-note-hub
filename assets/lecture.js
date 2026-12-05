@@ -1,49 +1,160 @@
 document.addEventListener("DOMContentLoaded", function () {
   var catalog = Array.isArray(window.COURSE_HUB_CATALOG) ? window.COURSE_HUB_CATALOG : [];
 
-  /* 1. Homepage course catalog & filter */
+  var lastReadKey = "course-note-hub-last-read";
+  function readLastVisit() {
+    try {
+      var raw = localStorage.getItem(lastReadKey);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  function saveLastVisit(noteId, hash) {
+    try {
+      localStorage.setItem(lastReadKey, JSON.stringify({ id: noteId, hash: hash || "" }));
+    } catch (e) {}
+  }
+
+  /* 1. Homepage course catalog, search, filter & chapter quick-jump */
   var hubCourseList = document.getElementById("hubCourseList");
   var hubFilterBar = document.getElementById("hubFilterBar");
+  var hubSearchInput = document.getElementById("hubSearchInput");
+  var hubStat = document.getElementById("hubStat");
+  var hubEmpty = document.getElementById("hubEmpty");
+  var hubResetBtn = document.getElementById("hubResetBtn");
   if (hubCourseList && catalog.length) {
     var courses = [];
     catalog.forEach(function (item) {
       if (item.course && courses.indexOf(item.course) === -1) courses.push(item.course);
     });
+    if (hubStat) {
+      hubStat.textContent = courses.length + " 门课程 · " + catalog.length + " 篇";
+    }
     var activeCourse = "ALL";
+    var query = "";
+    var lastVisit = readLastVisit();
+
+    function matchesQuery(item, q) {
+      if (!q) return true;
+      var hay = [item.title, item.shortTitle, item.course, item.summary]
+        .concat((item.sections || []).map(function (s) { return s.label; }))
+        .join(" ")
+        .toLowerCase();
+      return hay.indexOf(q) !== -1;
+    }
 
     function renderHubList() {
-      var filtered = activeCourse === "ALL"
-        ? catalog
-        : catalog.filter(function (item) { return item.course === activeCourse; });
+      var q = query.trim().toLowerCase();
+      var filtered = catalog.filter(function (item) {
+        var okCourse = activeCourse === "ALL" || item.course === activeCourse;
+        return okCourse && matchesQuery(item, q);
+      });
       hubCourseList.innerHTML = "";
-      filtered.forEach(function (item) {
+      if (hubEmpty) hubEmpty.hidden = filtered.length > 0;
+
+      filtered.forEach(function (item, idx) {
         var li = document.createElement("li");
+        li.className = "course-entry";
+
         var a = document.createElement("a");
         a.className = "course-item";
-        a.href = item.path;
+        var isLast = lastVisit && lastVisit.id === item.id;
+        a.href = isLast && lastVisit.hash ? item.path + lastVisit.hash : item.path;
+
+        var num = document.createElement("span");
+        num.className = "course-index";
+        num.setAttribute("aria-hidden", "true");
+        num.textContent = (idx + 1 < 10 ? "0" : "") + (idx + 1);
+
+        var body = document.createElement("div");
+        body.className = "course-body";
 
         var row = document.createElement("div");
         row.className = "course-item-row";
         var title = document.createElement("span");
         title.className = "course-item-title";
         title.textContent = item.title;
+        if (isLast) {
+          var badge = document.createElement("span");
+          badge.className = "course-resume-badge";
+          badge.textContent = "上次阅读";
+          title.appendChild(badge);
+        }
+
+        var right = document.createElement("span");
+        right.className = "course-item-right";
         var date = document.createElement("span");
         date.className = "course-item-date";
         date.textContent = item.date || "";
-        row.appendChild(title);
-        row.appendChild(date);
-        a.appendChild(row);
+        var arrow = document.createElement("span");
+        arrow.className = "course-item-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "→";
+        right.appendChild(date);
+        right.appendChild(arrow);
 
-        var descText = [item.course, item.summary].filter(Boolean).join(" · ");
-        if (descText) {
-          var desc = document.createElement("p");
-          desc.className = "course-item-desc";
-          desc.textContent = descText;
-          a.appendChild(desc);
+        row.appendChild(title);
+        row.appendChild(right);
+        body.appendChild(row);
+
+        var desc = document.createElement("p");
+        desc.className = "course-item-desc";
+        if (item.course) {
+          var subj = document.createElement("span");
+          subj.className = "course-subject";
+          subj.textContent = item.course;
+          desc.appendChild(subj);
+          if (item.summary) {
+            var sep = document.createElement("span");
+            sep.className = "course-sep";
+            sep.setAttribute("aria-hidden", "true");
+            sep.textContent = "·";
+            desc.appendChild(sep);
+          }
+        }
+        if (item.summary) desc.appendChild(document.createTextNode(item.summary));
+        body.appendChild(desc);
+
+        a.appendChild(num);
+        a.appendChild(body);
+        li.appendChild(a);
+
+        if (Array.isArray(item.sections) && item.sections.length) {
+          var details = document.createElement("details");
+          details.className = "course-chapters";
+          var hasSectionMatch = q && item.sections.some(function (s) {
+            return s.label.toLowerCase().indexOf(q) !== -1;
+          });
+          if (hasSectionMatch) details.open = true;
+
+          var summary = document.createElement("summary");
+          summary.textContent = "章节直达（" + item.sections.length + "）";
+          details.appendChild(summary);
+
+          var chList = document.createElement("ul");
+          chList.className = "course-chapter-list";
+          item.sections.forEach(function (sec) {
+            var chLi = document.createElement("li");
+            var chA = document.createElement("a");
+            chA.href = item.path + sec.hash;
+            chA.textContent = sec.label;
+            if (q && sec.label.toLowerCase().indexOf(q) !== -1) {
+              chA.className = "is-match";
+            }
+            chLi.appendChild(chA);
+            chList.appendChild(chLi);
+          });
+          details.appendChild(chList);
+          li.appendChild(details);
         }
 
-        li.appendChild(a);
         hubCourseList.appendChild(li);
+      });
+    }
+
+    function syncFilterButtons(activeBtn) {
+      if (!hubFilterBar) return;
+      Array.prototype.slice.call(hubFilterBar.querySelectorAll(".hub-filter-btn")).forEach(function (b) {
+        b.classList.toggle("is-active", b === activeBtn);
       });
     }
 
@@ -74,17 +185,55 @@ document.addEventListener("DOMContentLoaded", function () {
           });
           hubFilterBar.appendChild(btn);
         });
-
-        function syncFilterButtons(activeBtn) {
-          Array.prototype.slice.call(hubFilterBar.querySelectorAll(".hub-filter-btn")).forEach(function (b) {
-            b.classList.toggle("is-active", b === activeBtn);
-          });
-        }
       } else {
         hubFilterBar.hidden = true;
       }
     }
+
+    if (hubSearchInput) {
+      hubSearchInput.addEventListener("input", function () {
+        query = hubSearchInput.value;
+        renderHubList();
+      });
+      hubSearchInput.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          hubSearchInput.value = "";
+          query = "";
+          renderHubList();
+          hubSearchInput.blur();
+        }
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          var tag = document.activeElement && document.activeElement.tagName;
+          if (tag !== "INPUT" && tag !== "TEXTAREA") {
+            e.preventDefault();
+            hubSearchInput.focus();
+          }
+        }
+      });
+    }
+
+    if (hubResetBtn) {
+      hubResetBtn.addEventListener("click", function () {
+        activeCourse = "ALL";
+        query = "";
+        if (hubSearchInput) hubSearchInput.value = "";
+        if (hubFilterBar) syncFilterButtons(hubFilterBar.querySelector(".hub-filter-btn"));
+        renderHubList();
+      });
+    }
+
     renderHubList();
+  }
+
+  /* Record last read note & section hash for quick resume */
+  var activeNoteId = document.body.getAttribute("data-note-id");
+  if (activeNoteId) {
+    saveLastVisit(activeNoteId, window.location.hash);
+    window.addEventListener("hashchange", function () {
+      saveLastVisit(activeNoteId, window.location.hash);
+    });
   }
 
   /* 2. In-note sidebar course switcher */
