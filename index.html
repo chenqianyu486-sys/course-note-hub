@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Course Note Hub · 课程复习笔记汇总</title>
+  <title>课程复习笔记</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -13,48 +13,26 @@
 <body>
   <a class="skip-link" href="#hubMain">跳至课程列表</a>
 
-  <header class="hub-topbar">
-    <div class="hub-topbar-inner">
-      <a class="hub-brand" href="index.html">Course Note Hub</a>
-      <nav class="hub-top-links" aria-label="站点导航">
-        <a href="#sec-courses">课程目录</a>
-        <a href="https://github.com/chenqianyu486-sys/course-note-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </nav>
-    </div>
-  </header>
-
   <div class="hub-shell">
     <main id="hubMain" tabindex="-1">
-      <section class="hub-header">
+      <header class="hub-header">
         <h1 class="hub-title">课程复习笔记</h1>
-      </section>
+        <a class="hub-repo-link" href="https://github.com/chenqianyu486-sys/course-note-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </header>
 
-      <section aria-labelledby="sec-courses">
-        <div class="hub-section-head">
-          <h2 class="hub-section-title" id="sec-courses">课程目录</h2>
-          <span class="hub-count" id="hubCount">共 1 篇</span>
-        </div>
-        <div class="hub-filter-bar" id="hubFilterBar" aria-label="按课程筛选" hidden></div>
-        <ul class="course-list" id="hubCourseList">
-          <li>
-            <a class="course-card" href="notes/pde-quiz-review.html">
-              <div class="course-card-head">
-                <span class="course-card-title">偏微分方程（PDE）小测复习手册</span>
-                <span class="course-card-date">2026-12-05</span>
-              </div>
-              <p class="course-card-desc">覆盖莱布尼茨公式、二阶线性 PDE 化标准型、行波法与延拓法、分离变量与共振、ODE 级数解、Bessel 鼓膜振动与 Legendre 球内热传导，附作业原题拆解与 5 道交互式自测题。</p>
-              <div class="course-card-meta">
-                <div class="course-card-tags">
-                  <span class="tag tag--thm">偏微分方程</span>
-                  <span class="tag">6 大模块</span>
-                  <span class="tag tag--eg">含自测题</span>
-                </div>
-                <span class="course-card-enter">开始阅读 →</span>
-              </div>
-            </a>
-          </li>
-        </ul>
-      </section>
+      <div class="hub-filter-bar" id="hubFilterBar" aria-label="按课程筛选" hidden></div>
+
+      <ul class="course-list" id="hubCourseList">
+        <li>
+          <a class="course-item" href="notes/pde-quiz-review.html">
+            <div class="course-item-row">
+              <span class="course-item-title">偏微分方程（PDE）小测复习手册</span>
+              <span class="course-item-date">2026-12-05</span>
+            </div>
+            <p class="course-item-desc">偏微分方程 · 莱布尼茨公式、化标准型、行波法、分离变量、ODE 级数解、Bessel 与 Legendre 方程</p>
+          </a>
+        </li>
+      </ul>
 
       <footer class="hub-footer">
         <p>本站笔记由本人使用 AI 总结个人课程笔记整理生成，可能存在错误，仅供复习参考。</p>

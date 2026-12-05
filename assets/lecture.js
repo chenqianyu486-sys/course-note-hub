@@ -4,7 +4,6 @@ document.addEventListener("DOMContentLoaded", function () {
   /* 1. Homepage course catalog & filter */
   var hubCourseList = document.getElementById("hubCourseList");
   var hubFilterBar = document.getElementById("hubFilterBar");
-  var hubCount = document.getElementById("hubCount");
   if (hubCourseList && catalog.length) {
     var courses = [];
     catalog.forEach(function (item) {
@@ -16,48 +15,33 @@ document.addEventListener("DOMContentLoaded", function () {
       var filtered = activeCourse === "ALL"
         ? catalog
         : catalog.filter(function (item) { return item.course === activeCourse; });
-      if (hubCount) hubCount.textContent = "共 " + filtered.length + " 篇";
       hubCourseList.innerHTML = "";
       filtered.forEach(function (item) {
         var li = document.createElement("li");
         var a = document.createElement("a");
-        a.className = "course-card";
+        a.className = "course-item";
         a.href = item.path;
 
-        var head = document.createElement("div");
-        head.className = "course-card-head";
+        var row = document.createElement("div");
+        row.className = "course-item-row";
         var title = document.createElement("span");
-        title.className = "course-card-title";
+        title.className = "course-item-title";
         title.textContent = item.title;
         var date = document.createElement("span");
-        date.className = "course-card-date";
+        date.className = "course-item-date";
         date.textContent = item.date || "";
-        head.appendChild(title);
-        head.appendChild(date);
+        row.appendChild(title);
+        row.appendChild(date);
+        a.appendChild(row);
 
-        var desc = document.createElement("p");
-        desc.className = "course-card-desc";
-        desc.textContent = item.summary || "";
+        var descText = [item.course, item.summary].filter(Boolean).join(" · ");
+        if (descText) {
+          var desc = document.createElement("p");
+          desc.className = "course-item-desc";
+          desc.textContent = descText;
+          a.appendChild(desc);
+        }
 
-        var meta = document.createElement("div");
-        meta.className = "course-card-meta";
-        var tagsWrap = document.createElement("div");
-        tagsWrap.className = "course-card-tags";
-        (item.tags || []).forEach(function (tagText, idx) {
-          var span = document.createElement("span");
-          span.className = idx === 0 ? "tag tag--thm" : (idx === 2 ? "tag tag--eg" : "tag");
-          span.textContent = tagText;
-          tagsWrap.appendChild(span);
-        });
-        var enter = document.createElement("span");
-        enter.className = "course-card-enter";
-        enter.textContent = "开始阅读 →";
-        meta.appendChild(tagsWrap);
-        meta.appendChild(enter);
-
-        a.appendChild(head);
-        a.appendChild(desc);
-        a.appendChild(meta);
         li.appendChild(a);
         hubCourseList.appendChild(li);
       });
@@ -70,7 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var allBtn = document.createElement("button");
         allBtn.type = "button";
         allBtn.className = "hub-filter-btn is-active";
-        allBtn.textContent = "全部 (" + catalog.length + ")";
+        allBtn.textContent = "全部";
         allBtn.addEventListener("click", function () {
           activeCourse = "ALL";
           syncFilterButtons(allBtn);
@@ -79,11 +63,10 @@ document.addEventListener("DOMContentLoaded", function () {
         hubFilterBar.appendChild(allBtn);
 
         courses.forEach(function (courseName) {
-          var count = catalog.filter(function (i) { return i.course === courseName; }).length;
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "hub-filter-btn";
-          btn.textContent = courseName + " (" + count + ")";
+          btn.textContent = courseName;
           btn.addEventListener("click", function () {
             activeCourse = courseName;
             syncFilterButtons(btn);
