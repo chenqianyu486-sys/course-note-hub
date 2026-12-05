@@ -1,5 +1,9 @@
 document.addEventListener("DOMContentLoaded", function () {
-  var catalog = Array.isArray(window.COURSE_HUB_CATALOG) ? window.COURSE_HUB_CATALOG : [];
+  var catalog = Array.isArray(window.COURSE_HUB_CATALOG)
+    ? window.COURSE_HUB_CATALOG.slice().sort(function (a, b) {
+        return (a.title || "").localeCompare(b.title || "", "zh-CN", { numeric: true });
+      })
+    : [];
 
   var lastReadKey = "course-note-hub-last-read";
   function readLastVisit() {

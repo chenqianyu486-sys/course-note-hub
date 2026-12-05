@@ -3,22 +3,38 @@
  */
 window.COURSE_HUB_CATALOG = [
   {
-    id: "pde-quiz-review",
+    id: "ode",
     category: "数学",
-    course: "偏微分方程",
-    title: "偏微分方程（PDE）小测复习手册",
-    shortTitle: "PDE 小测复习手册",
-    path: "notes/pde-quiz-review.html",
+    course: "常微分方程",
+    title: "常微分方程 课程笔记",
+    shortTitle: "常微分方程 笔记",
+    path: "notes/ode.html",
     date: "2026-12-05",
-    summary: "莱布尼茨公式、化标准型、行波法、分离变量、ODE 级数解、Bessel 与 Legendre 方程",
+    summary: "初等积分法、线性微分方程、复习要点整合与 6 道综合复习题",
     sections: [
-      { label: "1 莱布尼茨公式", hash: "#sec-1" },
-      { label: "2 叠加原理与化标准型", hash: "#sec-2" },
-      { label: "3 行波法与延拓法", hash: "#sec-3" },
-      { label: "4 分离变量法与共振", hash: "#sec-4" },
-      { label: "5 ODE 级数解", hash: "#sec-5" },
-      { label: "6 Bessel 与 Legendre", hash: "#sec-6" },
-      { label: "7 要点核对与自测题", hash: "#sec-7" }
+      { label: "1 初等积分法", hash: "#sec-1" },
+      { label: "2 线性微分方程", hash: "#sec-2" },
+      { label: "3 复习要点整合", hash: "#sec-3" },
+      { label: "4 复习题", hash: "#sec-4" }
+    ]
+  },
+  {
+    id: "physics-1",
+    category: "物理",
+    course: "大学物理（甲）Ⅰ",
+    title: "大学物理（甲）Ⅰ 课程笔记",
+    shortTitle: "大学物理（甲）Ⅰ 笔记",
+    path: "notes/physics-1.html",
+    date: "2026-12-05",
+    summary: "质点力学、刚体力学、理想流体、狭义相对论、机械振动与波动、气体动理论及热力学基础（含三次习题课）",
+    sections: [
+      { label: "1 质点力学与守恒定律", hash: "#sec-1" },
+      { label: "2 刚体力学", hash: "#sec-2" },
+      { label: "3 理想流体力学", hash: "#sec-3" },
+      { label: "4 狭义相对论", hash: "#sec-4" },
+      { label: "5 机械振动与机械波", hash: "#sec-5" },
+      { label: "6 气体动理论", hash: "#sec-6" },
+      { label: "7 热力学基础", hash: "#sec-7" }
     ]
   },
   {
@@ -40,6 +56,25 @@ window.COURSE_HUB_CATALOG = [
       { label: "7 保角变换", hash: "#sec-7" },
       { label: "8 拉普拉斯变换", hash: "#sec-8" },
       { label: "9 作业与期末复习题", hash: "#sec-9" }
+    ]
+  },
+  {
+    id: "pde-quiz-review",
+    category: "数学",
+    course: "偏微分方程",
+    title: "偏微分方程（PDE）小测复习手册",
+    shortTitle: "PDE 小测复习手册",
+    path: "notes/pde-quiz-review.html",
+    date: "2026-12-05",
+    summary: "莱布尼茨公式、化标准型、行波法、分离变量、ODE 级数解、Bessel 与 Legendre 方程",
+    sections: [
+      { label: "1 莱布尼茨公式", hash: "#sec-1" },
+      { label: "2 叠加原理与化标准型", hash: "#sec-2" },
+      { label: "3 行波法与延拓法", hash: "#sec-3" },
+      { label: "4 分离变量法与共振", hash: "#sec-4" },
+      { label: "5 ODE 级数解", hash: "#sec-5" },
+      { label: "6 Bessel 与 Legendre", hash: "#sec-6" },
+      { label: "7 要点核对与自测题", hash: "#sec-7" }
     ]
   },
   {
@@ -83,22 +118,21 @@ window.COURSE_HUB_CATALOG = [
     ]
   },
   {
-    id: "c-programming",
-    category: "计算机",
-    course: "C 语言程序设计基础",
-    title: "C 语言程序设计基础 课程笔记",
-    shortTitle: "C 语言程序设计基础",
-    path: "notes/c-programming.html",
+    id: "calculus-2",
+    category: "数学",
+    course: "微积分（甲）Ⅱ",
+    title: "微积分（甲）Ⅱ 课程笔记",
+    shortTitle: "微积分（甲）Ⅱ 笔记",
+    path: "notes/calculus-2.html",
     date: "2026-12-05",
-    summary: "数据类型与补码截断、15 级运算符优先级、预处理与作用域、指针/数组与 typedef、字符串与文件 I/O、动态内存与单向链表、经典算法与程序案例",
+    summary: "数项与函数项级数、幂级数与傅里叶级数、矢量代数与空间解析几何、多元函数微分学、二重与三重积分、曲线曲面积分与三大公式",
     sections: [
-      { label: "1 数据类型与编码", hash: "#sec-1" },
-      { label: "2 运算符与流程控制", hash: "#sec-2" },
-      { label: "3 预处理与变量作用域", hash: "#sec-3" },
-      { label: "4 指针、数组与 typedef", hash: "#sec-4" },
-      { label: "5 字符串与文件 I/O", hash: "#sec-5" },
-      { label: "6 动态内存与单向链表", hash: "#sec-6" },
-      { label: "7 经典算法与程序案例", hash: "#sec-7" }
+      { label: "1 数项级数与函数项级数", hash: "#sec-1" },
+      { label: "2 幂级数与傅里叶级数", hash: "#sec-2" },
+      { label: "3 矢量代数与空间解析几何", hash: "#sec-3" },
+      { label: "4 多元函数微分学", hash: "#sec-4" },
+      { label: "5 二重积分与三重积分", hash: "#sec-5" },
+      { label: "6 曲线曲面积分与三大公式", hash: "#sec-6" }
     ]
   },
   {
@@ -123,56 +157,22 @@ window.COURSE_HUB_CATALOG = [
     ]
   },
   {
-    id: "calculus-2",
-    category: "数学",
-    course: "微积分（甲）Ⅱ",
-    title: "微积分（甲）Ⅱ 课程笔记",
-    shortTitle: "微积分（甲）Ⅱ 笔记",
-    path: "notes/calculus-2.html",
+    id: "c-programming",
+    category: "计算机",
+    course: "C 语言程序设计基础",
+    title: "C 语言程序设计基础 课程笔记",
+    shortTitle: "C 语言程序设计基础",
+    path: "notes/c-programming.html",
     date: "2026-12-05",
-    summary: "数项与函数项级数、幂级数与傅里叶级数、矢量代数与空间解析几何、多元函数微分学、二重与三重积分、曲线曲面积分与三大公式",
+    summary: "数据类型与补码截断、15 级运算符优先级、预处理与作用域、指针/数组与 typedef、字符串与文件 I/O、动态内存与单向链表、经典算法与程序案例",
     sections: [
-      { label: "1 数项级数与函数项级数", hash: "#sec-1" },
-      { label: "2 幂级数与傅里叶级数", hash: "#sec-2" },
-      { label: "3 矢量代数与空间解析几何", hash: "#sec-3" },
-      { label: "4 多元函数微分学", hash: "#sec-4" },
-      { label: "5 二重积分与三重积分", hash: "#sec-5" },
-      { label: "6 曲线曲面积分与三大公式", hash: "#sec-6" }
-    ]
-  },
-  {
-    id: "physics-1",
-    category: "物理",
-    course: "大学物理（甲）Ⅰ",
-    title: "大学物理（甲）Ⅰ 课程笔记",
-    shortTitle: "大学物理（甲）Ⅰ 笔记",
-    path: "notes/physics-1.html",
-    date: "2026-12-05",
-    summary: "质点力学、刚体力学、理想流体、狭义相对论、机械振动与波动、气体动理论及热力学基础（含三次习题课）",
-    sections: [
-      { label: "1 质点力学与守恒定律", hash: "#sec-1" },
-      { label: "2 刚体力学", hash: "#sec-2" },
-      { label: "3 理想流体力学", hash: "#sec-3" },
-      { label: "4 狭义相对论", hash: "#sec-4" },
-      { label: "5 机械振动与机械波", hash: "#sec-5" },
-      { label: "6 气体动理论", hash: "#sec-6" },
-      { label: "7 热力学基础", hash: "#sec-7" }
-    ]
-  },
-  {
-    id: "ode",
-    category: "数学",
-    course: "常微分方程",
-    title: "常微分方程 课程笔记",
-    shortTitle: "常微分方程 笔记",
-    path: "notes/ode.html",
-    date: "2026-12-05",
-    summary: "初等积分法、线性微分方程、复习要点整合与 6 道综合复习题",
-    sections: [
-      { label: "1 初等积分法", hash: "#sec-1" },
-      { label: "2 线性微分方程", hash: "#sec-2" },
-      { label: "3 复习要点整合", hash: "#sec-3" },
-      { label: "4 复习题", hash: "#sec-4" }
+      { label: "1 数据类型与编码", hash: "#sec-1" },
+      { label: "2 运算符与流程控制", hash: "#sec-2" },
+      { label: "3 预处理与变量作用域", hash: "#sec-3" },
+      { label: "4 指针、数组与 typedef", hash: "#sec-4" },
+      { label: "5 字符串与文件 I/O", hash: "#sec-5" },
+      { label: "6 动态内存与单向链表", hash: "#sec-6" },
+      { label: "7 经典算法与程序案例", hash: "#sec-7" }
     ]
   }
 ];
