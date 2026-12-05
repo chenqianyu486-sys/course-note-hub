@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>微积分（甲）Ⅰ 课程笔记</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/lecture.css">
+</head>
+<body class="mode-concise" data-note-id="calculus-1" data-root-prefix="../">
+  <a class="skip-link" href="#lectureMain">跳至正文</a>
+  <div class="read-progress" aria-hidden="true"></div>
+  <div class="mobile-bar">
+    <span class="mobile-bar-title">微积分（甲）Ⅰ 课程笔记</span>
+    <div class="mobile-bar-actions"><a class="toc-btn" href="../index.html" style="text-decoration:none;display:inline-flex;align-items:center;">主页</a><button class="toc-btn" type="button" id="tocToggle" aria-expanded="false" aria-controls="tocRail">目录</button></div>
+  </div>
+  <div class="toc-backdrop" id="tocBackdrop"></div>
+  <div class="toc-hover-zone" id="tocHoverZone">
+    <button class="toc-edge-tab" type="button" id="tocEdgeTab" aria-label="展开目录" title="展开目录">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <aside class="toc-rail" id="tocRail" aria-label="文档目录">
+    <div class="toc-nav-hub">
+      <a class="toc-home-link" href="../index.html">← 返回课程主页</a>
+      <details class="toc-course-switcher">
+        <summary>切换课程</summary>
+        <ul class="toc-course-list" id="tocCourseList">
+          <li><a href="../notes/calculus-1.html" aria-current="page">微积分（甲）Ⅰ 笔记<span class="toc-course-meta">微积分（甲）Ⅰ · 2026-12-05</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <div class="toc-header">
+      <div class="toc-heading">本页目录</div>
+      <button class="toc-collapse-btn" type="button" id="tocCollapseBtn" aria-label="收起目录" title="收起目录" aria-expanded="true" aria-controls="tocRail">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2.5" width="12" height="11" rx="1.8"/>
+          <line x1="6" y1="2.5" x2="6" y2="13.5"/>
+          <polyline class="toc-collapse-arrow" points="10.5,6.2 8.7,8 10.5,9.8"/>
+        </svg>
+        <span class="toc-collapse-label">收起</span>
+      </button>
+    </div>
+    <nav aria-label="章节导航">
+      <ul class="toc-list" id="tocList"></ul>
+    </nav>
+    <div class="toc-footer">
+      <a class="toc-top-link" id="tocTopLink" href="#lectureMain">↑ 返回顶部</a>
+    </div>
+  </aside>
+
+  <div class="page-shell">
+    <main class="lecture-main" id="lectureMain" tabindex="-1">
+      <nav class="site-breadcrumb" aria-label="位置导航">
+        <a href="../index.html">课程主页</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span>微积分（甲）Ⅰ</span>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-current">课程笔记</span>
+      </nav>
+      <header class="note-header">
+        <h1 class="note-header-title">微积分（甲）Ⅰ 课程笔记</h1>
+        <div class="note-header-meta">
+          <span><span class="tag tag--thm">数学</span>大一秋冬 · 手写笔记</span>
+          <span>OneNote 原稿 17 页</span>
+          <span>2026-12-05</span>
+        </div>
+      </header>
+
+      <!-- ==================== 1. 函数与三角公式 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-1"><span class="sec-num">1</span>函数与三角公式</h1>
+
+        <h2 id="sec-1-1">1.1 特殊函数、单调性与确界</h2>
+        <ul class="outline">
+          <li><span class="step-mark">1°</span><strong>取整函数</strong>：$y = [x]$ 为不超过 $x$ 的最大整数，恒有 $[x] \le x &lt; [x] + 1$（即 $x - 1 &lt; [x] \le x$，<span class="anno">常用于夹逼放缩</span>）。</li>
+          <li><span class="step-mark">2°</span><strong>符号函数</strong>：$\operatorname{sgn} x = \begin{cases} 1, &amp; x &gt; 0 \\ 0, &amp; x = 0 \\ -1, &amp; x &lt; 0 \end{cases}$，满足 $|x| = x\operatorname{sgn} x$。</li>
+          <li><span class="step-mark">3°</span><strong>Dirichlet 函数</strong>：$D(x) = \begin{cases} 1, &amp; x \in \mathbb{Q} \\ 0, &amp; x \notin \mathbb{Q} \end{cases}$。任意区间均含稠密的有理与无理点，故处处无极限、处处间断、不可积；任意非零有理数均为周期，无最小正周期。</li>
+          <li><span class="step-mark">4°</span><strong>最值、复合与 Kronecker</strong>：$\max/\min\{f,g\} = \frac{f+g\pm|f-g|}{2}$；复合 $(f\circ\varphi)(x)$ 存在须外层定义域与内层值域交非空；$\delta_{ij} = \begin{cases} 1, &amp; i=j \\ 0, &amp; i\neq j \end{cases}$。</li>
+          <li><span class="step-mark">5°</span><strong>反函数与确界原理</strong>：严格单调必一一对应，故存在同单调反函数（原函数连续则反函数连续）；非空有上（下）界的实数集 $A$ 必有唯一上确界 $\sup A$（下确界 $\inf A$），其中 $\sup A$ 是最小上界。</li>
+        </ul>
+
+        <h2 id="sec-1-2">1.2 三角恒等式与反三角函数</h2>
+        <ul class="outline">
+          <li><strong>倒数与平方关系</strong>：$\csc x = \frac{1}{\sin x},\ \sec x = \frac{1}{\cos x},\ \cot x = \frac{1}{\tan x}$；
+            <span class="line-break">$\sin^2 x + \cos^2 x = 1,\qquad \tan^2 x + 1 = \sec^2 x,\qquad \cot^2 x + 1 = \csc^2 x$。</span>
+          </li>
+          <li><strong>和差、倍角与降幂</strong>：$\sin 2x = 2\sin x\cos x$，$\cos 2x = 2\cos^2 x - 1 = 1 - 2\sin^2 x$；
+            <span class="line-break">积分常用降幂式：$\sin^2 x = \dfrac{1-\cos 2x}{2}$，$\cos^2 x = \dfrac{1+\cos 2x}{2}$。</span>
+          </li>
+          <li><strong>和差化积</strong> <span class="anno">（将三角和差化为乘积，便于作等价无穷小替换）</span>：
+            $$\sin\alpha - \sin\beta = 2\cos\frac{\alpha+\beta}{2}\sin\frac{\alpha-\beta}{2}, \qquad \cos\alpha - \cos\beta = -2\sin\frac{\alpha+\beta}{2}\sin\frac{\alpha-\beta}{2}.$$
+          </li>
+          <li><strong>万能公式</strong>（令 $t = \tan\frac{x}{2}$）：$\sin x = \dfrac{2t}{1+t^2},\quad \cos x = \dfrac{1-t^2}{1+t^2},\quad \tan x = \dfrac{2t}{1-t^2}$，可将任意三角有理式化为 $t$ 的有理分式。</li>
+          <li><strong>互补恒等式</strong>：$\arcsin x + \arccos x = \dfrac{\pi}{2}\ (x\in[-1,1])$，$\arctan x + \operatorname{arccot} x = \dfrac{\pi}{2}\ (x\in\mathbb{R})$。由 $\operatorname{arccot} x = \frac{\pi}{2}-\arctan x$ 立知 $\operatorname{arccot} x$ 严格递减。</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 1：常用反三角函数性质</caption>
+            <thead>
+              <tr><th>函数</th><th>定义域</th><th>值域</th><th>对称性</th><th>单调性</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>$\arcsin x$</td><td>$[-1, 1]$</td><td>$\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$</td><td>奇函数</td><td>严格递增</td></tr>
+              <tr><td>$\arccos x$</td><td>$[-1, 1]$</td><td>$[0, \pi]$</td><td>关于 $(0, \frac{\pi}{2})$ 中心对称</td><td>严格递减</td></tr>
+              <tr><td>$\arctan x$</td><td>$(-\infty, +\infty)$</td><td>$\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$</td><td>奇函数</td><td>严格递增</td></tr>
+              <tr><td>$\operatorname{arccot} x$</td><td>$(-\infty, +\infty)$</td><td>$(0, \pi)$</td><td>关于 $(0, \frac{\pi}{2})$ 中心对称</td><td><span class="warn">严格递减</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== 2. 数列与函数极限 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-2"><span class="sec-num">2</span>数列与函数极限</h1>
+
+        <h2 id="sec-2-1">2.1 数列极限定义与性质</h2>
+        <ul class="outline">
+          <li><strong>$\varepsilon\text{-}N$ 定义</strong>：$\lim_{n\to\infty} a_n = a \iff \forall \varepsilon &gt; 0,\ \exists N \in \mathbb{N}_+,\ \forall n &gt; N,\ |a_n - a| &lt; \varepsilon$ <span class="anno">（任意邻域外至多有限项，改有限项不改敛散）</span>。</li>
+          <li><strong>基本性质</strong>：
+            <ul class="outline">
+              <li><strong>唯一性与有界性</strong>：极限唯一；收敛必有界，反之否 <span class="anno">（如 $(-1)^n$ 有界发散）</span>；</li>
+              <li><strong>保号与保序</strong>：$a &lt; b \Rightarrow$ 充分大 $n$ 处 $a_n &lt; b_n$；反之 $a_n &lt; b_n$ 且均收敛 $\Rightarrow \lim a_n \le \lim b_n$ <span class="warn">（取极限可退化为等号，如 $0 &lt; \frac{1}{n} \to 0$）</span>；</li>
+              <li><strong>四则运算</strong>：和、差、积、商（分母极限非零）可拆 <span class="warn">（须先确认各分项收敛）</span>。</li>
+            </ul>
+          </li>
+          <li><strong>多项分式极限</strong>（$a_0, b_0 \neq 0$，分子分母同除以最高次幂 $n^{\max(m,k)}$ 即可看出）：
+            $$\lim_{n\to\infty}\frac{a_0 n^m + \cdots + a_m}{b_0 n^k + \cdots + b_k} = \begin{cases} \dfrac{a_0}{b_0}, &amp; m = k \\ 0, &amp; m &lt; k \\ \operatorname{sgn}\!\left(\dfrac{a_0}{b_0}\right)\cdot\infty, &amp; m &gt; k \end{cases}$$
+          </li>
+          <li><strong>常用极限与求和公式</strong>：$\lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n = e$；$\sum_{k=1}^n k = \dfrac{n(n+1)}{2}$，$\sum_{k=1}^n k^2 = \dfrac{n(n+1)(2n+1)}{6}$。</li>
+        </ul>
+
+        <h2 id="sec-2-2">2.2 求数列极限的六大准则与方法</h2>
+        <ul class="outline">
+          <li><span class="step-mark">1°</span><strong>定义与夹逼准则</strong>：$n &gt; N$ 时 $b_n \le a_n \le c_n$ 且 $\lim b_n = \lim c_n = A \Rightarrow \lim a_n = A$ <span class="anno">（常用于 $n$ 项和、连乘放缩）</span>。</li>
+          <li><span class="step-mark">2°</span><strong>子列判别</strong>：$\{a_n\}$ 收敛于 $a \iff$ 任意子列均收敛于 $a$ <span class="anno">（找发散子列或两异极限子列证发散）</span>。</li>
+          <li><span class="step-mark">3°</span><strong>单调有界定理</strong>：递增有上界（极限即 $\sup$）或递减有下界（极限即 $\inf$）必收敛。<span class="hl">递推数列 $a_{n+1}=f(a_n)$ 先证单调有界确认收敛，再两端取极限解 $A=f(A)$</span>。</li>
+          <li><span class="step-mark">4°</span><strong>Weierstrass 与区间套</strong>：有界数列必有收敛子列；闭区间列 $[a_{n+1},b_{n+1}]\subset[a_n,b_n]$ 且 $b_n-a_n\to 0 \Rightarrow \exists!\,\xi\in\bigcap[a_n,b_n]$ 为公共极限。</li>
+          <li><span class="step-mark">5°</span><strong>Cauchy 收敛准则</strong>（不依赖极限值，只看尾部各项彼此任意靠近）：
+            <ul class="outline">
+              <li>收敛 $\iff \forall\varepsilon&gt;0,\ \exists N,\ \forall m,n&gt;N,\ |a_m-a_n|&lt;\varepsilon$；</li>
+              <li>发散 $\iff \exists\varepsilon_0&gt;0,\ \forall N,\ \exists n&gt;N,\ p\in\mathbb{N}_+,\ |a_{n+p}-a_n|\ge\varepsilon_0$ <span class="anno">（如调和级数取 $p=n$ 得 $S_{2n}-S_n &gt; \frac{1}{2}$）</span>。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="sec-2-3">2.3 函数极限与归结原理</h2>
+        <ul class="outline">
+          <li><strong>$\varepsilon\text{-}\delta$ 定义</strong>：$\lim_{x\to x_0} f(x) = A \iff \forall\varepsilon&gt;0,\ \exists\delta&gt;0,\ 0 &lt; |x-x_0| &lt; \delta \Rightarrow |f(x)-A|&lt;\varepsilon$。
+            <span class="anno anno--block"><span class="warn">去心邻域 $0 &lt; |x-x_0| &lt; \delta$ 排除了 $x_0$ 本身</span>：极限只反映趋近趋势，与 $f(x_0)$ 有无定义或取值无关。同样具唯一性、局部有界、局部保号与四则法则。</span>
+          </li>
+          <li><strong>复合函数极限</strong>：$\lim_{x\to x_0}\varphi(x)=u_0,\ \lim_{u\to u_0}f(u)=A$，若 $\mathring{U}(x_0,\delta)$ 内 $\varphi(x)\neq u_0$（或 $f$ 在 $u_0$ 连续），则 $\lim_{x\to x_0}f(\varphi(x))=A$。
+            <span class="sidenote-wrap">
+              <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">!</button>
+              <span class="sidenote"><span class="sidenote-symbol">!</span> 若外函数在 $u_0$ 不连续且内函数恒取 $u_0$，复合极限会落在 $f(u_0)$ 而非 $A$。</span>
+            </span>
+          </li>
+          <li><strong>归结原理（Heine 定理）</strong>：$\lim_{x\to x_0}f(x)=A \iff \forall x_n\to x_0\ (x_n\neq x_0),\ \lim f(x_n)=A$ <span class="anno">（构造两组异极限点列证函数极限不存在，如 $\sin\frac{1}{x}$）</span>。</li>
+          <li>
+            <span class="tag tag--eg">2021–2022 T4</span>(1) 证明当 $x&gt;0$ 时 $x-\dfrac{x^2}{2} &lt; \ln(1+x) &lt; x$；(2) 求 $\displaystyle\lim_{n\to\infty}\prod_{k=1}^n\left(1+\frac{k}{n^2}\right)$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p><strong>(1) 构造单调函数</strong>：令 $f(x)=\ln(1+x)-x+\frac{x^2}{2}$，则 $f(0)=0$ 且 $x&gt;0$ 时 $f'(x)=\frac{1}{1+x}-1+x=\frac{x^2}{1+x}&gt;0$，故 $f(x)&gt;0$；再令 $g(x)=\ln(1+x)-x$，则 $g(0)=0$ 且 $g'(x)=\frac{-x}{1+x}&lt;0$，故 $g(x)&lt;0$，不等式得证。</p>
+                <p><strong>(2) 取对数化连乘为求和并夹逼</strong>：记乘积为 $P_n$，则 $\ln P_n = \sum_{k=1}^n \ln\!\left(1+\frac{k}{n^2}\right)$。由 (1) 对每项放缩：</p>
+                $$\sum_{k=1}^n\frac{k}{n^2} - \frac{1}{2}\sum_{k=1}^n\frac{k^2}{n^4} &lt; \ln P_n &lt; \sum_{k=1}^n\frac{k}{n^2}.$$
+                <p>代入求和公式：$\sum_{k=1}^n\frac{k}{n^2}=\frac{n(n+1)}{2n^2}\to\frac{1}{2}$，而 $\frac{1}{2}\sum_{k=1}^n\frac{k^2}{n^4}=\frac{n(n+1)(2n+1)}{12n^4}\to 0$。由夹逼准则得 $\lim_{n\to\infty}\ln P_n = \frac{1}{2}$，故 $\lim_{n\to\infty} P_n = \sqrt{e}$。</p>
+              </div>
+            </details>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 3. 无穷小与函数连续 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-3"><span class="sec-num">3</span>无穷小与函数连续</h1>
+
+        <h2 id="sec-3-1">3.1 无穷小、无穷大与等价替换</h2>
+        <ul class="outline">
+          <li><strong>无穷小与无穷大</strong>：$\lim f(x)=A \iff f(x)=A+\alpha(x)\ (\alpha\to 0)$。有限个无穷小的和、积以及无穷小与有界量之积仍为无穷小；在去心邻域内非零时，无穷小与无穷大互为倒数 <span class="warn">（两无穷大之和未必是无穷大，可能正负抵消）</span>。</li>
+          <li><strong>阶数比较与 $o$ 记号运算</strong>：$\lim\frac{\beta}{\alpha}=0 \Rightarrow \beta=o(\alpha)$（高阶）；$=C\neq 0$ 为同阶；$=1$ 为等价（$\beta\sim\alpha$）；$\lim\frac{\beta}{\alpha^k}=A\neq 0$ 为 $k$ 阶无穷小。
+            <span class="line-break">当 $x\to 0$ 时，$o(x^m)+o(x^n)=o(x^m)\ (m\le n)$（低阶吸收高阶），$o(x^m)\cdot o(x^n)=o(x^{m+n})$，$C\cdot o(x^m)=o(x^m)$。</span>
+          </li>
+          <li><strong>等价无穷小替换定理</strong>：$\alpha\sim\tilde\alpha,\ \beta\sim\tilde\beta \Rightarrow \lim\frac{\beta}{\alpha}=\lim\frac{\beta}{\tilde\beta}\cdot\frac{\tilde\beta}{\tilde\alpha}\cdot\frac{\tilde\alpha}{\alpha}=\lim\frac{\tilde\beta}{\tilde\alpha}$。
+            <span class="anno anno--block"><span class="warn">仅乘除因子可直接替换</span>；加减项替换若主项抵消（如 $\frac{\tan x-\sin x}{x^3}$ 中 $\tan x,\sin x\sim x$ 相减归零），会丢失高阶主部，须先因式分解/有理化/和差化积，或改用 Taylor 展开。</span>
+          </li>
+          <li><strong>重要极限与幂指函数</strong>：$\lim_{x\to 0}(1+x)^{1/x}=e$（变式 $\lim_{x\to\infty}(1+\frac{1}{x})^x=e$）。对 $u^v$ 型恒改写为 $e^{v\ln u}$；当 $u\to 1,\ v\to\infty$（$1^\infty$ 型）时，利用 $\ln u = \ln[1+(u-1)] \sim u-1$，立即化归为 $e^{\lim v(u-1)}$。</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 2：$x \to 0$ 常用等价无穷小（可整体复合 $u(x)\to 0$）</caption>
+            <thead>
+              <tr><th>三角 / 反三角</th><th>指数 / 对数</th><th>幂与根式</th><th>常用三阶差式</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>$\sin x \sim x$</td><td>$e^x - 1 \sim x$</td><td>$(1+x)^\alpha - 1 \sim \alpha x$</td><td>$1 - \cos x \sim \frac{1}{2}x^2$</td></tr>
+              <tr><td>$\tan x \sim x$</td><td>$a^x - 1 \sim x\ln a$</td><td>$\sqrt[n]{1+x} - 1 \sim \frac{x}{n}$</td><td>$x - \sin x \sim \frac{1}{6}x^3$</td></tr>
+              <tr><td>$\arcsin x \sim x$</td><td>$\ln(1+x) \sim x$</td><td>$\sqrt{1+x^2} - 1 \sim \frac{1}{2}x^2$</td><td>$\tan x - x \sim \frac{1}{3}x^3$</td></tr>
+              <tr><td>$\arctan x \sim x$</td><td>$\log_a(1+x) \sim \frac{x}{\ln a}$</td><td>$\ln(x+\sqrt{1+x^2}) \sim x$</td><td>$\tan x - \sin x \sim \frac{1}{2}x^3$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="outline">
+          <li>
+            <span class="tag tag--eg">练习 · 26数学二1</span>已知 $x\to 0$ 时，$ax^2+bx+\arcsin x$ 与 $\sqrt[3]{1+x^2}-1$ 是等价无穷小，求常数 $a, b$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>因分子含加减，按 $x\to 0$ 展开至 $x^2$ 阶：分母 $\sqrt[3]{1+x^2}-1 = \frac{1}{3}x^2 + o(x^2)$；分子中 $\arcsin x = x + o(x^2)$，故</p>
+                $$\lim_{x\to 0}\frac{ax^2 + (b+1)x + o(x^2)}{\frac{1}{3}x^2 + o(x^2)} = 1.$$
+                <p>极限为有限值 $1$ 须一次项系数消零且二次项系数之比为 $1$，即 $b+1=0$ 且 $3a=1$，解得 $a=\frac{1}{3},\ b=-1$。</p>
+              </div>
+            </details>
+          </li>
+        </ul>
+
+        <h2 id="sec-3-2">3.2 函数连续与闭区间性质</h2>
+        <ul class="outline">
+          <li><strong>连续三条件</strong>：$f$ 在 $x_0$ 连续 $\iff$ ① $f(x_0)$ 有定义；② $\lim_{x\to x_0}f(x)$ 存在；③ $\lim_{x\to x_0}f(x)=f(x_0)$（分段点须验左右极限相等且等于函数值）。连续函数的四则运算与复合仍连续；若外函数在 $u_0$ 连续且 $\lim\varphi(x)=u_0$，则极限号可穿入函数：$\lim f(\varphi(x)) = f(\lim\varphi(x))$。</li>
+          <li><strong>间断点分类</strong>：
+            <ul class="outline">
+              <li><span class="tag">第一类</span>左右极限均存在：<strong>可去间断点</strong>（左极限 $=$ 右极限，补充或改定义即可连续）、<strong>跳跃间断点</strong>（左极限 $\neq$ 右极限，跳跃度为两者之差的绝对值）；</li>
+              <li><span class="tag tag--eg">第二类</span>至少一侧极限不存在：<strong>无穷间断点</strong>（至少一侧趋于 $\infty$）、<strong>振荡间断点</strong>（如 $\sin\frac{1}{x}$ 在 $x=0$）。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <section class="knot knot--thm" id="thm-closed-interval">
+          <p><span class="knot-label">Theorem 1</span><span class="knot-title">（闭区间连续函数三大定理）</span><span class="knot-dot">.</span> 若 $f \in C[a, b]$（几何上是一条不断裂且含两端点的连续曲线），则：</p>
+          <ul class="outline">
+            <li><span class="step-mark">1°</span><strong>最值与有界性</strong>：$f$ 在 $[a,b]$ 上必取到最大值 $M$ 与最小值 $m$，从而在 $[a,b]$ 上有界；</li>
+            <li><span class="step-mark">2°</span><strong>介值定理</strong>：对任意介于 $m, M$（或 $f(a), f(b)$）之间的常数 $C$，存在 $\xi\in[a,b]$ 使 $f(\xi)=C$（曲线必穿过该水平线）；</li>
+            <li><span class="step-mark">3°</span><strong>零点定理</strong>：若 $f(a)f(b)&lt;0$，则存在 $\xi\in(a,b)$ 使 $f(\xi)=0$。<span class="warn">（缺闭区间或连续性均不成立，如 $1/x$ 在 $(0,1]$ 无界）</span></li>
+          </ul>
+          <p class="no-indent"><span class="anno">证根套路：将待证等式移项构造辅助函数 $F(x)$，验证 $F\in C[a,b]$ 且端点异号（或取两端最值点），直接套零点/介值定理。</span></p>
+        </section>
+      </section>
+
+      <!-- ==================== 4. 导数、微分与高阶导数 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-4"><span class="sec-num">4</span>导数、微分与高阶导数</h1>
+
+        <h2 id="sec-4-1">4.1 导数定义、常用公式与求导法则</h2>
+        <ul class="outline">
+          <li><strong>导数与左右导数</strong>：$f'(x_0)=\lim_{\Delta x\to 0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}$；$f'(x_0)$ 存在 $\iff f'_-(x_0)=f'_+(x_0)$。切线方程为 $y-f(x_0)=f'(x_0)(x-x_0)$。</li>
+          <li><strong>可导与连续</strong>：可导必连续（逆否命题：不连续必不可导）；反之连续未必可导 <span class="anno">（如 $|x|$ 在 $x=0$ 有尖点，左右导数分别为 $-1, 1$）</span>。</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 3：常用三角、反三角与双曲函数导数</caption>
+            <thead>
+              <tr><th>函数</th><th>导数</th><th>双曲函数定义</th><th>双曲导数</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>$\tan x,\ \cot x$</td><td>$\sec^2 x,\ -\csc^2 x$</td><td>$\sinh x = \frac{e^x-e^{-x}}{2}$（奇）</td><td>$(\sinh x)' = \cosh x$</td></tr>
+              <tr><td>$\sec x,\ \csc x$</td><td>$\sec x\tan x,\ -\csc x\cot x$</td><td>$\cosh x = \frac{e^x+e^{-x}}{2}$（偶）</td><td>$(\cosh x)' = \sinh x$</td></tr>
+              <tr><td>$\arcsin x,\ \arccos x$</td><td>$\pm\frac{1}{\sqrt{1-x^2}}$</td><td>$\tanh x = \frac{\sinh x}{\cosh x}$</td><td>$(\tanh x)' = \frac{1}{\cosh^2 x}$</td></tr>
+              <tr><td>$\arctan x,\ \operatorname{arccot} x$</td><td>$\pm\frac{1}{1+x^2}$</td><td>$\coth x = \frac{1}{\tanh x}$</td><td>$(\ln|x|)' = \frac{1}{x}$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="outline">
+          <li><span class="step-mark">1°</span><strong>反函数与链式</strong>：$\varphi'(y)=\dfrac{1}{f'(x)}$（$f'\neq 0$）；$[f(\varphi(x))]'=f'(\varphi(x))\varphi'(x)$。<span class="warn">分段点须按定义算左右导数</span>，忌直接对表达式求导再代点。</li>
+          <li><span class="step-mark">2°</span><strong>隐函数与对数求导</strong>：方程两端对 $x$ 求导解 $y'$；幂指 $y=u^v$、连乘或复杂分式先取自然对数：
+            $$\ln y = v\ln u \implies \frac{y'}{y} = v'\ln u + \frac{vu'}{u} \implies y' = u^v\!\left(v'\ln u + \frac{vu'}{u}\right).$$
+          </li>
+          <li><span class="step-mark">3°</span><strong>参数方程与极坐标</strong>（$x=\varphi(t),\ y=\psi(t)$；极坐标写为 $x=r\cos\theta,\ y=r\sin\theta$）：一阶导 $y'_x=\frac{\psi'}{\varphi'}$ 仍是 $t$ 的函数，再对 $x$ 求导须按链式法则再除以 $x'(t)$：
+            $$\frac{dy}{dx} = \frac{\psi'(t)}{\varphi'(t)}, \qquad \frac{d^2y}{dx^2} = \frac{d(y'_x)/dt}{dx/dt} = \frac{\frac{d}{dt}\!\left(\frac{\psi'}{\varphi'}\right)}{\varphi'(t)} = \frac{\psi''(t)\varphi'(t)-\psi'(t)\varphi''(t)}{[\varphi'(t)]^3}.$$
+          </li>
+        </ul>
+
+        <h2 id="sec-4-2">4.2 高阶导数、Leibniz 公式与微分</h2>
+        <ul class="outline">
+          <li><strong>常用 $n$ 阶导数公式</strong> <span class="anno">（含线性复合 $kx+b$ 时每求一阶导乘一个 $k$，共乘 $k^n$）</span>：
+            <ul class="outline">
+              <li>$((kx+b)^a)^{(n)} = a(a-1)\cdots(a-n+1)(kx+b)^{a-n}\cdot k^n$ <span class="anno">（特别地 $a=n\in\mathbb{N}_+$ 时为 $n!k^n$，$a&lt;n$ 时为 $0$）</span>；</li>
+              <li>$(\ln(kx+b))^{(n)} = (-1)^{n-1}(n-1)!(kx+b)^{-n}\cdot k^n$；</li>
+              <li>$(\sin x)^{(n)}=\sin\!\left(x+\frac{n\pi}{2}\right)$，$(\cos x)^{(n)}=\cos\!\left(x+\frac{n\pi}{2}\right)$，$(a^x)^{(n)}=a^x(\ln a)^n$，$(e^x)^{(n)}=e^x$。</li>
+            </ul>
+          </li>
+          <li><strong>Leibniz 乘积公式</strong>：$(uv)^{(n)} = \sum_{i=0}^n \binom{n}{i} u^{(i)} v^{(n-i)}$。当其中一个因子为低次多项式（如 $x^2$）时，高于其次数的高阶导全为零，展开式仅剩前两三项。</li>
+          <li><strong>微分与近似计算</strong>：若 $\Delta y = A\Delta x + o(\Delta x)$，则称函数可微，线性主部 $dy = A\,dx = f'(x)\,dx$；一元函数可微 $\iff$ 可导。
+            <span class="line-break"><strong>一阶微分形式不变性</strong>：无论 $u$ 是自变量还是中间变量，$dy = f'(u)\,du$ 形式不变（这也是后续凑微分法的依据）。</span>
+            <span class="line-break"><strong>线性近似与误差限</strong>：$f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x$（$|x|$ 很小时 $\sin x,\tan x,\ln(1+x)\approx x$，$e^x\approx 1+x$，$(1+x)^n\approx 1+nx$）；绝对误差 $\delta_y\approx |f'(x)|\delta_x$，相对误差 $\frac{\delta_y}{|y|}\approx\left|\frac{f'(x)}{f(x)}\right|\delta_x$。</span>
+          </li>
+          <li>
+            <span class="tag tag--eg">2022–2023 T3</span>设 $f(x)=\begin{cases}\frac{x}{\pi}+x^2\sin\frac{1}{x}, &amp; x\neq 0 \\ 0, &amp; x=0\end{cases}$，求 $f'(0)$，并判断是否存在原点的某邻域使 $f$ 在其上严格单调递增。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p><strong>(1) 按定义求分段点导数</strong>：$f'(0)=\lim_{x\to 0}\frac{f(x)-f(0)}{x}=\lim_{x\to 0}\left(\frac{1}{\pi}+x\sin\frac{1}{x}\right)=\frac{1}{\pi}&gt;0$。</p>
+                <p><strong>(2) 邻域单调性判断</strong>：当 $x\neq 0$ 时，$f'(x)=\frac{1}{\pi}+2x\sin\frac{1}{x}-\cos\frac{1}{x}$。取点列 $a_n=\frac{1}{2n\pi}\to 0$，有 $f'(a_n)=\frac{1}{\pi}-1&lt;0$；取 $b_n=\frac{1}{(2n+1)\pi}\to 0$，有 $f'(b_n)=\frac{1}{\pi}+1&gt;0$。故原点任意邻域内导数均正负交替，<strong>不存在</strong>这样的单调邻域（单点 $f'(0)&gt;0$ 仅反映割线局部上升，不能推邻域单调）。</p>
+              </div>
+            </details>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 5. 中值定理、L'Hôpital 与 Taylor ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-5"><span class="sec-num">5</span>中值定理、L'Hôpital 与 Taylor</h1>
+
+        <h2 id="sec-5-1">5.1 微分中值定理与极值判别</h2>
+        <ul class="outline">
+          <li><strong>Fermat 引理</strong>：若 $f$ 在内点 $x_0$ 取极值且可导，则 $f'(x_0)=0$（称驻点）。因此极值点只可能出现在驻点或不可导点之中。</li>
+        </ul>
+
+        <section class="knot knot--thm" id="thm-mvt">
+          <p><span class="knot-label">Theorem 2</span><span class="knot-title">（三大微分中值定理）</span><span class="knot-dot">.</span> 设 $f, g \in C[a, b]$ 且在 $(a, b)$ 内可导：</p>
+          <ul class="outline">
+            <li><span class="step-mark">1°</span><strong>Rolle 定理</strong>：若 $f(a)=f(b)$，则 $\exists\xi\in(a,b)$ 使 $f'(\xi)=0$ <span class="anno">（推论：$f(x)=0$ 两实根之间必有 $f'(x)=0$ 的实根）</span>；</li>
+            <li><span class="step-mark">2°</span><strong>Lagrange 中值定理</strong>：$\exists\xi\in(a,b)$ 使 $f'(\xi)=\dfrac{f(b)-f(a)}{b-a}$，常写作有限增量形式 $f(x_0+\Delta x)=f(x_0)+f'(x_0+\theta\Delta x)\Delta x\ (0&lt;\theta&lt;1)$；</li>
+            <li><span class="step-mark">3°</span><strong>Cauchy 中值定理</strong>：若 $\forall x\in(a,b),\ g'(x)\neq 0$，则 $\exists\xi\in(a,b)$ 使 $\dfrac{f(b)-f(a)}{g(b)-g(a)}=\dfrac{f'(\xi)}{g'(\xi)}$（函数增量之比等于导数之比）。</li>
+          </ul>
+        </section>
+
+        <div class="split-note">
+          <div>
+            <ul class="outline">
+              <li><strong>极值第一充分条件</strong>：$x_0$ 连续且左右去心邻域 $f'$ 异号（左正右负为极大值，左负右正为极小值）。</li>
+              <li><strong>第二与高阶充分条件</strong>：若 $f'(x_0)=\cdots=f^{(n-1)}(x_0)=0$ 且 $f^{(n)}(x_0)\neq 0$（由 Taylor 展开首项符号即得）：
+                <span class="line-break">$n$ 为偶数 <span class="step-mark step-mark--arrow">⇒</span> 取极值（正极小、负极大）；$n$ 为奇数 <span class="step-mark step-mark--arrow">⇒</span> 非极值。</span>
+              </li>
+            </ul>
+          </div>
+          <div class="split-note-side">
+            <p><strong class="accent">辅助函数构造思路</strong></p>
+            <p><strong>Rolle</strong>：若 $m=M$ 为常函数；若 $m&lt;M$，最值在内点取到，套 Fermat。<br><strong>Lagrange</strong>：减去割线把两端拉平，令 $F(x)=\frac{f(b)-f(a)}{b-a}x-f(x)$，验 $F(a)=F(b)$ 套 Rolle。<br><strong>Cauchy</strong>：把线性项 $x$ 换为 $g(x)$，令 $F(x)=f(x)-\frac{f(b)-f(a)}{g(b)-g(a)}g(x)$ 套 Rolle。</p>
+          </div>
+        </div>
+
+        <h2 id="sec-5-2">5.2 L'Hôpital 法则与未定式</h2>
+        <ul class="outline">
+          <li><strong>L'Hôpital 法则</strong>（$\frac{0}{0}$ 或 $\frac{\infty}{\infty}$ 型）：若在 $\mathring{U}(x_0)$ 内 $f,g$ 可导且 $g'\neq 0$，且导数之比的极限 $\lim\frac{f'(x)}{g'(x)}=A$（或 $\infty$），则 $\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}$。
+            <span class="sidenote-wrap">
+              <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">!</button>
+              <span class="sidenote"><span class="sidenote-symbol">!</span> 法则充分非必要：如 $\frac{x+\sin x}{x}\to 1$，但导数比 $1+\cos x$ 振荡无极限。</span>
+            </span>
+            <span class="anno anno--block">$\frac{0}{0}$ 型证法：补充定义 $F(x_0)=G(x_0)=0$，在 $[x_0,x]$ 上用 Cauchy 定理得 $\frac{f(x)}{g(x)}=\frac{f'(\xi)}{g'(\xi)}$，令 $x\to x_0$ 即得；$\frac{\infty}{\infty}$ 型忌直接化倒数 $\frac{1/g}{1/f}$，否则会提前假定原极限存在陷入循环论证。</span>
+          </li>
+          <li><strong>三类无穷大增速对比</strong>（$x\to+\infty,\ \alpha,\beta&gt;0$）：由 $\lim_{x\to+\infty}\frac{\ln x}{x^\alpha}=\lim_{x\to+\infty}\frac{1}{\alpha x^\alpha}=0$ 知 $\ln x = o(x^\alpha)$；同理 $x^\alpha = o(e^{\beta x})$（对数慢于幂，幂慢于指数）。</li>
+          <li><strong>其余五类未定式化归</strong> <span class="anno">（先等价替换、提非零因子化简，再用 L'Hôpital）</span>：
+            <span class="line-break">$0\cdot\infty \to \frac{\alpha}{1/\beta}$；$\infty-\infty \to$ 通分或 $\frac{\frac{1}{\beta}-\frac{1}{\alpha}}{\frac{1}{\alpha\beta}}$；$1^\infty,\ 0^0,\ \infty^0 \to e^{\lim\beta\ln\alpha}$。</span>
+          </li>
+        </ul>
+
+        <h2 id="sec-5-3">5.3 Taylor 公式与 Maclaurin 展开</h2>
+        <section class="knot knot--thm" id="thm-taylor">
+          <p><span class="knot-label">Theorem 3</span><span class="knot-title">（Taylor 定理）</span><span class="knot-dot">.</span> 若 $f$ 在含 $x_0$ 的区间内 $n+1$ 阶可导，则存在介于 $x_0$ 与 $x$ 之间的 $\xi$，使</p>
+          $$f(x) = \sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k + R_n(x), \qquad R_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}.$$
+          <p><strong>余项选用</strong>：仅在 $x_0$ 处 $n$ 阶可导时取局部的 <strong>Peano 余项</strong> $o((x-x_0)^n)$，专用于未定式极限与高阶等价定参；区间内 $n+1$ 阶可导时取整体的 <strong>Lagrange 余项</strong>，用于不等式放缩、误差估计与含高阶导数的中值证明。取 $x_0=0$ 即 <strong>Maclaurin 公式</strong>。</p>
+        </section>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 4：五大基本函数 Maclaurin 展开（$0 &lt; \theta &lt; 1$）</caption>
+            <thead>
+              <tr><th>函数</th><th>多项式主部</th><th>Lagrange 余项 $R_n(x)$</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>$e^x$</td><td>$1 + x + \frac{x^2}{2!} + \cdots + \frac{x^n}{n!}$</td><td>$\frac{e^{\theta x}}{(n+1)!}x^{n+1}$</td></tr>
+              <tr><td>$\sin x$</td><td>$x - \frac{x^3}{3!} + \cdots + (-1)^m\frac{x^{2m+1}}{(2m+1)!}$</td><td>$\frac{\sin(\theta x+(m+1)\pi)}{(2m+2)!}x^{2m+2}$</td></tr>
+              <tr><td>$\cos x$</td><td>$1 - \frac{x^2}{2!} + \cdots + (-1)^m\frac{x^{2m}}{(2m)!}$</td><td>$\frac{\cos(\theta x+(m+1)\pi)}{(2m+2)!}x^{2m+2}$</td></tr>
+              <tr><td>$\ln(1+x)$</td><td>$x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots + (-1)^{n-1}\frac{x^n}{n}$</td><td>$(-1)^n\frac{x^{n+1}}{(n+1)(1+\theta x)^{n+1}}$</td></tr>
+              <tr><td>$(1+x)^\alpha$</td><td>$1 + \alpha x + \frac{\alpha(\alpha-1)}{2!}x^2 + \cdots + \binom{\alpha}{n}x^n$</td><td>$\binom{\alpha}{n+1}(1+\theta x)^{\alpha-n-1}x^{n+1}$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="outline">
+          <li>
+            <span class="tag tag--eg">练习 · 模型 3</span>设 $f\in C[a,b]$，在 $(a,b)$ 内二阶可导，证存在 $\xi\in(a,b)$ 使 $f(a)-2f\!\left(\frac{a+b}{2}\right)+f(b)=\dfrac{(b-a)^2}{4}f''(\xi)$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>记中点 $c=\frac{a+b}{2}$、半长 $h=\frac{b-a}{2}$。</p>
+                <p><strong>法一（中点 Taylor 展开 + Darboux 介值性）</strong>：在 $c$ 处对 $f(a)=f(c-h)$ 与 $f(b)=f(c+h)$ 作带 Lagrange 余项的二阶展开并相加，一次项恰抵消：</p>
+                $$f(a)+f(b)-2f(c) = \frac{h^2}{2}\bigl[f''(\eta_1)+f''(\eta_2)\bigr] = h^2\cdot\frac{f''(\eta_1)+f''(\eta_2)}{2},\quad \eta_1\in(a,c),\ \eta_2\in(c,b).$$
+                <p>因题设未要求 $f''$ 连续，由导函数普遍具有的 Darboux 介值性，必存在 $\xi\in(\eta_1,\eta_2)$ 使 $f''(\xi)=\frac{f''(\eta_1)+f''(\eta_2)}{2}$，回代 $h=\frac{b-a}{2}$ 即证。</p>
+                <p><strong>法二（对称构造 + Cauchy 定理）</strong>：令 $F(t)=f(c+t)+f(c-t)-2f(c),\ G(t)=t^2$。在 $[0,h]$ 上用 Cauchy 定理得 $\frac{F(h)}{h^2}=\frac{f'(c+t_1)-f'(c-t_1)}{2t_1}\ (t_1\in(0,h))$，再在 $[c-t_1,c+t_1]$ 上对 $f'$ 用 Lagrange 定理即得 $f''(\xi)$。</p>
+              </div>
+            </details>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 6. 凹凸性、渐近线与曲率 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-6"><span class="sec-num">6</span>凹凸性、渐近线与曲率</h1>
+        <ul class="outline">
+          <li><span class="step-mark">1°</span><strong>凹凸性与拐点</strong>：
+            <ul class="outline">
+              <li>$f'' &gt; 0$ 曲线上凹（下凸，切线在曲线下方，满足 Jensen 中点不等式 $f\!\left(\frac{x_1+x_2}{2}\right) &lt; \frac{f(x_1)+f(x_2)}{2}$）；$f'' &lt; 0$ 下凹（上凸，不等号反向）；</li>
+              <li><strong>拐点</strong>是连续曲线凹凸性改变的分界点 $(x_0, f(x_0))$：候选点须同时排查 $f''(x_0)=0$ 与 $f''(x_0)$ 不存在处 <span class="anno">（如 $x^{1/3}$ 在原点）</span>，再验证两侧 $f''$ 异号。</li>
+            </ul>
+          </li>
+          <li><span class="step-mark">2°</span><strong>渐近线</strong> <span class="anno">（无穷远须分别考察 $x\to+\infty$ 与 $x\to-\infty$）</span>：
+            <ul class="outline">
+              <li><strong>垂直渐近线</strong>：在间断点或定义域端点处，若 $\lim_{x\to x_0^+}f(x)=\infty$ 或 $\lim_{x\to x_0^-}f(x)=\infty$，则 $x=x_0$ 为垂直渐近线；</li>
+              <li><strong>斜 / 水平渐近线</strong>：定义为 $\lim_{x\to\infty}[f(x)-ax-b]=0$。由此两端同除 $x$ 立得斜率 $a=\lim_{x\to\infty}\frac{f(x)}{x}$，再算截距 $b=\lim_{x\to\infty}[f(x)-ax]$；当 $a=0$ 时退化为水平渐近线 $y=b$。</li>
+            </ul>
+          </li>
+          <li><span class="step-mark">3°</span><strong>函数作图四步</strong>：求定义域与值域 <span class="step-mark step-mark--arrow">⇒</span> 判奇偶与周期 <span class="step-mark step-mark--arrow">⇒</span> 列表分析单调区间、极值、凹凸区间、拐点与渐近线 <span class="step-mark step-mark--arrow">⇒</span> 描特征点连线。</li>
+          <li><span class="step-mark">4°</span><strong>曲率与曲率圆</strong>：曲率 $K=\left|\frac{d\alpha}{ds}\right|$ 刻画单位弧长上切线倾角的转角速率；由 $\tan\alpha=y'$ 与 $ds=\sqrt{1+y'^2}\,dx$ 化得：
+            $$K = \frac{|y''|}{(1+y'^2)^{3/2}} = \frac{|\varphi'(t)\psi''(t)-\varphi''(t)\psi'(t)|}{[\varphi'(t)^2+\psi'(t)^2]^{3/2}}, \qquad R = \frac{1}{K}.$$
+            <span class="anno anno--block">曲率圆半径为 $R$，圆心位于切点处法线指向曲线凹侧、距切点为 $R$ 的位置。</span>
+          </li>
+          <li>
+            <span class="tag tag--eg">练习 · 26数学三1</span>求曲线 $y = xe^{1/x}$ 的全部渐近线。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p><strong>(1) 斜渐近线</strong>：当 $x\to\infty$ 时，$a=\lim_{x\to\infty}\frac{xe^{1/x}}{x}=\lim_{x\to\infty}e^{1/x}=1$；再求截距 $b=\lim_{x\to\infty}(xe^{1/x}-x)=\lim_{x\to\infty}\frac{e^{1/x}-1}{1/x}=1$，故斜渐近线为 $y=x+1$。</p>
+                <p><strong>(2) 垂直渐近线</strong>：考察间断点 $x=0$：$\lim_{x\to 0^+}xe^{1/x}=\lim_{t\to+\infty}\frac{e^t}{t}=+\infty$（而 $\lim_{x\to 0^-}xe^{1/x}=0$），一侧趋于无穷即得垂直渐近线 $x=0$。</p>
+              </div>
+            </details>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 7. 不定积分 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-7"><span class="sec-num">7</span>不定积分</h1>
+
+        <h2 id="sec-7-1">7.1 原函数、凑微分与核心积分表</h2>
+        <ul class="outline">
+          <li><strong>原函数与性质</strong>：连续函数必存在原函数；若 $F'(x)=f(x)$，则任意两原函数之差为常数，记 $\int f(x)\,dx = F(x)+C$ <span class="warn">（勿漏 $+C$）</span>。几何上积分曲线族在同横坐标处切线平行；满足线性性与求导互逆。</li>
+          <li><strong>四大方法选型</strong>：先尝试拆项与<strong>凑微分</strong>（第一换元）；遇根式、高次分母或三角有理式用<strong>第二换元</strong>；不同类函数相乘优先<strong>分部积分</strong>；有理假分式先除法再拆<strong>部分分式</strong>。</li>
+          <li><strong>第一换元（凑微分）</strong>：$\int f(\varphi)\varphi'\,dx = \int f(\varphi)\,d\varphi$；常用 $dx = \frac{1}{a}d(ax+b)$、$\frac{dx}{x}=d\ln|x|$、$\cos x\,dx=d\sin x$、$\frac{dx}{1+x^2}=d\arctan x$。</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 5：核心扩展不定积分表（$a &gt; 0$）</caption>
+            <thead>
+              <tr><th>积分式</th><th>结果</th><th>关键变形</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>$\int\frac{dx}{a^2+x^2}$</td><td>$\frac{1}{a}\arctan\frac{x}{a} + C$</td><td>提 $\frac{1}{a^2}$ 凑 $d(x/a)$</td></tr>
+              <tr><td>$\int\frac{dx}{\sqrt{a^2-x^2}}$</td><td>$\arcsin\frac{x}{a} + C$</td><td>凑 $d(x/a)$ 或令 $x=a\sin t$</td></tr>
+              <tr><td>$\int\frac{dx}{x^2-a^2},\ \int\frac{dx}{a^2-x^2}$</td><td>$\frac{1}{2a}\ln\left|\frac{x-a}{x+a}\right|+C,\ \frac{1}{2a}\ln\left|\frac{x+a}{x-a}\right|+C$</td><td>裂项 $\frac{1}{2a}(\frac{1}{x-a}-\frac{1}{x+a})$</td></tr>
+              <tr><td>$\int\frac{dx}{\sqrt{x^2+a^2}},\ \int\frac{dx}{\sqrt{x^2-a^2}}$</td><td>$\ln(x+\sqrt{x^2+a^2})+C,\ \ln\left|x+\sqrt{x^2-a^2}\right|+C$</td><td><span class="warn">第二式须绝对值（兼顾 $x&lt;-a$）</span></td></tr>
+              <tr><td>$\int\tan x\,dx,\ \int\cot x\,dx$</td><td>$\ln|\sec x|+C,\ -\ln|\csc x|+C$</td><td>凑 $d\cos x / d\sin x$</td></tr>
+              <tr><td>$\int\sec x\,dx,\ \int\csc x\,dx$</td><td>$\ln|\sec x+\tan x|+C,\ \ln|\csc x-\cot x|+C$</td><td>同乘 $\sec x+\tan x$；$\csc x$ 亦化 $\ln|\tan\frac{x}{2}|+C$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="sec-7-2">7.2 换元速查、分部积分与有理函数</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>表 6：第二换元法常见代换速查</caption>
+            <thead>
+              <tr><th>被积结构</th><th>代换方式</th><th>恒等式 / 要点</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>$\sqrt{a^2-x^2}$</td><td>$x=a\sin t$</td><td>$1-\sin^2 t=\cos^2 t$</td></tr>
+              <tr><td>$\sqrt{x^2+a^2}$</td><td>$x=a\tan t$ 或 $a\sinh t$</td><td>$a^2\sinh^2 t + a^2 = a^2\cosh^2 t$</td></tr>
+              <tr><td>$\sqrt{x^2-a^2}$</td><td>$x=a\sec t$ 或 $a\cosh t$</td><td>$a^2\cosh^2 t - a^2 = a^2\sinh^2 t$，按 $x$ 正负分支去根号</td></tr>
+              <tr><td>$\frac{1}{x\sqrt{\cdots}}$ / 分母阶高</td><td>倒代换 $x = 1/t$</td><td>按 $x$ 符号确定 $\sqrt{t^2}=|t|$</td></tr>
+              <tr><td>多同底根式 / $\sqrt{ax^2+bx+c}$</td><td>幂指代换 / 欧拉代换</td><td>幂指取根指数最小公倍数；欧拉：$a&gt;0:\sqrt{a}x\pm t$，$c&gt;0:tx\pm\sqrt{c}$，实根：$t(x-\alpha)$</td></tr>
+              <tr><td>三角有理式</td><td>万能代换 $u=\tan\frac{x}{2}$</td><td>$dx=\frac{2\,du}{1+u^2}$，任意三角有理式必可积</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="outline">
+          <li><strong>分部积分法</strong>：$\int u\,dv = uv - \int v\,du$，目标是让 $\int v\,du$ 更简单。
+            <span class="sidenote-wrap">
+              <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">!</button>
+              <span class="sidenote"><span class="sidenote-symbol">!</span> 选 $u$ 顺序记作「反对幂指三」：越靠前越适合求导化简，越靠后越易凑进 $dv$。</span>
+            </span>
+            <ul class="outline">
+              <li>反三角、对数、多项式优先作 $u$（求导可消去或降次），指数、三角优先凑入 $dv$；</li>
+              <li>单一难积函数（如 $\ln x,\ \arctan x$）可乘 $1$ 令 $dv=dx$；指数与三角乘积分部两次形成循环后移项求解；含参幂次可建立递推式；</li>
+              <li>遇到 $\int [f(x)]^\alpha\,df(x)$ 须区分 $\alpha=-1$（对数）与 $\alpha\neq -1$（幂函数）。</li>
+            </ul>
+          </li>
+          <li><strong>有理与分段函数</strong>：假分式先综合除法降次（如 $\frac{2x^3-4x^2+x+3}{x+1}=2x^2-6x+7-\frac{4}{x+1}$），真分式按一次与无实根二次因式待定系数拆部分分式（如 $\frac{1}{x(x-1)^2}=\frac{A}{x}+\frac{B}{x-1}+\frac{C}{(x-1)^2}$）；分段函数各段积分后由分段点连续性定常数差，合并为单一 $C$。</li>
+          <li><strong>示范 · 根式代换</strong>（2016–2017 二-2）：求 $\displaystyle I = \int\frac{x^5}{\sqrt[4]{x^3+1}}\,dx$。
+            <ul class="outline">
+              <li><span class="step-mark step-mark--def">1'</span> 令 $t = \sqrt[4]{x^3+1}$，则 $x^3 = t^4 - 1$，两边微分得 $3x^2\,dx = 4t^3\,dt$，即 $x^2\,dx = \frac{4}{3}t^3\,dt$；</li>
+              <li><span class="step-mark step-mark--def">2'</span> 将被积分子拆为 $x^5\,dx = x^3\cdot(x^2\,dx)$，代入消去分母 $t$：
+                $$I = \int\frac{(t^4-1)\cdot\frac{4}{3}t^3\,dt}{t} = \frac{4}{3}\int(t^6-t^2)\,dt = \frac{4}{21}t^7 - \frac{4}{9}t^3 + C.$$
+              </li>
+              <li><span class="step-mark step-mark--def">3'</span> 回代 $t=(x^3+1)^{1/4}$，得 $I = \dfrac{4}{21}(x^3+1)^{7/4} - \dfrac{4}{9}(x^3+1)^{3/4} + C$。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <p class="star-note star-note--warn">典型不可初等积分（遇之须通过换元抵消、分部消项或交换积分次序绕开）：$\int e^{\pm x^2}dx,\ \int\frac{dx}{\ln x},\ \int\frac{\sin x}{x}dx,\ \int\sin(x^2)dx,\ \int\sqrt{1-k^2\sin^2 x}\,dx,\ \int\frac{dx}{\sqrt{1-k^2\sin^2 x}}$。</p>
+
+        <ul class="outline">
+          <li>
+            <span class="tag tag--eg">练习 &amp; 2019–2020 T10</span>计算 (1) $\displaystyle\int\frac{dx}{x\sqrt{x^4-2x^2-1}}\ (x&gt;0)$；(2) $\displaystyle\int\left(\frac{\arctan x}{x^2(1+x^2)}+\frac{\ln x}{x}\right)dx$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p><strong>(1) 倒代换</strong>：因 $x&gt;0$，令 $t=1/x&gt;0$，则 $dx=-t^{-2}\,dt$，根号内提 $t^{-4}$ 出根号为 $t^{-2}$：</p>
+                $$I = -\int\frac{t\,dt}{\sqrt{1-2t^2-t^4}} = -\frac{1}{2}\int\frac{d(t^2+1)}{\sqrt{2-(t^2+1)^2}} = -\frac{1}{2}\arcsin\frac{t^2+1}{\sqrt{2}} + C = -\frac{1}{2}\arcsin\frac{1+x^2}{\sqrt{2}x^2} + C.$$
+                <p><strong>(2) 裂项 + 分部积分</strong>：拆 $\frac{1}{x^2(1+x^2)}=\frac{1}{x^2}-\frac{1}{1+x^2}$，后两项直接凑 $d\arctan x$ 与 $d\ln x$，第一项分部：</p>
+                $$I = -\int\arctan x\,d\!\left(\frac{1}{x}\right) - \int\arctan x\,d\arctan x + \int\ln x\,d\ln x$$
+                $$= -\frac{\arctan x}{x} + \int\frac{dx}{x(1+x^2)} - \frac{1}{2}(\arctan x)^2 + \frac{1}{2}(\ln x)^2.$$
+                <p>再裂项 $\frac{1}{x(1+x^2)}=\frac{1}{x}-\frac{x}{1+x^2}$ 积分，得 $-\frac{\arctan x}{x}-\frac{1}{2}(\arctan x)^2+\frac{1}{2}(\ln x)^2+\ln|x|-\frac{1}{2}\ln(1+x^2)+C$。</p>
+              </div>
+            </details>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 8. 定积分与几何物理应用 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-8"><span class="sec-num">8</span>定积分与几何物理应用</h1>
+
+        <h2 id="sec-8-1">8.1 Riemann 积分、基本定理与计算技巧</h2>
+        <ul class="outline">
+          <li><strong>定义与可积性</strong>：最大子区间长 $\lambda(T)\to 0$ 时 $\sum f(\xi_i)\Delta x_i \to I$ 称可积；可积必有界（反例 $D(x)$）。三类充分条件：闭区间连续 / 有界且有限间断点 / 闭区间单调。</li>
+          <li><strong>基本性质</strong>：$\int_a^b dx=b-a$、线性、区间可加、换限反号、保号（<span class="warn">严格保号须 $f$ 连续非恒零</span>）、$|\int_a^b f|\le\int_a^b|f|$、估值 $m(b-a)\le\int_a^b f\le M(b-a)$。</li>
+          <li><strong>推广第一中值定理</strong>：$f,g\in C[a,b]$ 且 $g$ 不变号 $\Rightarrow \exists\xi\in[a,b]$ 使 $\int_a^b fg\,dx = f(\xi)\int_a^b g\,dx$ <span class="anno">（由 $m\int g\le\int fg\le M\int g$ 套介值定理即证；$g\equiv 1$ 退化为 $f(\xi)(b-a)$）</span>。</li>
+        </ul>
+
+        <section class="knot knot--thm" id="thm-ftc">
+          <p><span class="knot-label">Theorem 4</span><span class="knot-title">（微积分基本定理与 Newton–Leibniz 公式）</span><span class="knot-dot">.</span> 若 $f\in C[a,b]$，则变上限积分 $\Phi(x)=\int_a^x f(t)\,dt$ 是 $f$ 的一个原函数，满足 $\Phi'(x)=f(x)$。对一般可微上下限 $a(x), b(x)$，记 $G(u)=\int_c^u f(t)\,dt$，由复合链式法则即得求导公式与定积分基本公式：</p>
+          $$\frac{d}{dx}\int_{a(x)}^{b(x)} f(t)\,dt = \frac{d}{dx}\bigl[G(b(x))-G(a(x))\bigr] = f(b(x))b'(x) - f(a(x))a'(x), \qquad \int_a^b f(x)\,dx = F(b) - F(a).$$
+        </section>
+
+        <ul class="outline">
+          <li><strong>变限求导与换元要点</strong>：被积函数若含外变量 $x$，对 $t$ 而言它是常数，须先提到积分号外再求导，如 $\frac{d}{dx}\int_a^x g(x)f(t)\,dt = g'(x)\int_a^x f(t)\,dt + g(x)f(x)$；定积分换元须同步换上下限；分部积分 $\int_a^b u\,dv = [uv]_a^b-\int_a^b v\,du$。
+            <span class="sidenote-wrap">
+              <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">!</button>
+              <span class="sidenote"><span class="sidenote-symbol">!</span> 奇函数的变上限积分恒为偶函数；偶函数仅在下限取 $0$ 时才是奇函数。</span>
+            </span>
+          </li>
+          <li><strong>对称、奇偶与周期恒等式</strong>：
+            <ul class="outline">
+              <li>$\int_0^{\pi/2}f(\sin x)\,dx = \int_0^{\pi/2}f(\cos x)\,dx$（令 $t=\frac{\pi}{2}-x$）；$\int_0^1\sqrt{1-x^2}\,dx=\frac{\pi}{4}$（四分之一单位圆面积）；</li>
+              <li>$\int_0^\pi x f(\sin x)\,dx = \frac{\pi}{2}\int_0^\pi f(\sin x)\,dx$（令 $t=\pi-x$ 化为 $\pi\int_0^\pi f(\sin t)\,dt - I$ 后移项即得）；</li>
+              <li>对称区间 $[-a,a]$ 上「偶倍奇零」（任意函数可拆为偶部 $\frac{f(x)+f(-x)}{2}$ 与奇部 $\frac{f(x)-f(-x)}{2}$）；周期 $T$ 函数有 $\int_a^{a+nT}f = n\int_0^T f$。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="split-note">
+          <div>
+            <p><strong>Wallis 点火公式</strong>（$I_n=\int_0^{\pi/2}\sin^n x\,dx=\int_0^{\pi/2}\cos^n x\,dx$）：</p>
+            $$I_n = \begin{cases} \dfrac{(n-1)!!}{n!!}\cdot\dfrac{\pi}{2}, &amp; n\text{ 为正偶数} \\[6pt] \dfrac{(n-1)!!}{n!!}, &amp; n&gt;1\text{ 为奇数} \end{cases}$$
+          </div>
+          <div class="split-note-side">
+            <p><strong class="accent">分部递推 1 步来源</strong></p>
+            <p>$I_n = -\int_0^{\pi/2}\sin^{n-1}x\,d\cos x = (n-1)\int_0^{\pi/2}\sin^{n-2}x(1-\sin^2 x)\,dx = (n-1)I_{n-2}-(n-1)I_n$，移项得 $I_n=\frac{n-1}{n}I_{n-2}$，配初值 $I_0=\frac{\pi}{2},\ I_1=1$ 逐次降阶。</p>
+          </div>
+        </div>
+
+        <h2 id="sec-8-2">8.2 元素法（几何与物理应用）</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>表 7：定积分几何与物理元素法速查</caption>
+            <thead>
+              <tr><th>应用类型</th><th>微元表达式</th><th>公式与说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>平面面积</td><td>$|f-g|\,dx$ 或 $\frac{1}{2}r^2 d\theta$</td><td>参数 $\int_{t_1}^{t_2}\psi\varphi'\,dt$；极坐标 $\frac{1}{2}\int_\alpha^\beta r^2(\theta)\,d\theta$</td></tr>
+              <tr><td>旋转体体积</td><td>$\pi f^2 dx$ / $2\pi x|f|dx$ / $A(x)dx$</td><td>绕 $x$ 轴圆盘法；绕 $y$ 轴（$x\ge 0$）套筒法；已知截面面积法</td></tr>
+              <tr><td>弧长与侧面积</td><td>$ds=\sqrt{dx^2+dy^2}$</td><td>参数 $\sqrt{\varphi'^2+\psi'^2}\,dt$；极坐标 $\sqrt{r^2+r'^2}\,d\theta$；侧面积 $\int 2\pi R\,ds$</td></tr>
+              <tr><td>平均值与重心</td><td>$dM_y=x\,dA,\ dM_x=\frac{f+g}{2}dA$</td><td>$\bar{y}_{\text{均}}=\frac{1}{b-a}\int f$；$\bar{x}=\frac{1}{A}\int x(f-g)dx$，$\bar{y}=\frac{1}{2A}\int(f^2-g^2)dx$</td></tr>
+              <tr><td>物理微元</td><td>$dF=\rho gh\,dS,\ dW=F\,ds$</td><td>引力 $G\frac{m\,dM}{r^2}$、质量 $\lambda\,dx$、动能 $\frac{1}{2}v^2dm$、转动惯量 $r^2dm$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="outline">
+          <li><strong>五类常见极坐标曲线</strong>：玫瑰线 $r=a\cos n\theta$ 或 $a\sin n\theta$（奇 $n$ 瓣、偶 $2n$ 瓣）、心脏线 $r=a(1+\cos\theta)$、双纽线 $r^2=a^2\cos 2\theta$、阿基米德螺线 $r=a\theta$、对数螺线 $r=ae^{k\theta}$。</li>
+          <li><strong>示范 · 星形线弧长</strong>（$x=\cos^3 t,\ y=\sin^3 t,\ t\in[0,2\pi]$）：
+            <ul class="outline">
+              <li><span class="step-mark step-mark--def">1'</span> 算导数 $x'=-3\cos^2 t\sin t,\ y'=3\sin^2 t\cos t$，得弧微分 $ds=3|\sin t\cos t|\,dt = \frac{3}{2}|\sin 2t|\,dt$；</li>
+              <li><span class="step-mark step-mark--def">2'</span> 由四象限对称性化为单瓣：$s = 4\cdot\frac{3}{2}\int_0^{\pi/2}\sin 2t\,dt = 6\int_0^{\pi/2}\sin u\,du = 6$。</li>
+            </ul>
+          </li>
+          <li>
+            <span class="tag tag--eg">练习 · 2024–2025 &amp; 26数学二4</span>(1) 求 $y=1-x^2$ 与 $x$ 轴围成区域绕 $y$ 轴旋转的体积，及极坐标 $r=\sin 3\theta\ (0\le\theta\le\frac{\pi}{3})$ 围成面积；(2) 线密度为 $1$ 的均匀细棒端点在 $(-1,0), (1,0)$，求其对 $(0,1)$ 处质量为 $m$ 的质点的万有引力。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p><strong>(1) 体积与极坐标面积</strong>：因区域关于 $y$ 轴对称，只取右半 $x\in[0,1]$ 用套筒法得 $V=\int_0^1 2\pi x(1-x^2)\,dx = 2\pi\left[\frac{x^2}{2}-\frac{x^4}{4}\right]_0^1=\frac{\pi}{2}$。极坐标单瓣面积令 $u=3\theta$ 并套 Wallis 公式：$S=\frac{1}{2}\int_0^{\pi/3}\sin^2 3\theta\,d\theta = \frac{1}{6}\int_0^\pi\sin^2 u\,du = \frac{1}{3}\int_0^{\pi/2}\sin^2 u\,du = \frac{\pi}{12}$。</p>
+                <p><strong>(2) 万有引力元素法</strong>：在 $x$ 处取微元 $dm=1\cdot dx$，距质点距离 $r=\sqrt{1+x^2}$。由对称性水平分力抵消，竖直分力微元 $dF_y = G\frac{m\,dx}{1+x^2}\cdot\frac{1}{\sqrt{1+x^2}} = \frac{Gm\,dx}{(1+x^2)^{3/2}}$。积分并令 $x=\tan t$：</p>
+                $$F = 2Gm\int_0^1\frac{dx}{(1+x^2)^{3/2}} = 2Gm\int_0^{\pi/4}\cos t\,dt = \sqrt{2}Gm\quad\text{（方向沿 }y\text{ 轴负向）}.$$
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">2019–2020 T12</span>计算定积分 $\displaystyle I=\int_0^1\frac{\ln(1+2x+x^2)}{1+x^2}\,dx$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>先利用 $1+2x+x^2=(1+x)^2$ 并作三角代换 $x=\tan\theta\ (\theta\in[0,\frac{\pi}{4}])$，消去分母 $1+x^2=\sec^2\theta$：</p>
+                $$I = 2\int_0^{\pi/4}\ln(1+\tan\theta)\,d\theta = 2J.$$
+                <p>对 $J$ 作区间再现换元 $u=\frac{\pi}{4}-\theta$，利用 $\tan(\frac{\pi}{4}-u)=\frac{1-\tan u}{1+\tan u}$ 得 $1+\tan(\frac{\pi}{4}-u)=\frac{2}{1+\tan u}$：</p>
+                $$J = \int_0^{\pi/4}\ln\frac{2}{1+\tan u}\,du = \frac{\pi}{4}\ln 2 - J \implies J = \frac{\pi}{8}\ln 2 \implies I = \frac{\pi}{4}\ln 2.$$
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">2022–2023 T12</span>设 $f$ 在 $[0,1]$ 连续，$g$ 单调递增且 $g'$ 连续，证明存在 $\xi\in[0,1]$ 使 $\int_0^1 fg\,dx = g(0)\int_0^\xi f\,dx + g(1)\int_\xi^1 f\,dx$（积分第二中值定理）。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>令变上限积分 $F(x)=\int_0^x f(t)\,dt$，则 $F(0)=0,\ F'(x)=f(x)$。对左端分部积分：</p>
+                $$\int_0^1 f(x)g(x)\,dx = \bigl[F(x)g(x)\bigr]_0^1 - \int_0^1 F(x)g'(x)\,dx = g(1)F(1) - \int_0^1 F(x)g'(x)\,dx.$$
+                <p>因 $g$ 单调递增故 $g'(x)\ge 0$ 不变号，且 $F, g'\in C[0,1]$，由推广定积分第一中值定理存在 $\xi\in[0,1]$ 使 $\int_0^1 Fg'\,dx = F(\xi)\int_0^1 g'\,dx = F(\xi)[g(1)-g(0)]$。回代整理：</p>
+                $$g(1)F(1) - F(\xi)[g(1)-g(0)] = g(0)F(\xi) + g(1)[F(1)-F(\xi)] = g(0)\int_0^\xi f\,dx + g(1)\int_\xi^1 f\,dx.$$
+              </div>
+            </details>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 9. 广义积分与 Γ 函数 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-9"><span class="sec-num">9</span>广义积分与 Γ 函数</h1>
+
+        <h2 id="sec-9-1">9.1 反常积分定义与敛散判别</h2>
+        <ul class="outline">
+          <li><strong>两类定义</strong>：无穷限 $\int_a^{+\infty}f = \lim_{X\to+\infty}\int_a^X f$；瑕点 $a$（去心邻域无界）$\int_a^b f = \lim_{\varepsilon\to 0^+}\int_{a+\varepsilon}^b f$。双向无穷限与区间内瑕点须拆成两段且<strong>各自收敛</strong>。</li>
+          <li><strong>$p$-积分标尺</strong>（$a &gt; 0$；无穷远要衰减足够快 $p&gt;1$ 敛，瑕点发散不能太猛 $p&lt;1$ 敛）：
+            $$\int_a^{+\infty}\frac{dx}{x^p} = \begin{cases} \dfrac{a^{1-p}}{p-1}, &amp; p &gt; 1\text{（收敛）} \\ +\infty, &amp; p \le 1\text{（发散）} \end{cases} \qquad \int_a^b\frac{dx}{(b-x)^p} = \begin{cases} \dfrac{(b-a)^{1-p}}{1-p}, &amp; p &lt; 1\text{（收敛）} \\ +\infty, &amp; p \ge 1\text{（发散）} \end{cases}$$
+          </li>
+          <li><strong>敛散判别法</strong>（设 $f, g \ge 0$ 连续）：
+            <ul class="outline">
+              <li><span class="step-mark">1°</span><strong>单调有界与比较判别</strong>：非负积分 $\int_a^{+\infty}f$ 收敛 $\iff$ 变上限积分 $F(X)$ 有上界；若 $0\le f\le g$，则大收敛推小收敛、小发散推大发散。</li>
+              <li><span class="step-mark">2°</span><strong>比较判别极限形式</strong>：设 $\lim\frac{f}{g}=\lambda$（取无穷远或瑕点极限）：$0&lt;\lambda&lt;+\infty$ 时两者同敛散；$\lambda=0$ 且 $\int g$ 敛 $\Rightarrow \int f$ 敛；$\lambda=+\infty$ 且 $\int g$ 散 $\Rightarrow \int f$ 散。</li>
+              <li><span class="step-mark">3°</span><strong>Cauchy 极限判别法</strong>（直接拿 $p$-积分当标尺）：无穷远取 $p$ 使 $\lim_{x\to+\infty}x^p f(x)=\lambda$，借 $\int_a^{+\infty}\frac{dx}{x^p}$（$p&gt;1$ 敛）判定；瑕点 $a$ 取 $q$ 使 $\lim_{x\to a^+}(x-a)^q f(x)=\lambda$，借 $\int_a^b\frac{dx}{(x-a)^q}$（$q&lt;1$ 敛）判定。</li>
+              <li><span class="step-mark">4°</span><strong>绝对收敛与条件收敛</strong>：若 $\int|f|$ 收敛则称绝对收敛（必收敛）；若 $\int f$ 收敛而 $\int|f|$ 发散称条件收敛 <span class="anno">（如 $\int_1^{+\infty}\frac{\sin x}{x}\,dx$）</span>。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="sec-9-2">9.2 Γ 函数与典型反常积分</h2>
+        <div class="split-note">
+          <div>
+            <p><strong>$\Gamma$ 函数定义</strong>（$s &gt; 0$，收敛性在 $0^+$ 由 $1-s&lt;1$ 保证，在 $+\infty$ 由 $e^{-x}$ 指数衰减保证）：</p>
+            $$\Gamma(s) = \int_0^{+\infty} x^{s-1} e^{-x}\,dx$$
+            <p class="star-note star-note--thm">余元公式：$\Gamma(s)\Gamma(1-s) = \dfrac{\pi}{\sin(s\pi)}\ (0&lt;s&lt;1)$，令 $s=\frac{1}{2}$ 立得 $\Gamma\!\left(\frac{1}{2}\right)=\sqrt{\pi}$。</p>
+          </div>
+          <div class="split-note-side">
+            <p><strong class="accent">分部递推与特值</strong></p>
+            <p>分部积分：$\Gamma(s+1) = -\int_0^{+\infty}x^s\,de^{-x} = \bigl[-x^s e^{-x}\bigr]_0^{+\infty} + s\int_0^{+\infty}x^{s-1}e^{-x}\,dx = s\Gamma(s)$。<br>由 $\Gamma(1)=\int_0^{+\infty}e^{-x}\,dx=1$ 逐次递推得 $\Gamma(n+1)=n!\ (n\in\mathbb{N}_+)$。</p>
+          </div>
+        </div>
+
+        <ul class="outline">
+          <li>
+            <span class="tag tag--eg">2018–2019 T9</span>已知 Dirichlet 积分 $\displaystyle\int_0^{+\infty}\frac{\sin x}{x}\,dx=\frac{\pi}{2}$，求 $\displaystyle I=\int_0^{+\infty}\frac{\sin^2 x}{x^2}\,dx$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>将 $\frac{dx}{x^2}=-d(\frac{1}{x})$ 分部积分，注意边界项在 $x\to 0^+$ 时 $\frac{\sin^2 x}{x}\sim x\to 0$，在 $x\to+\infty$ 时亦趋于 $0$：</p>
+                $$I = -\int_0^{+\infty}\sin^2 x\,d\!\left(\frac{1}{x}\right) = \left[-\frac{\sin^2 x}{x}\right]_0^{+\infty} + \int_0^{+\infty}\frac{2\sin x\cos x}{x}\,dx = \int_0^{+\infty}\frac{\sin 2x}{2x}\,d(2x) = \frac{\pi}{2}.$$
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">2019–2020 T9</span>计算反常积分 $\displaystyle I = \int_1^{+\infty}\frac{dx}{x\sqrt{1+x^4}}$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>令 $t=\sqrt{1+x^4}$，则 $x^4=t^2-1$，两端取对数求导或直接微分得 $4x^3\,dx=2t\,dt \Rightarrow \frac{dx}{x}=\frac{2t\,dt}{4x^4}=\frac{t\,dt}{2(t^2-1)}$，上下限变为 $\sqrt{2}\to+\infty$：</p>
+                $$I = \frac{1}{2}\int_{\sqrt{2}}^{+\infty}\frac{dt}{t^2-1} = \frac{1}{4}\left[\ln\left|\frac{t-1}{t+1}\right|\right]_{\sqrt{2}}^{+\infty} = -\frac{1}{4}\ln\frac{\sqrt{2}-1}{\sqrt{2}+1} = \frac{1}{4}\ln\frac{\sqrt{2}+1}{\sqrt{2}-1} = \frac{1}{2}\ln(\sqrt{2}+1).$$
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">2016–2017 二-3</span>计算反常积分 $\displaystyle I = \int_0^{+\infty}\frac{dx}{1+x^4}$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>作倒代换 $x=1/t$ 得 $I=\int_0^{+\infty}\frac{t^2}{1+t^4}\,dt$。将两式相加取半，分子分母同除 $x^2$，并配出 $u=x-\frac{1}{x}$（其微分 $du=(1+\frac{1}{x^2})\,dx$ 且 $u^2+2=x^2+\frac{1}{x^2}$）：</p>
+                $$I = \frac{1}{2}\int_0^{+\infty}\frac{1+\frac{1}{x^2}}{\left(x-\frac{1}{x}\right)^2+2}\,dx = \frac{1}{2}\int_{-\infty}^{+\infty}\frac{du}{u^2+2} = \frac{1}{2\sqrt{2}}\left[\arctan\frac{u}{\sqrt{2}}\right]_{-\infty}^{+\infty} = \frac{\pi}{2\sqrt{2}}.$$
+              </div>
+            </details>
+          </li>
+        </ul>
+      </section>
+
+      <nav class="note-bottom-nav" aria-label="页面底部导航">
+        <a class="note-bottom-link" href="../index.html">← 返回课程主页</a>
+        <a class="note-bottom-link" id="noteBottomTop" href="#lectureMain">↑ 回到顶部</a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="../assets/courses.js"></script>
+  <script defer src="../assets/lecture.js"></script>
+</body>
+</html>

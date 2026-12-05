@@ -14,7 +14,15 @@
 │   ├── lecture.css              # 公共阅读版样式表
 │   └── lecture.js               # 公共脚本（KaTeX 渲染、目录导航、课程切换、边注布局）
 └── notes/
-    └── pde-quiz-review.html     # 偏微分方程（PDE）小测复习手册
+    ├── pde-quiz-review.html     # 偏微分方程（PDE）小测复习手册
+    ├── complex-analysis.html    # 复变函数 课程笔记
+    ├── numerical-analysis.html  # 数值分析方法 课程笔记
+    ├── calculus-1.html          # 微积分（甲）Ⅰ 课程笔记
+    ├── c-programming.html       # C 语言程序设计基础 课程笔记
+    ├── linear-algebra.html      # 线性代数 课程笔记
+    ├── calculus-2.html          # 微积分（甲）Ⅱ 课程笔记
+    ├── physics-1.html           # 大学物理（甲）Ⅰ 课程笔记
+    └── ode.html                 # 常微分方程 课程笔记
 ```
 
 后续新增课程笔记只需两步：

@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数值分析方法 课程笔记</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/lecture.css">
+</head>
+<body class="mode-concise" data-note-id="numerical-analysis" data-root-prefix="../">
+  <a class="skip-link" href="#lectureMain">跳至正文</a>
+  <div class="read-progress" aria-hidden="true"></div>
+  <div class="mobile-bar">
+    <span class="mobile-bar-title">数值分析方法</span>
+    <div class="mobile-bar-actions"><a class="toc-btn" href="../index.html" style="text-decoration:none;display:inline-flex;align-items:center;">主页</a><button class="toc-btn" type="button" id="tocToggle" aria-expanded="false" aria-controls="tocRail">目录</button></div>
+  </div>
+  <div class="toc-backdrop" id="tocBackdrop"></div>
+  <div class="toc-hover-zone" id="tocHoverZone">
+    <button class="toc-edge-tab" type="button" id="tocEdgeTab" aria-label="展开目录" title="展开目录">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <aside class="toc-rail" id="tocRail" aria-label="文档目录">
+    <div class="toc-nav-hub">
+      <a class="toc-home-link" href="../index.html">← 返回课程主页</a>
+      <details class="toc-course-switcher">
+        <summary>切换课程</summary>
+        <ul class="toc-course-list" id="tocCourseList">
+          <li><a href="../notes/numerical-analysis.html" aria-current="page">数值分析方法 笔记<span class="toc-course-meta">数学 · 2026-12-05</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <div class="toc-header">
+      <div class="toc-heading">本页目录</div>
+      <button class="toc-collapse-btn" type="button" id="tocCollapseBtn" aria-label="收起目录" title="收起目录" aria-expanded="true" aria-controls="tocRail">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2.5" width="12" height="11" rx="1.8"/>
+          <line x1="6" y1="2.5" x2="6" y2="13.5"/>
+          <polyline class="toc-collapse-arrow" points="10.5,6.2 8.7,8 10.5,9.8"/>
+        </svg>
+        <span class="toc-collapse-label">收起</span>
+      </button>
+    </div>
+    <nav aria-label="章节导航">
+      <ul class="toc-list" id="tocList"></ul>
+    </nav>
+    <div class="toc-footer">
+      <a class="toc-top-link" id="tocTopLink" href="#lectureMain">↑ 返回顶部</a>
+    </div>
+  </aside>
+
+  <div class="page-shell">
+    <main class="lecture-main" id="lectureMain" tabindex="-1">
+      <nav class="site-breadcrumb" aria-label="位置导航">
+        <a href="../index.html">课程主页</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span>数值分析方法</span>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-current">课程笔记</span>
+      </nav>
+      <header class="note-header">
+        <h1 class="note-header-title">数值分析方法</h1>
+        <div class="note-header-meta">
+          <span><span class="tag tag--thm">数学</span>大二秋冬 · 手写笔记</span>
+          <span>OneNote 原稿 14 页</span>
+          <span>2026-12-05</span>
+        </div>
+      </header>
+
+      <!-- ==================== 1 数值基础与非线性方程求根 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-1"><span class="sec-num">1</span>数值基础与非线性方程求根</h1>
+
+        <h2 id="sec-1-1">1.1 浮点表示、误差与稳定性</h2>
+        <ul class="outline">
+          <li>
+            <span class="mark-key">IEEE 754 浮点数</span>：$1\text{ Byte} = 8\text{ bits}$；单精度 <code>single</code> 占 $4\text{ B} = 32\text{ bits}$，双精度 <code>double</code> 占 $8\text{ B} = 64\text{ bits}$。双精度依次由 $1\text{ bit}$ 符号位 $s$、$11\text{ bits}$ 阶码 $c$ 与 $52\text{ bits}$ 小数尾数 $f$ 组成：
+            $$x = (-1)^s \times (1 + f) \times 2^{c - 1023}$$
+          </li>
+          <li>
+            <span class="mark-key">有效数字与机器浮点映射</span>：设 $p^*$ 为真值 $p \neq 0$ 的近似值，若相对误差满足 $\dfrac{\lvert p - p^*\rvert}{\lvert p\rvert} \le 5 \times 10^{-t}$，则称 $p^*$ 具有 $t$ 位有效数字（取满足不等式的最大非负整数 $t$）。
+            <ul class="outline">
+              <li>计算机采用十进制 $k$ 位截断保留有效位时，相对误差上限约为 $10^{-k+1}$（四舍五入时为 $5 \times 10^{-k}$）。</li>
+              <li>记 $\operatorname{fl}(\cdot)$ 为含舍入误差的浮点映射，计算机执行算术运算均遵循「取浮点 $\to$ 运算 $\to$ 再取浮点」流程。</li>
+            </ul>
+          </li>
+          <li>
+            <span class="mark-key">近似相消（Cancellation）</span>：两相近浮点数的首 $p$ 位有效数字相同：
+            $$\operatorname{fl}(x) = 0.d_1 d_2\cdots d_p \alpha_{p+1}\cdots \alpha_k \times 10^n,\qquad \operatorname{fl}(y) = 0.d_1 d_2\cdots d_p \beta_{p+1}\cdots \beta_k \times 10^n$$
+            直接相减得 $\operatorname{fl}\bigl(\operatorname{fl}(x) - \operatorname{fl}(y)\bigr) = 0.\sigma_{p+1}\cdots \sigma_k \times 10^{n-p}$，会丢失 $p$ 位有效数字。须通过代数改写避免相近数相减，例如将 $x^2 - y^2$ 改写为 $(x+y)(x-y)$，或对根式差做分子有理化。
+          </li>
+          <li><span class="mark-key">稳定性（Stability）</span>：衡量算法对初始数据或舍入扰动的敏感程度。误差在传播中保持有界衰减为稳定（stable），随步数发散为不稳定（unstable），仅在步长或参数满足特定限制时有界为条件稳定（conditionally stable）。</li>
+          <li>
+            <span class="mark-key">收敛速度（Rate of Convergence）</span>：
+            <ul class="outline">
+              <li>对序列 $\{\alpha_n\}$，若存在常数 $K &gt; 0$ 使 $n$ 充分大时 $\lvert \alpha_n - \alpha\rvert \le K\lvert\beta_n\rvert$，记 $\alpha_n = \alpha + O(\beta_n)$；常找最大 $p &gt; 0$ 使 $\alpha_n = \alpha + O(n^{-p})$，称 $p$ 为收敛阶。</li>
+              <li>对步长函数类似有 $F(h) = L + O(h^p)$。若误差 $E(h) \approx C h^p$，两边取对数得 $\ln E(h) \approx \ln C + p\ln h$，数值实验时在双对数图上斜率即为阶数 $p$。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="sec-1-2">1.2 单变量非线性方程求根</h2>
+        <p>科学计算中区分解析解、半解析解与数值解，以及由模型参数算响应的正演（forward modeling）与由观测反推参数的反演（inverse problem）。求根问题 $f(p) = 0$ 是最基础的反演原型。</p>
+
+        <ul class="outline">
+          <li>
+            <span class="step-mark">1°</span><span class="mark-key">二分法（Bisection Method）</span>：设 $f \in C[a,b]$ 且 $f(a)f(b) &lt; 0$，每次取中点 $p_n = \frac{1}{2}(a_n + b_n)$ 并保留异号半区间，第 $n$ 步满足
+            $$\lvert p_n - p\rvert \le \frac{1}{2}(b_n - a_n) = \frac{1}{2}\cdot\frac{b - a}{2^{n-1}} = \frac{b - a}{2^n} \implies p_n = p + O\!\left(\frac{1}{2^n}\right)$$
+          </li>
+          <li>
+            <span class="step-mark">2°</span><span class="mark-key">不动点迭代（Fixed-Point Iteration）</span>：将 $f(p) = 0$ 改写为等价辅助方程 $p = g(p)$（如 $f(p) = p - g(p) = 0$），构造迭代 $p_n = g(p_{n-1})$。若 $g$ 连续且序列收敛于 $p$，则 $p = \lim_{n\to\infty} g(p_{n-1}) = g(\lim_{n\to\infty} p_{n-1}) = g(p)$ 必为不动点。
+            <ul class="outline">
+              <li><strong>存在性</strong>：若 $g \in C[a,b]$ 且将 $[a,b]$ 映入自身（$g([a,b]) \subseteq [a,b]$，直观上两端满足 $g(a) \ge a,\ g(b) \le b$），由介值定理至少存在一个不动点。</li>
+              <li><strong>唯一性与收敛性</strong>：若进一步在 $(a,b)$ 上存在常数 $k \in (0,1)$ 使 $\lvert g'(x)\rvert \le k &lt; 1$（压缩映射，每步误差至少缩小 $k$ 倍），则不动点唯一且任意初值 $p_0 \in [a,b]$ 均收敛。</li>
+            </ul>
+          </li>
+          <li>
+            <span class="step-mark">3°</span><span class="mark-key">牛顿法（Newton's Method）</span>：将 $f(p)$ 在近似值 $p_0$ 处泰勒展开
+            $$0 = f(p) = f(p_0) + (p - p_0)f'(p_0) + \frac{(p - p_0)^2}{2}f''(\xi_p)$$
+            略去二阶余项并解出 $p \approx p_0 - \dfrac{f(p_0)}{f'(p_0)}$，得迭代格式
+            $$p_n = p_{n-1} - \frac{f(p_{n-1})}{f'(p_{n-1})}$$
+            <span class="warn">初值注意</span>：迭代点处不可出现 $f'(p_{n-1}) = 0$（例如 $f(x) = -x^3 - \cos x$ 取 $p_0 = 0$ 时 $f'(0) = 0$，分母为零导致失败）。
+          </li>
+        </ul>
+
+        <section class="knot knot--thm" id="thm-1">
+          <p><span class="knot-label">定理 1</span><span class="knot-title">（迭代收敛阶与牛顿法二阶收敛）</span><span class="knot-dot">.</span> 若存在 $\alpha &gt; 0$ 与 $\lambda &gt; 0$ 使 $\displaystyle\lim_{n\to\infty}\frac{\lvert p_{n+1} - p\rvert}{\lvert p_n - p\rvert^\alpha} = \lambda$，称迭代序列具有 $\alpha$ 阶收敛。将不动点函数在 $p$ 处展开：</p>
+          $$p_{n+1} - p = g(p_n) - g(p) = g'(p)(p_n - p) + \frac{g''(p)}{2}(p_n - p)^2 + \frac{g'''(\xi)}{6}(p_n - p)^3$$
+          <p>当 $0 &lt; \lvert g'(p)\rvert &lt; 1$ 时，$p_{n+1} - p \sim g'(p)(p_n - p)$ 为<strong>一阶（线性）收敛</strong>；牛顿法对应 $g(x) = x - \dfrac{f(x)}{f'(x)}$，求导得 $g'(x) = \dfrac{f(x)f''(x)}{[f'(x)]^2}$，在单根处 $f(p) = 0$ 而 $f'(p) \neq 0$，故 $g'(p) = 0$，主导项降为平方项，实现<strong>二阶收敛</strong>。<span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button><span class="sidenote"><span class="sidenote-symbol">?</span> 若 $p$ 为 $m$ 重根（$m \ge 2$），则 $g'(p) = 1 - 1/m \neq 0$，牛顿法退化为线性收敛。</span></span></p>
+        </section>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>求根方法</th>
+                <th>迭代格式</th>
+                <th>收敛阶</th>
+                <th>主要条件与特点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>二分法</td>
+                <td>取异号区间中点</td>
+                <td>$O(2^{-n})$（线性）</td>
+                <td>全局必收敛，仅需连续与端异号，不需导数</td>
+              </tr>
+              <tr>
+                <td>不动点迭代</td>
+                <td>$p_n = g(p_{n-1})$</td>
+                <td>一般一阶</td>
+                <td>需 $\lvert g'(x)\rvert \le k &lt; 1$，收敛快慢由 $\lvert g'(p)\rvert$ 决定</td>
+              </tr>
+              <tr>
+                <td>牛顿法</td>
+                <td>$p_n = p_{n-1} - \dfrac{f(p_{n-1})}{f'(p_{n-1})}$</td>
+                <td>单根二阶</td>
+                <td>局部极快，但需算 $f'$ 且对初值敏感、重根降阶</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== 2 非线性方程组 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-2"><span class="sec-num">2</span>非线性方程组</h1>
+
+        <h2 id="sec-2-1">2.1 向量范数与序列收敛</h2>
+        <p>下文向量均默认列向量 $\mathbf{x} = (x_1, \dots, x_n)^T \in \mathbb{R}^n$。向量范数 $\|\cdot\|$ 满足正定性（$\|\mathbf{x}\| \ge 0$ 且等号当且仅当 $\mathbf{x} = \mathbf{0}$）、齐次性（$\|\alpha\mathbf{x}\| = \lvert\alpha\rvert\|\mathbf{x}\|$）与三角不等式（$\|\mathbf{x} + \mathbf{y}\| \le \|\mathbf{x}\| + \|\mathbf{y}\|$），并诱导距离 $D(\mathbf{x},\mathbf{y}) = \|\mathbf{x} - \mathbf{y}\|$。</p>
+        <ul class="outline">
+          <li>
+            <strong>常用 $l_p$ 范数</strong>：
+            $$\|\mathbf{x}\|_1 = \sum_{i=1}^n \lvert x_i\rvert,\qquad \|\mathbf{x}\|_p = \left(\sum_{i=1}^n \lvert x_i\rvert^p\right)^{\!1/p},\qquad \|\mathbf{x}\|_\infty = \max_{1 \le i \le n} \lvert x_i\rvert$$
+          </li>
+          <li><strong>向量序列收敛</strong>：若对任意 $\varepsilon &gt; 0$，存在 $N_\varepsilon$ 使所有 $k \ge N_\varepsilon$ 满足 $\|\mathbf{x}^{(k)} - \mathbf{x}\| &lt; \varepsilon$，则记 $\lim_{k\to\infty}\mathbf{x}^{(k)} = \mathbf{x}$。</li>
+          <li>
+            <strong>范数等价与误差估计</strong>：对任意 $\mathbf{x} \in \mathbb{R}^n$ 恒有 <span class="hl">$\|\mathbf{x}\|_\infty \le \|\mathbf{x}\|_2 \le \sqrt{n}\|\mathbf{x}\|_\infty$</span>，由此立得误差传递关系：
+            $$\|\mathbf{x}^{(k)} - \mathbf{x}\|_\infty &lt; \varepsilon \implies \|\mathbf{x}^{(k)} - \mathbf{x}\|_2 &lt; \sqrt{n}\,\varepsilon,\qquad \|\mathbf{x}^{(k)} - \mathbf{x}\|_2 &lt; \varepsilon \implies \|\mathbf{x}^{(k)} - \mathbf{x}\|_\infty &lt; \varepsilon$$
+          </li>
+        </ul>
+
+        <h2 id="sec-2-2">2.2 多元牛顿法与最速下降法</h2>
+        <div class="split-note">
+          <div>
+            <ul class="outline">
+              <li>
+                <span class="step-mark">1°</span><span class="mark-key">多元牛顿法</span>：对 $\mathbf{F}(\mathbf{x}) = \mathbf{0}$，用雅可比矩阵 $J(\mathbf{x}) = \bigl(\partial f_i / \partial x_j\bigr)$ 线性化：
+                $$\mathbf{x}^{(k)} = \mathbf{x}^{(k-1)} - J\bigl(\mathbf{x}^{(k-1)}\bigr)^{-1}\mathbf{F}\bigl(\mathbf{x}^{(k-1)}\bigr)$$
+                <ul class="outline">
+                  <li>实际计算不显式求逆，而是令增量 $\mathbf{y}^{(k-1)} = J(\mathbf{x}^{(k-1)})^{-1}\mathbf{F}(\mathbf{x}^{(k-1)})$，先解线性方程组 $J(\mathbf{x}^{(k-1)})\mathbf{y}^{(k-1)} = \mathbf{F}(\mathbf{x}^{(k-1)})$，再更新 $\mathbf{x}^{(k)} = \mathbf{x}^{(k-1)} - \mathbf{y}^{(k-1)}$。</li>
+                  <li>优点是局部二阶收敛极快；缺点是每步均需组装并求解线性系统，且要求初值离真解较近。</li>
+                </ul>
+              </li>
+              <li>
+                <span class="step-mark">2°</span><span class="mark-key">最速下降法（Steepest Descent）</span>：将求根转为极小化非负目标函数 $g(\mathbf{x}) = \sum_{i=1}^n f_i^2(\mathbf{x}) = 0$，沿负梯度方向更新：
+                $$\mathbf{x}^{(k)} = \mathbf{x}^{(k-1)} - \alpha\,\nabla g\bigl(\mathbf{x}^{(k-1)}\bigr)$$
+                其中步长 $\alpha &gt; 0$ 由一维搜索选取使 $g$ 下降。
+              </li>
+            </ul>
+          </div>
+          <div class="split-note-side">
+            <p><strong class="accent">※ 组合使用思路</strong></p>
+            <p>最速下降法仅线性收敛、后期较慢，但对初值不敏感、总能降低残差；实务中常先用最速下降法走若干步逼近解的邻域，再切换牛顿法快速精确收敛。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3 线性方程组求解 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-3"><span class="sec-num">3</span>线性方程组求解</h1>
+
+        <h2 id="sec-3-1">3.1 直接法：高斯消元与矩阵分解</h2>
+        <ul class="outline">
+          <li>
+            <span class="step-mark">1°</span><span class="mark-key">高斯消元法（选主元）</span>：消元乘子形如 $a_{ik}/a_{kk}$，若主元 $a_{kk}$ 相对同行或同列过小甚至为零，会急剧放大舍入误差。计算总复杂度为 $O(n^3)$。
+            <ul class="outline">
+              <li><strong>比例部分选主元</strong>：预先计算各行比例因子 $s_i = \max_j \lvert a_{ij}\rvert$，第 $k$ 步在下方候选行中寻找使 $\lvert a_{ik}\rvert / s_i$ 最大的行交换至第 $k$ 行，再执行消元。</li>
+            </ul>
+          </li>
+          <li>
+            <span class="step-mark">2°</span><span class="mark-key">LU 与 Cholesky 分解</span>：将系数阵拆分为下三角阵 $L$ 与上三角阵 $U$ 之积 $A = LU$（带行交换时写作 $PA = LU$，$P$ 为置换矩阵）。
+            <ul class="outline">
+              <li><strong>复杂度优势</strong>：求 $L, U$ 耗时 $O(n^3)$；一旦分解完成，面对多个不同右端项 $\mathbf{b}$ 时仅需两次三角回代（先解 $L\mathbf{y} = \mathbf{b}$，再解 $U\mathbf{x} = \mathbf{y}$），每次仅耗时 $O(n^2)$。</li>
+              <li><strong>严格对角占优阵</strong>（$\lvert a_{ii}\rvert &gt; \sum_{j \neq i}\lvert a_{ij}\rvert$）：必非奇异，且直接高斯消元无需换行即可保持数值稳定。</li>
+              <li><strong>对称正定矩阵</strong>：存在唯一 Cholesky 分解 $A = LL^T$（$L$ 对角元为正），无需选主元且计算量减半。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="sec-3-2">3.2 矩阵范数、谱半径与矩阵收敛</h2>
+        <ul class="outline">
+          <li>
+            <strong>矩阵范数</strong>：满足正定性、齐次性、三角不等式及相容次乘性 $\|AB\| \le \|A\|\|B\|$。常用两类：
+            <ul class="outline">
+              <li>Frobenius 范数：$\|A\|_F = \sqrt{\sum_{i=1}^m\sum_{j=1}^n \lvert a_{ij}\rvert^2}$。</li>
+              <li>向量诱导（算子）范数 $\|A\|_p = \sup_{\|\mathbf{x}\|_p = 1}\dfrac{\|A\mathbf{x}\|_p}{\|\mathbf{x}\|_p}$，最常用三种可直接算得：
+                $$\|A\|_1 = \max_j \sum_i \lvert a_{ij}\rvert\text{（最大列和）},\quad \|A\|_\infty = \max_i \sum_j \lvert a_{ij}\rvert\text{（最大行和）},\quad \|A\|_2 = \sqrt{\rho(A^T A)}$$
+              </li>
+            </ul>
+          </li>
+          <li><strong>特征值与谱半径</strong>：满足 $A\mathbf{x} = \lambda\mathbf{x}$（$\mathbf{x}\neq\mathbf{0}$）即 $\det(A - \lambda I) = 0$ 的 $\lambda$ 为特征值；定义谱半径 $\rho(A) = \max_i \lvert\lambda_i\rvert$。对任意诱导范数（由 $A\mathbf{x}=\lambda\mathbf{x}$ 取范数立得）恒有 <span class="hl">$\rho(A) \le \|A\|$</span>。</li>
+          <li>
+            <strong>矩阵收敛的等价刻画</strong>：称方阵 $A$ 收敛（即 $\lim_{k\to\infty} A^k = O$），当且仅当以下条件之一成立：
+            $$\lim_{k\to\infty} A^k = O \iff \lim_{k\to\infty}\|A^k\| = 0 \iff \rho(A) &lt; 1 \iff \forall \mathbf{x}\in\mathbb{R}^n,\;\lim_{k\to\infty} A^k\mathbf{x} = \mathbf{0}$$
+          </li>
+        </ul>
+
+        <h2 id="sec-3-3">3.3 迭代法：Jacobi 与 Gauss–Seidel</h2>
+        <p>将 $A\mathbf{x} = \mathbf{b}$ 等价改写为不动点形式 $\mathbf{x} = T\mathbf{x} + \mathbf{c}$，构造迭代 $\mathbf{x}^{(k)} = T\mathbf{x}^{(k-1)} + \mathbf{c}$。按 $A = D - L - U$ 分裂（$D$ 为主对角阵，$-L$ 为严格下三角部分，$-U$ 为严格上三角部分）：</p>
+        <ul class="outline">
+          <li>
+            <span class="step-mark">1°</span><span class="mark-key">Jacobi 迭代法</span>：矩阵形式 $\mathbf{x}^{(k)} = D^{-1}(L + U)\mathbf{x}^{(k-1)} + D^{-1}\mathbf{b}$，所有分量并行使用上一步旧值：
+            $$x_i^{(k+1)} = \frac{1}{a_{ii}}\left(b_i - \sum_{j=1,\,j\neq i}^n a_{ij} x_j^{(k)}\right),\qquad i = 1, \dots, n$$
+          </li>
+          <li>
+            <span class="step-mark">2°</span><span class="mark-key">Gauss–Seidel 迭代法</span>：矩阵形式 $\mathbf{x}^{(k)} = (D - L)^{-1}U\mathbf{x}^{(k-1)} + (D - L)^{-1}\mathbf{b}$，计算 $x_i^{(k+1)}$ 时<strong>始终使用刚刚更新的最新分量</strong>：
+            $$x_i^{(k+1)} = \frac{1}{a_{ii}}\left(b_i - \sum_{j=1}^{i-1} a_{ij} x_j^{(k+1)} - \sum_{j=i+1}^n a_{ij} x_j^{(k)}\right),\qquad i = 1, \dots, n$$
+            <span class="anno">（对常见对角占优系统，Gauss–Seidel 迭代步数通常明显少于 Jacobi。）</span>
+          </li>
+        </ul>
+
+        <section class="knot knot--thm" id="thm-2">
+          <p><span class="knot-label">定理 2</span><span class="knot-title">（线性迭代法收敛判别）</span><span class="knot-dot">.</span> 若 $\rho(T) &lt; 1$，则 $(I - T)^{-1}$ 必存在（$1$ 非 $T$ 的特征值）。</p>
+          <p><strong>充要条件</strong>：对任意初值 $\mathbf{x}^{(0)}$，迭代 $\mathbf{x}^{(k)} = T\mathbf{x}^{(k-1)} + \mathbf{c}$ 收敛于唯一解 $\iff \rho(T) &lt; 1$（因误差 $\mathbf{e}^{(k)} = T^k \mathbf{e}^{(0)}$）。</p>
+          <p><strong>常用充分条件</strong>：若 $A$ 为严格对角占优矩阵，则 Jacobi 与 Gauss–Seidel 迭代均必收敛（直接可得 $\|T_J\|_\infty &lt; 1$ 且 $\|T_{GS}\|_\infty &lt; 1$）。</p>
+        </section>
+
+        <h2 id="sec-3-4">3.4 残差、条件数与扰动误差界</h2>
+        <ul class="outline">
+          <li><strong>残差与条件数</strong>：设 $\tilde{\mathbf{x}}$ 为近似解，定义残差 $\mathbf{r} = \mathbf{b} - A\tilde{\mathbf{x}}$；定义非奇异矩阵的条件数 $K(A) = \|A\|\cdot\|A^{-1}\|$。由 $1 = \|I\| = \|AA^{-1}\| \le \|A\|\|A^{-1}\|$ 知恒有 $K(A) \ge 1$；$K(A)$ 接近 $1$ 时称 $A$ 良态，很大时称病态。</li>
+          <li>
+            <strong>右端扰动（残差）误差界</strong>：由 $\mathbf{x} - \tilde{\mathbf{x}} = A^{-1}\mathbf{r}$ 及 $\|\mathbf{b}\| \le \|A\|\|\mathbf{x}\|$ 立得：
+            $$\|\mathbf{x} - \tilde{\mathbf{x}}\| \le \|A^{-1}\|\cdot\|\mathbf{r}\|,\qquad \frac{\|\mathbf{x} - \tilde{\mathbf{x}}\|}{\|\mathbf{x}\|} \le K(A)\frac{\|\mathbf{r}\|}{\|\mathbf{b}\|}$$
+            <span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button><span class="sidenote"><span class="sidenote-symbol">?</span> 病态矩阵可能出现残差 $\|\mathbf{r}\|_\infty$ 仅 $0.3$，而解误差 $\|\mathbf{x}-\tilde{\mathbf{x}}\|_\infty$ 高达 $5$。</span></span>
+          </li>
+          <li>
+            <strong>系数与右端同时扰动界</strong>：若扰动方程 $(A + \delta A)\tilde{\mathbf{x}} = \mathbf{b} + \delta\mathbf{b}$ 满足 $\|\delta A\| &lt; \dfrac{1}{\|A^{-1}\|}$（即 $K(A)\dfrac{\|\delta A\|}{\|A\|} &lt; 1$），则
+            $$\frac{\|\mathbf{x} - \tilde{\mathbf{x}}\|}{\|\mathbf{x}\|} \le \frac{K(A)\|A\|}{\|A\| - K(A)\|\delta A\|}\left(\frac{\|\delta\mathbf{b}\|}{\|\mathbf{b}\|} + \frac{\|\delta A\|}{\|A\|}\right)$$
+          </li>
+        </ul>
+        <p class="star-note star-note--warn">残差 $\|\mathbf{r}\|$ 小并不意味着近似解 $\tilde{\mathbf{x}}$ 准确；只有当条件数 $K(A)$ 接近 $1$（良态）时，小残差才保证小的相对解误差。</p>
+      </section>
+
+      <!-- ==================== 4 特征值数值求解 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-4"><span class="sec-num">4</span>特征值数值求解</h1>
+
+        <h2 id="sec-4-1">4.1 正交矩阵、相似对角化与盖尔圆</h2>
+        <ul class="outline">
+          <li><strong>可逆等价与特征向量无关性</strong>：$A$ 可逆 $\iff$ 满秩 $\iff \det(A)\neq 0 \iff$ 所有特征值非零；若 $A$ 有 $n$ 个互异特征值，则对应特征向量 $\mathbf{v}_1, \dots, \mathbf{v}_n$ 线性无关，从而 $A$ 可对角化（存在可逆 $S$ 使 $S^{-1}AS = \Lambda$，称 $A \sim \Lambda$）。</li>
+          <li><strong>标准正交矩阵</strong>：列向量 $\mathbf{q}_1,\dots,\mathbf{q}_n$ 两两正交且 $\|\mathbf{q}_k\|_2 = 1$，满足三大保距性质：$1^\circ\ Q^{-1} = Q^T$；$2^\circ$ 保内积 $(Q\mathbf{x})^T(Q\mathbf{y}) = \mathbf{x}^T\mathbf{y}$；$3^\circ$ 保 $2$-范数 $\|Q\mathbf{x}\|_2 = \|\mathbf{x}\|_2$。</li>
+          <li>
+            <span class="mark-key">盖尔圆定理（Gershgorin）</span>：$A$ 的全部特征值必落在 $n$ 个复平面闭圆盘的并集内：
+            $$\lambda \in \bigcup_{i=1}^n \left\{z \in \mathbb{C} \;\middle|\; \lvert z - a_{ii}\rvert \le \sum_{j=1,\,j\neq i}^n \lvert a_{ij}\rvert\right\}$$
+          </li>
+        </ul>
+
+        <h2 id="sec-4-2">4.2 幂法与反幂法</h2>
+        <div class="split-note">
+          <div>
+            <ul class="outline">
+              <li>
+                <span class="step-mark">1°</span><span class="mark-key">幂法（Power Method）</span>：设 $A$ 可对角化且具有唯一按模最大主特征值 $\lvert\lambda_1\rvert &gt; \lvert\lambda_2\rvert \ge \cdots \ge \lvert\lambda_n\rvert$，对应特征向量 $\mathbf{v}_1,\dots,\mathbf{v}_n$。
+                <ul class="outline">
+                  <li>取初始向量 $\mathbf{x}^{(0)}$（如 $[1,1,\dots,1]^T$，要求其在 $\mathbf{v}_1$ 方向分量 $\beta_1 \neq 0$），每步归一化迭代：
+                    $$\mathbf{x}^{(k+1)} = \frac{1}{c_{k+1}} A\mathbf{x}^{(k)}$$
+                    其中 $c_{k+1}$ 取 $A\mathbf{x}^{(k)}$ 绝对值最大分量（含正负号，若主特征值为正则等同 $\|A\mathbf{x}^{(k)}\|_\infty$），用以防止向量上溢或下溢。
+                  </li>
+                  <li>收敛结论：$\displaystyle\lim_{k\to\infty} c_k = \lambda_1$，且 $\mathbf{x}^{(k)}$ 方向收敛于主特征向量 $\mathbf{v}_1$。</li>
+                </ul>
+              </li>
+              <li>
+                <span class="step-mark">2°</span><span class="mark-key">反幂法（Inverse Power Method）</span>：任取位移 $q \neq \lambda_i$，构造矩阵 $(A - qI)^{-1}$：其特征向量与 $A$ 完全相同，特征值变为 $\dfrac{1}{\lambda_i - q}$。
+                <ul class="outline">
+                  <li>对 $(A - qI)^{-1}$ 做幂法（每步解线性系统 $(A - qI)\mathbf{y}^{(k)} = \mathbf{x}^{(k-1)}$ 而不显式求逆），主特征值必收敛到 $\gamma = \max_i \dfrac{1}{\lvert\lambda_i - q\rvert}$ 对应的 $\dfrac{1}{\lambda_q - q}$。</li>
+                  <li>反解得最靠近 $q$ 的特征值 <span class="hl">$\lambda_q = \dfrac{1}{\gamma} + q$</span>。结合盖尔圆定位选取 $q$，既可求任意目标特征值（$q=0$ 求按模最小特征值），又因比值显著缩小而大幅加速收敛。</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="split-note-side">
+            <p><strong class="accent">※ 幂法收敛证明</strong></p>
+            <p>设 $\mathbf{x}^{(0)} = \sum_{i=1}^n \beta_i \mathbf{v}_i$（$\beta_1 \neq 0$），反复左乘 $A$ 得：</p>
+            <p>$A^k\mathbf{x}^{(0)} = \sum_{i=1}^n \beta_i \lambda_i^k \mathbf{v}_i$</p>
+            <p>$= \lambda_1^k\!\left[\beta_1 \mathbf{v}_1 + \sum_{i=2}^n \beta_i \left(\dfrac{\lambda_i}{\lambda_1}\right)^k \mathbf{v}_i\right]$</p>
+            <p>因 $\lvert\lambda_i/\lambda_1\rvert &lt; 1$（$i \ge 2$），故 $k\to\infty$ 时 $A^k\mathbf{x}^{(0)} \sim \beta_1\lambda_1^k \mathbf{v}_1$，收敛速度由 $\lvert\lambda_2/\lambda_1\rvert$ 控制。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5 插值与函数逼近 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-5"><span class="sec-num">5</span>插值与函数逼近</h1>
+
+        <h2 id="sec-5-1">5.1 Lagrange 插值与 Neville 递推</h2>
+        <p>由 <strong>Weierstrass 逼近定理</strong>，闭区间上任意连续函数均可被多项式一致逼近（$\forall \varepsilon &gt; 0,\ \exists P(x)$ 使 $\lvert f(x) - P(x)\rvert &lt; \varepsilon$）。但 <strong>Taylor 多项式</strong> $P_n(x) = \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k$（余项 $R_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x - x_0)^{n+1}$）仅在单点 $x_0$ 局部精准；要在整个区间多点贴合，需改用多项式插值。</p>
+
+        <ul class="outline">
+          <li>
+            <span class="mark-key">Lagrange 插值</span>：给定 $n+1$ 个互异节点 $(x_0, y_0), \dots, (x_n, y_n)$，构造基函数满足 $\ell_i^{(n)}(x_j) = \delta_{ij}$（分子在 $x_j$ 处为零、分母在 $x_i$ 处归一）：
+            $$L_n(x) = \sum_{i=0}^n y_i\,\ell_i^{(n)}(x),\qquad \ell_i^{(n)}(x) = \prod_{j=0,\,j\neq i}^n \frac{x - x_j}{x_i - x_j}$$
+          </li>
+        </ul>
+
+        <section class="knot knot--thm" id="thm-3">
+          <p><span class="knot-label">定理 3</span><span class="knot-title">（Lagrange 插值余项定理）</span><span class="knot-dot">.</span> 若 $f \in C^{n+1}[a,b]$ 且节点 $x_0,\dots,x_n \in [a,b]$，则对任意 $x \in [a,b]$，存在 $\xi \in (a,b)$ 使</p>
+          $$f(x) = L_n(x) + \frac{f^{(n+1)}(\xi)}{(n+1)!}\prod_{i=0}^n (x - x_i)$$
+        </section>
+
+        <div class="proof">
+          <p><strong>Proof.</strong> $1^\circ$ 当 $x = x_i$ 时两端均为 $f(x_i)$，显然成立。$2^\circ$ 当 $x \neq x_i$ 时，记常数 $K = \dfrac{f(x) - L_n(x)}{\prod_{i=0}^n (x - x_i)}$，构造辅助函数 $g(t) = f(t) - L_n(t) - K\prod_{i=0}^n (t - x_i)$。$g(t)$ 在 $x_0,\dots,x_n$ 及 $x$ 处均为零，在区间内共至少有 $n+2$ 个互异零点；连续应用 Rolle 定理 $n+1$ 次知存在 $\xi \in (a,b)$ 使 $g^{(n+1)}(\xi) = f^{(n+1)}(\xi) - K(n+1)! = 0$，解出 $K = \dfrac{f^{(n+1)}(\xi)}{(n+1)!}$ 即得证。</p>
+        </div>
+
+        <ul class="outline">
+          <li>
+            <span class="mark-key">Neville 递推插值</span>：采用逐层（hierarchical）思想，由两个 $k-1$ 阶插值多项式线性组合得到 $k$ 阶插值值；标准「去头尾」格式为：
+            $$P_{i,j}(x) = \frac{(x - x_i)P_{i+1,j}(x) - (x - x_j)P_{i,j-1}(x)}{x_j - x_i}$$
+            从 $0$ 阶节点值 $P_{i,i} = f(x_i)$ 逐列向右递推构成下三角数表（表内各项均为给定 $x$ 处的具体数值）。新增数据点只需在表底追加一行，无需重新推导 Lagrange 基函数系数。
+          </li>
+        </ul>
+
+        <h2 id="sec-5-2">5.2 差商、Newton 插值与三次样条</h2>
+        <ul class="outline">
+          <li>
+            <span class="mark-key">差商与 Newton 插值</span>：有限差分 $f(x_1) - f(x_2)$ 反映函数增量，一阶差商 $\dfrac{f(x_1) - f(x_2)}{x_1 - x_2}$ 对应割线斜率。Newton 插值多项式写为增量嵌套形式：
+            $$P_n(x) = a_0 + a_1(x - x_0) + a_2(x - x_0)(x - x_1) + \cdots + a_n\prod_{j=0}^{n-1}(x - x_j)$$
+            其中系数由差商递推给出：$a_k = f[x_0, x_1, \dots, x_k]$，$f[x_i] = f(x_i)$，$f[x_0,\dots,x_k] = \dfrac{f[x_1,\dots,x_k] - f[x_0,\dots,x_{k-1}]}{x_k - x_0}$。
+          </li>
+          <li><span class="warn">高次振荡现象</span>：高阶全局等距多项式在区间端点附近常剧烈波动（Runge 现象）。分段一次插值节点处不可导；二次样条自由度不足以兼顾两端对称边界与二阶光滑，故工程与数值计算首选<strong>三次样条</strong>。</li>
+        </ul>
+
+        <section class="knot knot--def" id="def-1">
+          <p><span class="knot-label">公式</span><span class="knot-title">（三次样条插值算法）</span><span class="knot-dot">.</span> 在各子区间 $[x_j, x_{j+1}]$（步长 $h_j = x_{j+1} - x_j$）构造三次多项式 $S_j(x) = a_j + b_j(x - x_j) + c_j(x - x_j)^2 + d_j(x - x_j)^3$，令 $a_j = f(x_j)$，要求满足节点插值及 $S'_{j-1}(x_j) = S'_j(x_j)$、$S''_{j-1}(x_j) = S''_j(x_j)$，联立消元得关于 $c_0, \dots, c_n$ 的三对角方程组（$j = 1, \dots, n-1$）：</p>
+          $$h_{j-1}c_{j-1} + 2(h_{j-1} + h_j)c_j + h_j c_{j+1} = 3\!\left(\frac{a_{j+1} - a_j}{h_j} - \frac{a_j - a_{j-1}}{h_{j-1}}\right)$$
+          <p>补足两种边界条件之一即可唯一求解（系数阵严格对角占优）：</p>
+          <p><strong>自然边界</strong>（$S''(x_0) = S''(x_n) = 0$）：$c_0 = c_n = 0$；</p>
+          <p><strong>固定边界</strong>（$S'(x_0) = f'_0,\ S'(x_n) = f'_n$）：$2h_0 c_0 + h_0 c_1 = 3\!\left(\dfrac{a_1 - a_0}{h_0} - f'_0\right)$，$h_{n-1}c_{n-1} + 2h_{n-1}c_n = 3\!\left(f'_n - \dfrac{a_n - a_{n-1}}{h_{n-1}}\right)$。</p>
+          <p>解出全部 $c_j$ 后直接回代得其余系数：$b_j = \dfrac{a_{j+1} - a_j}{h_j} - \dfrac{h_j}{3}(2c_j + c_{j+1})$，$d_j = \dfrac{c_{j+1} - c_j}{3h_j}$。</p>
+        </section>
+
+        <h2 id="sec-5-3">5.3 最小二乘逼近、正交基与 Padé 有理逼近</h2>
+        <ul class="outline">
+          <li>
+            <span class="step-mark">1°</span><span class="mark-key">离散最小二乘与法方程组</span>：对离散数据点，比较三种偏差度量——极小极大 $E_\infty = \max_i\lvert y_i - P(x_i)\rvert$、绝对偏差 $E_1 = \sum_i\lvert y_i - P(x_i)\rvert$ 与最小二乘 $E_2 = \sum_i[y_i - P(x_i)]^2$。其中 $E_2$ 光滑可微，设设计矩阵 $X$（多项式拟合 $P_n(x) = \sum_{k=0}^n a_k x^k$ 时第 $i$ 行为 $[1, x_i, \dots, x_i^n]$），令 $\nabla_{\mathbf{a}}\|\mathbf{y} - X\mathbf{a}\|_2^2 = \mathbf{0}$ 得<strong>法方程组（Normal Equations）</strong>：
+            $$X^T X\,\mathbf{a} = X^T \mathbf{y} \iff \mathbf{a} = (X^T X)^{-1} X^T \mathbf{y}$$
+          </li>
+          <li>
+            <span class="step-mark">2°</span><span class="mark-key">连续最小二乘与正交多项式</span>：极小化积分误差 $E = \int_a^b w(x)[f(x) - P_n(x)]^2\,dx$。直接用幂基 $\{1, x, \dots, x^n\}$ 会导致严重病态的 Hilbert 法方程；改用带权正交基 $\{\phi_0, \dots, \phi_n\}$（满足 $\int_a^b w(x)\phi_i\phi_j\,dx = \alpha_j\delta_{ij},\ \alpha_j &gt; 0$），法方程即对角化为 $\alpha_k a_k = \langle f, \phi_k\rangle$，各阶系数完全解耦、便于升阶增量求解。
+            <ul class="outline">
+              <li><strong>Gram–Schmidt 三项递推</strong>：$\phi_0(x) = 1$，$\phi_1(x) = x - B_1$，$\phi_k(x) = (x - B_k)\phi_{k-1}(x) - C_k\phi_{k-2}(x)$（$k \ge 2$），其中
+                $$B_k = \frac{\int_a^b x w(x)[\phi_{k-1}(x)]^2\,dx}{\int_a^b w(x)[\phi_{k-1}(x)]^2\,dx},\qquad C_k = \frac{\int_a^b x w(x)\phi_{k-1}(x)\phi_{k-2}(x)\,dx}{\int_a^b w(x)[\phi_{k-2}(x)]^2\,dx}$$
+              </li>
+              <li><strong>Legendre 多项式例</strong>（$[-1,1]$ 上 $w(x)\equiv 1$ 首一正交基）：$P_0 = 1$，$P_1 = x$，$P_2 = x^2 - \frac{1}{3}$，$P_3 = x^3 - \frac{3}{5}x$，$P_4 = x^4 - \frac{6}{7}x^2 + \frac{3}{35}$，$P_5 = x^5 - \frac{10}{9}x^3 + \frac{5}{21}x$。</li>
+            </ul>
+          </li>
+          <li>
+            <span class="step-mark">3°</span><span class="mark-key">Padé 有理逼近</span>：构造有理函数 $r(x) = \dfrac{p(x)}{q(x)} = \dfrac{p_0 + p_1 x + \cdots + p_m x^m}{1 + q_1 x + \cdots + q_n x^n}$（归一化 $q_0 = 1$，共 $N+1 = m+n+1$ 个系数），要求在原点与 $f(x) = \sum_{k=0}^\infty a_k x^k$ 匹配至 $N$ 阶导数，即 $f(x)q(x) - p(x) = O(x^{N+1})$，等价于 $p_k = \sum_{j=0}^{\min(k,n)} q_j a_{k-j}$（约定 $k &lt; 0$ 时 $a_k = 0$，$k &gt; m$ 时 $p_k = 0$）。
+            <ul class="outline">
+              <li><strong>两步求解</strong>：$1^\circ$ 取 $k = m+1, \dots, m+n$（此时 $p_k = 0$）列 $n \times n$ 线性方程组 $\sum_{j=1}^n a_{k-j}q_j = -a_k$ 解出 $q_1, \dots, q_n$；$2^\circ$ 回代 $p_k = \sum_{j=0}^{\min(k,n)} q_j a_{k-j}$（$k = 0, \dots, m$）即得分子系数。</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 6 数值微积分与常微分方程初值问题 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-6"><span class="sec-num">6</span>数值微积分与常微分方程初值问题</h1>
+
+        <h2 id="sec-6-1">6.1 数值微分、最优步长与 Richardson 外推</h2>
+        <p>对 Lagrange 插值公式与余项在节点 $x_j$ 处求导，即得通用 $(n+1)$ 点数值微分公式：</p>
+        $$f'(x_j) = \sum_{k=0}^n f(x_k)\ell'_k(x_j) + \frac{f^{(n+1)}(\xi(x_j))}{(n+1)!}\prod_{k=0,\,k\neq j}^n (x_j - x_k)$$
+        <p>在等距节点上取低阶节点或对 $f(x_0 \pm h)$ 泰勒展开消奇次导数，可归纳出常用差分公式：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>公式名称</th>
+                <th>表达式</th>
+                <th>截断误差项</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>两点前/后向差分</td>
+                <td>$\dfrac{f(x_0 + h) - f(x_0)}{h}$（$h &gt; 0$ 前向，$h &lt; 0$ 后向）</td>
+                <td>$-\dfrac{h}{2}f''(\xi) = O(h)$</td>
+              </tr>
+              <tr>
+                <td>三点端点公式</td>
+                <td>$\dfrac{1}{2h}\bigl[-3f(x_0) + 4f(x_0 + h) - f(x_0 + 2h)\bigr]$</td>
+                <td>$+\dfrac{h^2}{3}f^{(3)}(\xi) = O(h^2)$</td>
+              </tr>
+              <tr>
+                <td>三点中点公式</td>
+                <td>$\dfrac{1}{2h}\bigl[f(x_0 + h) - f(x_0 - h)\bigr]$</td>
+                <td>$-\dfrac{h^2}{6}f^{(3)}(\xi) = O(h^2)$</td>
+              </tr>
+              <tr>
+                <td>五点端点公式</td>
+                <td>$\dfrac{1}{12h}\bigl[-25f_0 + 48f_1 - 36f_2 + 16f_3 - 3f_4\bigr]$</td>
+                <td>$+\dfrac{h^4}{5}f^{(5)}(\xi) = O(h^4)$</td>
+              </tr>
+              <tr>
+                <td>五点中点公式</td>
+                <td>$\dfrac{1}{12h}\bigl[f(x_0 - 2h) - 8f(x_0 - h) + 8f(x_0 + h) - f(x_0 + 2h)\bigr]$</td>
+                <td>$+\dfrac{h^4}{30}f^{(5)}(\xi) = O(h^4)$</td>
+              </tr>
+              <tr>
+                <td>二阶导数中点公式</td>
+                <td>$\dfrac{1}{h^2}\bigl[f(x_0 - h) - 2f(x_0) + f(x_0 + h)\bigr]$</td>
+                <td>$-\dfrac{h^2}{12}f^{(4)}(\xi) = O(h^2)$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="outline">
+          <li>
+            <strong>舍入误差与最优步长</strong>：以三点中点公式为例，设函数值计算误差上界为 $\varepsilon$、$M = \max\lvert f^{(3)}(x)\rvert$，总误差由舍入误差与截断误差叠加而成：
+            $$E(h) = \underbrace{\frac{\varepsilon}{h}}_{\text{舍入误差}} + \underbrace{\frac{h^2 M}{6}}_{\text{截断误差}} \implies E'(h) = 0 \implies h^* = \sqrt[3]{\frac{3\varepsilon}{M}}$$
+            <span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button><span class="sidenote"><span class="sidenote-symbol">?</span> 步长过小会因近似相消放大舍入误差，数值微分本质上是不稳定的。</span></span>
+          </li>
+          <li>
+            <span class="mark-key">Richardson 外推法</span>：若低阶公式误差展开为 $M = N_1(h) + K_1 h + K_2 h^2 + \cdots$，代入步长 $h/2$ 得 $M = N_1(h/2) + K_1(h/2) + K_2(h/2)^2 + \cdots$；两式线性组合（$2 \times \text{后式} - \text{前式}$）消去主误差项 $O(h)$，得二阶公式 $N_2(h) = N_1(h/2) + [N_1(h/2) - N_1(h)] = M + O(h^2)$。逐列外推形成下三角外推表，每向右一列跃升一个误差阶数。
+          </li>
+        </ul>
+
+        <h2 id="sec-6-2">6.2 数值积分：Newton–Cotes、复化公式与 Romberg 法</h2>
+        <p><strong>插值型求积</strong>用 Lagrange 插值替换被积函数后积分：$\int_a^b f(x)\,dx = \sum_{i=0}^n a_i f(x_i) + E(f)$，其中权重 $a_i = \int_a^b \ell_i(x)\,dx$。若求积公式对所有次数不超过 $m$ 的多项式精确成立（而对某 $m+1$ 次多项式不精确），称其具有 <strong>$m$ 阶代数精度</strong>。</p>
+        <ul class="outline">
+          <li><span class="mark-key">闭型 Newton–Cotes 公式</span>：在 $[a,b]$ 上取 $n+1$ 个等距节点 $x_i = a + ih$（$h = \frac{b-a}{n}$）。其代数精度呈奇偶规律：<strong>$n$ 为奇数时为 $n$，$n$ 为偶数时因节点对称多消一阶为 $n+1$</strong>。</li>
+          <li><span class="mark-key">复化求积（Composite Integration）</span>：高阶等距 Newton–Cotes 会出现负权重导致数值不稳定，实用中将 $[a,b]$ 等分为 $n$ 段，逐段应用低阶公式求和。</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>求积公式</th>
+                <th>代数精度</th>
+                <th>计算式与截断误差项</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>梯形法则（$n=1$）</td>
+                <td>$1$</td>
+                <td>$\dfrac{h}{2}[f(x_0) + f(x_1)] - \dfrac{h^3}{12}f''(\xi)$</td>
+              </tr>
+              <tr>
+                <td>Simpson 法则（$n=2$）</td>
+                <td>$3$</td>
+                <td>$\dfrac{h}{3}[f(x_0) + 4f(x_1) + f(x_2)] - \dfrac{h^5}{90}f^{(4)}(\xi)$</td>
+              </tr>
+              <tr>
+                <td>Simpson $3/8$ 法则（$n=3$）</td>
+                <td>$3$</td>
+                <td>$\dfrac{3h}{8}[f(x_0) + 3f(x_1) + 3f(x_2) + f(x_3)] - \dfrac{3h^5}{80}f^{(4)}(\xi)$</td>
+              </tr>
+              <tr>
+                <td>Cotes 法则（$n=4$）</td>
+                <td>$5$</td>
+                <td>$\dfrac{2h}{45}[7f_0 + 32f_1 + 12f_2 + 32f_3 + 7f_4] - \dfrac{8h^7}{945}f^{(6)}(\xi)$</td>
+              </tr>
+              <tr>
+                <td>复化梯形法则</td>
+                <td>$1$</td>
+                <td>$\dfrac{h}{2}\!\left[f(a) + 2\sum_{j=1}^{n-1} f(x_j) + f(b)\right] - \dfrac{b - a}{12}h^2 f''(\mu)$</td>
+              </tr>
+              <tr>
+                <td>复化 Simpson（$n$ 偶）</td>
+                <td>$3$</td>
+                <td>$\dfrac{h}{3}\!\left[f(a) + 2\sum_{j=1}^{n/2-1} f(x_{2j}) + 4\sum_{j=1}^{n/2} f(x_{2j-1}) + f(b)\right] - \dfrac{b - a}{180}h^4 f^{(4)}(\mu)$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="outline">
+          <li>
+            <span class="mark-key">Romberg 积分法</span>：因复化梯形公式误差展开仅含偶次幂 $O(h^2), O(h^4), \dots$，令第 $k$ 行子区间数 $n_k = 2^{k-1}$、步长 $h_k = (b - a)/2^{k-1}$，第一列增量复用已有节点、其余各列做 Richardson 外推（第 $j$ 列精度达 $O(h^{2j})$）：
+            $$R_{1,1} = \frac{b-a}{2}\bigl[f(a) + f(b)\bigr],\qquad R_{k,1} = \frac{1}{2}\!\left[R_{k-1,1} + h_{k-1}\sum_{i=1}^{2^{k-2}} f\bigl(a + (2i - 1)h_k\bigr)\right]$$
+            $$R_{k,j} = R_{k,j-1} + \frac{1}{4^{j-1} - 1}\bigl(R_{k,j-1} - R_{k-1,j-1}\bigr),\qquad k = j, j+1, \dots$$
+          </li>
+        </ul>
+
+        <h2 id="sec-6-3">6.3 常微分方程初值问题数值解</h2>
+        <p>考虑初值问题 $y'(t) = f(t, y),\ y(a) = \alpha$（$t \in [a,b]$）。若存在常数 $L &gt; 0$ 使 $\lvert f(t, y_1) - f(t, y_2)\rvert \le L\lvert y_1 - y_2\rvert$，称 $f$ 关于 $y$ 满足 <strong>Lipschitz 条件</strong>（充分条件：$\left\lvert\dfrac{\partial f}{\partial y}\right\rvert \le L$）。连续且满足 Lipschitz 条件保证了初值问题存在唯一解且<strong>适定</strong>（Well-posed：初值或右端扰动为 $\varepsilon$ 量级时，扰动解满足 $\lvert z(t) - y(t)\rvert &lt; k\varepsilon$）。</p>
+
+        <ul class="outline">
+          <li>
+            <span class="step-mark">1°</span><span class="mark-key">Euler 方法</span>：取网格 $t_i = a + ih$（$h = (b-a)/N$），由泰勒展开 $y(t_{i+1}) = y(t_i) + h f(t_i, y(t_i)) + \dfrac{h^2}{2}y''(\xi_i)$ 略去余项得差分格式：
+            $$w_0 = \alpha,\qquad w_{i+1} = w_i + h f(t_i, w_i)$$
+            <ul class="outline">
+              <li><strong>单步局部截断误差（LTE）</strong>：$\tau_{i+1}(h) = \dfrac{y(t_{i+1}) - y(t_i)}{h} - f(t_i, y(t_i)) = \dfrac{h}{2}y''(\xi_i) = O(h)$。</li>
+              <li><strong>含舍入误差最优步长</strong>：考虑单步舍入界 $\delta$ 与 $M = \max\lvert y''\rvert$，权衡总误差界中 $\frac{hM}{2} + \frac{\delta}{h}$ 得最佳步长 <span class="hl">$h^* = \sqrt{\dfrac{2\delta}{M}}$</span>。</li>
+            </ul>
+          </li>
+          <li>
+            <span class="step-mark">2°</span><span class="mark-key">高阶 Taylor 方法</span>：截断泰勒级数至 $n$ 阶得 $w_{i+1} = w_i + h T^{(n)}(t_i, w_i)$（$T^{(n)} = f + \frac{h}{2}f' + \cdots + \frac{h^{n-1}}{n!}f^{(n-1)}$），局部截断误差达 $O(h^n)$，但需解析求高阶全导数，实现繁琐。
+          </li>
+          <li>
+            <span class="step-mark">3°</span><span class="mark-key">Runge–Kutta 方法</span>：避免计算导数 $f'$，改用区间内多点斜率组合匹配高阶泰勒展开。以二阶 RK（中点法形态）为例：$w_{i+1} = w_i + h a\,f(t_i + \alpha_1, w_i + \beta_1)$，将右端在 $(t_i, w_i)$ 处二元泰勒展开并与 $T^{(2)}(t_i, w_i) = f + \frac{h}{2}(f_t + f_y f)$ 逐项比对系数（得 $a = 1,\ \alpha_1 = \frac{h}{2},\ \beta_1 = \frac{h}{2}f(t_i, w_i)$），无需计算导数即达到 $O(h^2)$ 精度。<span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button><span class="sidenote"><span class="sidenote-symbol">?</span> 相同匹配思路推至四点斜率组合即得经典的四阶 RK4，局部误差 $O(h^4)$。</span></span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 7 作业精选 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-7"><span class="sec-num">7</span>作业精选</h1>
+        <p>以下收录 hw1–hw5 中具代表性的理论证明与手算题（略去纯上机迭代输出长表）。</p>
+
+        <p><span class="tag tag--eg">题 1</span>（hw1 P1）设 $f \in C[x_1, x_2]$，$c_1, c_2 &gt; 0$，证明存在 $\xi \in [x_1, x_2]$ 使 $f(\xi) = \dfrac{c_1 f(x_1) + c_2 f(x_2)}{c_1 + c_2}$；若去掉 $c_1, c_2$ 同号条件，举反例说明结论未必成立。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>因 $f$ 在闭区间 $[x_1, x_2]$ 连续，记其最大、最小值分别为 $M, m$。由 $c_1, c_2 &gt; 0$ 有 $(c_1 + c_2)m \le c_1 f(x_1) + c_2 f(x_2) \le (c_1 + c_2)M$。</li>
+              <li><span class="step-mark">2°</span>同除 $c_1 + c_2 &gt; 0$ 得 $m \le \dfrac{c_1 f(x_1) + c_2 f(x_2)}{c_1 + c_2} \le M$，由连续函数介值定理，存在 $\xi \in [x_1, x_2]$ 使 $f(\xi)$ 等于该加权均值（特别取 $c_1 = c_2 = 1$ 即为算术均值）。</li>
+              <li><span class="step-mark">3°</span><strong>反例</strong>：取 $f(x) = x$ 在 $[0, 1]$ 上（值域 $[0, 1]$），令 $c_1 = 2,\ c_2 = -3$，则 $\dfrac{2\cdot 0 + (-3)\cdot 1}{2 - 3} = 3 \notin [0, 1]$，不存在满足条件的 $\xi$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 2</span>（hw1 P2）设自变量扰动 $\tilde{x}_0 = x_0 + \varepsilon$，导出函数值 $\tilde{f}(x_0) = f(x_0 + \varepsilon)$ 的绝对误差与相对误差上界；并以 $f(x) = e^x$ 和 $f(x) = \sin x$ 在 $x_0 = 1$（$\lvert\varepsilon\rvert \le 5\times 10^{-6}$）与 $x_0 = 10$（$\lvert\varepsilon\rvert \le 5\times 10^{-5}$）为例比较。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>由拉格朗日中值定理，存在介于 $x_0$ 与 $x_0 + \varepsilon$ 之间的 $\xi$ 使 $f(x_0 + \varepsilon) - f(x_0) = f'(\xi)\varepsilon$，故绝对与相对误差界为：
+                $$\lvert\tilde{f}(x_0) - f(x_0)\rvert \le \max_{x \in I}\lvert f'(x)\rvert\cdot\lvert\varepsilon\rvert,\qquad \frac{\lvert\tilde{f}(x_0) - f(x_0)\rvert}{\lvert f(x_0)\rvert} \le \frac{\max_{x\in I}\lvert f'(x)\rvert\cdot\lvert\varepsilon\rvert}{\lvert f(x_0)\rvert}$$
+              </li>
+              <li><span class="step-mark">2°</span>在 $x_0 = 1$ 处（$\lvert\varepsilon\rvert \le 5\times 10^{-6}$）：$e^x$ 绝对误差界 $\approx 1.359 \times 10^{-5}$，相对误差界 $\approx 5.000 \times 10^{-6}$；$\sin x$ 绝对误差界 $\approx 2.702 \times 10^{-6}$，相对误差界 $\approx 3.210 \times 10^{-6}$。</li>
+              <li><span class="step-mark">3°</span>在 $x_0 = 10$ 处（$\lvert\varepsilon\rvert \le 5\times 10^{-5}$）：$e^x$ 绝对误差界跃升至 $e^{10 + 5\times 10^{-5}} \times 5\times 10^{-5} \approx 1.101$，但因真值 $e^{10}$ 同样巨大，相对误差界仍仅为 $5.000 \times 10^{-5}$；$\sin x$ 绝对误差界 $\approx 4.195\times 10^{-5}$，相对误差界 $\approx 7.712\times 10^{-5}$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 3</span>（hw1 P4）已知 $F_1(x) = L_1 + O(x^\alpha)$、$F_2(x) = L_2 + O(x^\beta)$（$x\to 0$），记 $\gamma = \min(\alpha, \beta)$，证明：$F(x) = c_1 F_1(x) + c_2 F_2(x) = c_1 L_1 + c_2 L_2 + O(x^\gamma)$，且 $G(x) = F_1(c_1 x) + F_2(c_2 x) = L_1 + L_2 + O(x^\gamma)$（$c_1, c_2 \neq 0$）。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>由大 $O$ 定义，在 $0$ 的某去心邻域内存在常数 $K_1, K_2 &gt; 0$ 使 $\lvert F_1(x) - L_1\rvert \le K_1\lvert x\rvert^\alpha$，$\lvert F_2(x) - L_2\rvert \le K_2\lvert x\rvert^\beta$。</li>
+              <li><span class="step-mark">2°</span>当 $\lvert x\rvert \le 1$ 时因 $\alpha - \gamma \ge 0,\ \beta - \gamma \ge 0$ 有 $\lvert x\rvert^{\alpha-\gamma} \le 1,\ \lvert x\rvert^{\beta-\gamma} \le 1$，由三角不等式：
+                $$\frac{\lvert F(x) - (c_1 L_1 + c_2 L_2)\rvert}{\lvert x\rvert^\gamma} \le \lvert c_1\rvert K_1\lvert x\rvert^{\alpha-\gamma} + \lvert c_2\rvert K_2\lvert x\rvert^{\beta-\gamma} \le \lvert c_1\rvert K_1 + \lvert c_2\rvert K_2$$
+                故 $F(x) = c_1 L_1 + c_2 L_2 + O(x^\gamma)$。</li>
+              <li><span class="step-mark">3°</span>同理对 $G(x)$，当 $\lvert c_1 x\rvert, \lvert c_2 x\rvert$ 充分小时：
+                $$\frac{\lvert G(x) - (L_1 + L_2)\rvert}{\lvert x\rvert^\gamma} \le K_1\lvert c_1\rvert^\alpha\lvert x\rvert^{\alpha-\gamma} + K_2\lvert c_2\rvert^\beta\lvert x\rvert^{\beta-\gamma} \le K_1\lvert c_1\rvert^\alpha + K_2\lvert c_2\rvert^\beta$$
+                即证 $G(x) = L_1 + L_2 + O(x^\gamma)$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 4</span>（hw1 P7 &amp; hw2 P2）(a) 证明若在不动点 $p$ 的邻域内处处有 $\lvert g'(x)\rvert \ge 1$，则对任意 $p_0 \neq p$，不动点迭代 $p_n = g(p_{n-1})$ 不收敛于 $p$；(b) 用牛顿法求倒数 $1/b$（$b &gt; 0$，避免除法），证明相对误差满足 $\varepsilon_{k+1} = \varepsilon_k^2$，并求收敛的初值范围。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span><strong>(a)</strong> 设在邻域 $U(p, \delta)$ 内 $\lvert g'(x)\rvert \ge 1$。若某步落入该邻域且 $p_k \neq p$，由中值定理存在 $\xi \in U(p,\delta)$ 使 $\lvert p_{k+1} - p\rvert = \lvert g(p_k) - g(p)\rvert = \lvert g'(\xi)\rvert\lvert p_k - p\rvert \ge \lvert p_k - p\rvert$。误差永不严格减小，故序列不可能收敛于 $p$。</li>
+              <li><span class="step-mark">2°</span><strong>(b)</strong> 令 $f(x) = b - \dfrac{1}{x} = 0$，则 $f'(x) = \dfrac{1}{x^2}$，代入牛顿法消去除法得：
+                $$x_{k+1} = x_k - \frac{b - 1/x_k}{1/x_k^2} = 2x_k - b x_k^2 = x_k(2 - b x_k)$$
+              </li>
+              <li><span class="step-mark">3°</span>定义相对误差 $\varepsilon_k = \dfrac{1/b - x_k}{1/b} = 1 - b x_k$，直接算得：
+                $$\varepsilon_{k+1} = 1 - b x_{k+1} = 1 - 2b x_k + b^2 x_k^2 = (1 - b x_k)^2 = \varepsilon_k^2$$
+                递推得 $\varepsilon_k = \varepsilon_0^{2^k}$。欲使 $k\to\infty$ 时 $\varepsilon_k \to 0$，充要条件为 $\lvert\varepsilon_0\rvert = \lvert 1 - b x_0\rvert &lt; 1$，解得初值收敛域 <span class="hl">$0 &lt; x_0 &lt; \dfrac{2}{b}$</span>。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 5</span>（hw3 P2、P6、P7）证明线性代数与矩阵分析三条核心命题：(a) 若 $A^T = A$，则 $\|A\|_2 = \rho(A)$；(b) 对应互异特征值 $\rho_1, \dots, \rho_k$ 的特征向量 $\mathbf{x}_1, \dots, \mathbf{x}_k$ 线性无关；(c) 严格对角占优阵 $A$ 必可逆。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span><strong>(a)</strong> 由对称性 $A^T A = A^2$，且 $A^2$ 的特征值为 $A$ 特征值的平方，故 $\|A\|_2 = \sqrt{\rho(A^T A)} = \sqrt{\max\lvert\lambda(A^2)\rvert} = \sqrt{\max\lvert\lambda(A)\rvert^2} = \max\lvert\lambda(A)\rvert = \rho(A)$。</li>
+              <li><span class="step-mark">2°</span><strong>(b) 数学归纳法</strong>：$k = 1$ 时因特征向量非零显然无关。假设 $k - 1$ 个时成立；设 $c_1\mathbf{x}_1 + \cdots + c_k\mathbf{x}_k = \mathbf{0}$，两边左乘 $A$ 得 $\sum_{i=1}^k c_i \rho_i \mathbf{x}_i = \mathbf{0}$，减去原式乘 $\rho_k$ 得 $\sum_{i=1}^{k-1} c_i(\rho_i - \rho_k)\mathbf{x}_i = \mathbf{0}$。由归纳假设与 $\rho_i \neq \rho_k$ 得 $c_1 = \cdots = c_{k-1} = 0$，进而 $c_k\mathbf{x}_k = \mathbf{0} \implies c_k = 0$。</li>
+              <li><span class="step-mark">3°</span><strong>(c) 反证法</strong>：设 $A\mathbf{x} = \mathbf{0}$ 有非零解，取模最大分量 $\lvert x_m\rvert = \max_k \lvert x_k\rvert &gt; 0$。考察第 $m$ 个方程 $a_{mm} x_m = -\sum_{j\neq m} a_{mj} x_j$，两边取模并放缩：
+                $$\lvert a_{mm}\rvert\lvert x_m\rvert \le \sum_{j\neq m}\lvert a_{mj}\rvert\lvert x_j\rvert \le \lvert x_m\rvert\sum_{j\neq m}\lvert a_{mj}\rvert \implies \lvert a_{mm}\rvert \le \sum_{j\neq m}\lvert a_{mj}\rvert$$
+                与严格对角占优矛盾，故 $A\mathbf{x} = \mathbf{0}$ 仅有零解，$A$ 必可逆。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 6</span>（hw4 P2）已知函数过四点 $(0, 0),\ (0.5, y),\ (1, 3),\ (2, 2)$，且三次插值多项式的首项（$x^3$）系数即三阶差商 $f[0, 0.5, 1, 2] = 6$，用牛顿差商表求未知函数值 $y$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>逐列计算各阶差商：一阶差商 $f[0, 0.5] = 2y$，$f[0.5, 1] = 6 - 2y$，$f[1, 2] = -1$。</li>
+              <li><span class="step-mark">2°</span>二阶差商 $f[0, 0.5, 1] = \dfrac{(6 - 2y) - 2y}{1 - 0} = 6 - 4y$，$f[0.5, 1, 2] = \dfrac{-1 - (6 - 2y)}{2 - 0.5} = \dfrac{4y - 14}{3}$。</li>
+              <li><span class="step-mark">3°</span>三阶差商 $f[0, 0.5, 1, 2] = \dfrac{\frac{4y - 14}{3} - (6 - 4y)}{2 - 0} = \dfrac{8y - 16}{3}$；令其等于 $6$，解得 $8y = 34 \implies y = 4.25$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 7</span>（hw5 P2）设近似公式满足偶次幂误差展开 $M = N(h) + K_1 h^2 + K_2 h^4 + K_3 h^6 + \cdots$，仅用步长 $h,\ h/3,\ h/9$ 处的估值 $N(h), N(h/3), N(h/9)$，构造 $O(h^6)$ 精度的外推公式。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>依次代入 $h/3$ 与 $h/9$ 得 $M = N(h/3) + K_1\frac{h^2}{9} + K_2\frac{h^4}{81} + O(h^6)$ 与 $M = N(h/9) + K_1\frac{h^2}{81} + K_2\frac{h^4}{6561} + O(h^6)$。</li>
+              <li><span class="step-mark">2°</span>设线性组合 $M = a N(h) + b N(h/3) + c N(h/9) + O(h^6)$，令常数项归一且同时消去 $h^2, h^4$ 项，得方程组：
+                $$\begin{cases} a + b + c = 1 \\ a + \dfrac{b}{9} + \dfrac{c}{81} = 0 \\ a + \dfrac{b}{81} + \dfrac{c}{6561} = 0 \end{cases}$$
+              </li>
+              <li><span class="step-mark">3°</span>解得 $a = \dfrac{1}{640},\ b = -\dfrac{90}{640},\ c = \dfrac{729}{640}$，故 $O(h^6)$ 逼近公式为：
+                $$M \approx \frac{N(h) - 90\,N(h/3) + 729\,N(h/9)}{640}$$
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 8</span>（hw5 P4a &amp; P6）(a) 用 Romberg 积分法计算 $\int_{-1}^1 \cos^2 x\,dx$ 至 $R_{3,3}$；(b) 对数据点 $(0,6),\ (2,8),\ (4,14),\ (5,20)$，用法方程组求线性最小二乘拟合直线及残差平方和 $E_2$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span><strong>(a) Romberg 积分</strong>：函数值 $f(\pm 1) \approx 0.291927,\ f(0) = 1,\ f(\pm 0.5) \approx 0.770151$。
+                <ul class="outline">
+                  <li>第一列（复化梯形）：$R_{1,1} = \frac{2}{2}(2\times 0.291927) = 0.583853$，$R_{2,1} = \frac{1}{2}(R_{1,1} + 2\cdot 1) = 1.291927$，$R_{3,1} = \frac{1}{2}[R_{2,1} + 1\cdot(2\times 0.770151)] = 1.416114$。</li>
+                  <li>外推：$R_{2,2} = R_{2,1} + \frac{1}{3}(R_{2,1} - R_{1,1}) = 1.527951$，$R_{3,2} = R_{3,1} + \frac{1}{3}(R_{3,1} - R_{2,1}) = 1.457510$，$R_{3,3} = R_{3,2} + \frac{1}{15}(R_{3,2} - R_{2,2}) = 1.452814$（真值 $1 + \frac{\sin 2}{2} \approx 1.454649$）。</li>
+                </ul>
+              </li>
+              <li><span class="step-mark">2°</span><strong>(b) 线性最小二乘</strong>：设计矩阵 $X = \begin{bmatrix} 1 &amp; 0 \\ 1 &amp; 2 \\ 1 &amp; 4 \\ 1 &amp; 5 \end{bmatrix}$，$\mathbf{y} = \begin{bmatrix} 6 \\ 8 \\ 14 \\ 20 \end{bmatrix}$，算得 $X^T X = \begin{bmatrix} 4 &amp; 11 \\ 11 &amp; 45 \end{bmatrix}$，$X^T \mathbf{y} = \begin{bmatrix} 48 \\ 172 \end{bmatrix}$。</li>
+              <li><span class="step-mark">3°</span>求逆解出 $\mathbf{a} = (X^T X)^{-1} X^T \mathbf{y} = \dfrac{1}{59}\begin{bmatrix} 268 \\ 160 \end{bmatrix} \approx \begin{bmatrix} 4.5424 \\ 2.7119 \end{bmatrix}$，故拟合直线为 $y = 4.5424 + 2.7119x$，残差平方和 $E_2 = \|\mathbf{y} - X\mathbf{a}\|_2^2 \approx 11.5254$。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <nav class="note-bottom-nav" aria-label="页面底部导航">
+        <a class="note-bottom-link" href="../index.html">← 返回课程主页</a>
+        <a class="note-bottom-link" id="noteBottomTop" href="#lectureMain">↑ 回到顶部</a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="../assets/courses.js"></script>
+  <script defer src="../assets/lecture.js"></script>
+</body>
+</html>

@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>复变函数 课程笔记</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/lecture.css">
+</head>
+<body class="mode-concise" data-note-id="complex-analysis" data-root-prefix="../">
+  <a class="skip-link" href="#lectureMain">跳至正文</a>
+  <div class="read-progress" aria-hidden="true"></div>
+  <div class="mobile-bar">
+    <span class="mobile-bar-title">复变函数</span>
+    <div class="mobile-bar-actions"><a class="toc-btn" href="../index.html" style="text-decoration:none;display:inline-flex;align-items:center;">主页</a><button class="toc-btn" type="button" id="tocToggle" aria-expanded="false" aria-controls="tocRail">目录</button></div>
+  </div>
+  <div class="toc-backdrop" id="tocBackdrop"></div>
+  <div class="toc-hover-zone" id="tocHoverZone">
+    <button class="toc-edge-tab" type="button" id="tocEdgeTab" aria-label="展开目录" title="展开目录">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <aside class="toc-rail" id="tocRail" aria-label="文档目录">
+    <div class="toc-nav-hub">
+      <a class="toc-home-link" href="../index.html">← 返回课程主页</a>
+      <details class="toc-course-switcher">
+        <summary>切换课程</summary>
+        <ul class="toc-course-list" id="tocCourseList">
+          <li><a href="../notes/complex-analysis.html" aria-current="page">复变函数 笔记<span class="toc-course-meta">数学 · 2026-12-05</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <div class="toc-header">
+      <div class="toc-heading">本页目录</div>
+      <button class="toc-collapse-btn" type="button" id="tocCollapseBtn" aria-label="收起目录" title="收起目录" aria-expanded="true" aria-controls="tocRail">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2.5" width="12" height="11" rx="1.8"/>
+          <line x1="6" y1="2.5" x2="6" y2="13.5"/>
+          <polyline class="toc-collapse-arrow" points="10.5,6.2 8.7,8 10.5,9.8"/>
+        </svg>
+        <span class="toc-collapse-label">收起</span>
+      </button>
+    </div>
+    <nav aria-label="章节导航">
+      <ul class="toc-list" id="tocList"></ul>
+    </nav>
+    <div class="toc-footer">
+      <a class="toc-top-link" id="tocTopLink" href="#lectureMain">↑ 返回顶部</a>
+    </div>
+  </aside>
+
+  <div class="page-shell">
+    <main class="lecture-main" id="lectureMain" tabindex="-1">
+      <nav class="site-breadcrumb" aria-label="位置导航">
+        <a href="../index.html">课程主页</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span>复变函数</span>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-current">课程笔记</span>
+      </nav>
+      <header class="note-header">
+        <h1 class="note-header-title">复变函数</h1>
+        <div class="note-header-meta">
+          <span><span class="tag tag--thm">数学</span>大二秋冬 · 手写笔记</span>
+          <span>OneNote 原稿 13 页</span>
+          <span>2026-12-05</span>
+        </div>
+      </header>
+
+      <!-- ==================== 1 复数与复平面 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-1"><span class="sec-num">1</span>复数与复平面</h1>
+
+        <ul class="outline">
+          <li>
+            <span class="mark-key">复数的表示与辐角</span>：非零复数 $z$ 的代数、三角与指数形式分别为
+            $$z = x + iy = r(\cos\theta + i\sin\theta) = r e^{i\theta}$$
+            <ul class="outline">
+              <li><span class="mark-key">辐角主值</span> $\arg z \in (-\pi, \pi]$；一般辐角为多值集合 $\operatorname{Arg} z = \arg z + 2k\pi\ (k \in \mathbb{Z})$。</li>
+            </ul>
+          </li>
+          <li>
+            <span class="mark-key">乘除、乘幂与开方</span>：
+            <ul class="outline">
+              <li>乘法：$z_1 z_2 = r_1 r_2 e^{i(\theta_1 + \theta_2)}$；乘幂（棣莫弗公式）：$z^n = r^n e^{i n\theta}$。</li>
+              <li>开 $n$ 次方：非零复数 $z$ 有 $n$ 个互异 $n$ 次方根，均匀分布在半径为 $\sqrt[n]{r}$ 的圆周上：
+                $$\sqrt[n]{z} = \sqrt[n]{r}\,e^{i\frac{\arg z + 2k\pi}{n}} \qquad (k = 0, 1, \dots, n - 1)$$
+              </li>
+            </ul>
+          </li>
+          <li>
+            <span class="mark-key">复球面与扩充复平面</span>：借助球极投影，复球面上除北极 $N$ 外的点 $P$ 与有限复数 $z$ 一一对应（$P \leftrightarrow z$）；北极 $N$ 对应唯一的无穷远点 $\infty$，满足 $P \to N \iff z \to \infty$。
+          </li>
+          <li>
+            <strong>常见几何曲线</strong>：
+            <ul class="outline">
+              <li>圆周：$\lvert z - z_0\rvert = R$ <span class="anno">（圆心 $z_0$，半径 $R$）</span>。</li>
+              <li>椭圆：$\lvert z - z_0\rvert + \lvert z + z_0\rvert = R$ <span class="anno">（焦点为 $\pm z_0$，长轴长 $R &gt; 2\lvert z_0\rvert$）</span>。</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 2 复变函数与调和函数 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-2"><span class="sec-num">2</span>复变函数、解析性与调和函数</h1>
+
+        <h2 id="sec-2-1">2.1 极限、连续与可导</h2>
+        <ul class="outline">
+          <li>
+            <strong>单值与多值函数</strong>：$w = f(z)\ (z \in D)$；若每个 $z$ 仅对应一个 $w$ 称为单值函数（如 $w = \lvert z\rvert$），对应多个值称为多值函数（如 $w = \operatorname{Arg} z$）。令 $z = x + iy$，可写为实虚部形式 $w = f(z) = u(x,y) + iv(x,y)$。
+          </li>
+          <li>
+            <strong>极限与连续</strong>：记 $z_0 = x_0 + iy_0,\ A = u_0 + iv_0$，复极限等价于实虚部二元实函数极限同时存在：
+            $$\lim_{z \to z_0} f(z) = A \iff \lim_{(x,y)\to(x_0,y_0)} u(x,y) = u_0,\quad \lim_{(x,y)\to(x_0,y_0)} v(x,y) = v_0$$
+            <ul class="outline">
+              <li>$f(z)$ 在 $z_0$ 连续 $\iff u(x,y),\,v(x,y)$ 在 $(x_0,y_0)$ 连续；若 $f(z)$ 在有界闭区域上连续，则 $\lvert f(z)\rvert$ 连续且必能取到最大值与最小值。</li>
+            </ul>
+          </li>
+          <li>
+            <strong>复导数与解析</strong>：$f'(z_0) = \lim_{z \to z_0}\dfrac{f(z) - f(z_0)}{z - z_0}$ <span class="anno">（要求 $z$ 按任意路径趋于 $z_0$ 时极限一致）</span>。
+            <ul class="outline">
+              <li><span class="mark-key">解析函数</span>：$f(z)$ 在 $z_0$ 的某邻域内处处可导，则称 $f(z)$ 在 $z_0$ 解析；在区域 $D$ 内每一点都解析称在 $D$ 内解析。</li>
+              <li><span class="mark-key">整函数</span>：在整个复平面 $\mathbb{C}$ 内解析的函数，例如 $f(z) = z^n$ 与任意多项式。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="sec-2-2">2.2 Cauchy–Riemann 条件</h2>
+        <section class="knot knot--thm" id="thm-1">
+          <p><span class="knot-label">定理 1</span><span class="knot-title">（复可导与 C–R 方程）</span><span class="knot-dot">.</span> 函数 $f(z) = u(x,y) + iv(x,y)$ 在 $z = x + iy$ 处可导的充要条件是：$u(x,y),\,v(x,y)$ 在 $(x,y)$ 处<span class="hl">可微</span>，且满足 Cauchy–Riemann (C–R) 条件：<span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button><span class="sidenote"><span class="sidenote-symbol">?</span> 仅满足 C–R 方程不足以保证可导，还须实虚部二元函数在该点可微。</span></span></p>
+          $$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \qquad \frac{\partial v}{\partial x} = -\frac{\partial u}{\partial y}$$
+          <p>此时导数为 $f'(z) = \dfrac{\partial u}{\partial x} + i\dfrac{\partial v}{\partial x} = \dfrac{\partial v}{\partial y} - i\dfrac{\partial u}{\partial y}$。</p>
+        </section>
+
+        <ul class="outline">
+          <li>在区域 $D$ 内，$f(z)$ 解析 $\iff u,v$ 具有连续一阶偏导数（或处处可微）且满足 C–R 条件。</li>
+          <li><strong>常值推论</strong>：若区域 $D$ 内解析函数 $f(z)$ 的实部（或虚部）为常数，则另一部分也为常数，即 $f(z)$ 恒为常数 <span class="anno">（$u_x = u_y = 0 \implies v_y = v_x = 0$）</span>。</li>
+        </ul>
+
+        <h2 id="sec-2-3">2.3 调和函数</h2>
+        <ul class="outline">
+          <li>
+            <span class="mark-key">调和函数</span>：若 $u(x,y)$ 在区域 $D$ 内有二阶连续偏导数且满足拉普拉斯方程
+            $$\Delta u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0$$
+            则称 $u(x,y)$ 为 $D$ 上的调和函数，$\Delta = \dfrac{\partial^2}{\partial x^2} + \dfrac{\partial^2}{\partial y^2}$ 称为调和算子。
+          </li>
+          <li>
+            <strong>解析函数与共轭调和函数</strong>：若 $f(z) = u(x,y) + iv(x,y)$ 在 $D$ 上解析，则 $u,v$ 在 $D$ 上均为调和函数，称 $v$ 为 $u$ 的<span class="mark-key">共轭调和函数</span>。
+            <ul class="outline">
+              <li><strong>推导</strong>：由解析函数任意阶可导知混合偏导相等；对 C–R 方程分别对 $x,y$ 求偏导得 $\dfrac{\partial^2 u}{\partial x^2} = \dfrac{\partial^2 v}{\partial x\partial y}$ 与 $\dfrac{\partial^2 u}{\partial y^2} = -\dfrac{\partial^2 v}{\partial y\partial x}$，两式相加即得 $\Delta u = 0$，同理 $\Delta v = 0$。</li>
+              <li><strong>由 $u$ 求 $v$</strong>：在单连通区域内，由 C–R 方程得全微分 $dv = v_x\,dx + v_y\,dy = -u_y\,dx + u_x\,dy$，采用偏积分法或沿折线从 $(x_0,y_0)$ 积分至 $(x,y)$ 即可定出 $v(x,y)$（相差任意实常数 $C$）。</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 3 初等解析函数 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-3"><span class="sec-num">3</span>初等解析函数</h1>
+
+        <ul class="outline">
+          <li>
+            <span class="mark-key">指数函数</span>：$e^z = e^{x + iy} = e^x(\cos y + i\sin y)$
+            <ul class="outline">
+              <li>在全复平面解析（整函数），$(e^z)' = e^z$，且处处非零（$\lvert e^z\rvert = e^x &gt; 0$）。</li>
+              <li>以 $2\pi i$ 为基本周期（$e^{z + 2n\pi i} = e^z$）；$e^z = 1 \iff z = 2n\pi i\ (n \in \mathbb{Z})$。</li>
+            </ul>
+          </li>
+          <li>
+            <span class="mark-key">对数函数</span>：对 $z \in \mathbb{C}\setminus\{0\}$，定义 $w = \operatorname{Ln} z \iff e^w = z$，展开为多值函数：
+            $$\operatorname{Ln} z = \ln\lvert z\rvert + i(\arg z + 2k\pi) \qquad (k = 0, \pm 1, \pm 2, \dots)$$
+            <ul class="outline">
+              <li><strong>主值支</strong>：取 $k = 0$ 记为 $\ln z = \ln\lvert z\rvert + i\arg z$，其中 $\arg z \in (-\pi, \pi]$。</li>
+              <li>集合意义下满足 $\operatorname{Ln}(z_1 z_2) = \operatorname{Ln} z_1 + \operatorname{Ln} z_2$ 与 $\operatorname{Ln}(z_1/z_2) = \operatorname{Ln} z_1 - \operatorname{Ln} z_2\ (z_2 \neq 0)$ <span class="anno">（主值 $\ln$ 未必严格相等，可能差 $2\pi i$ 的整数倍）</span>。</li>
+              <li><strong>解析域</strong>：对数主值支 $\ln z$ 在除去非正实轴的区域 $\mathbb{C}\setminus(-\infty, 0]$ 上单值解析，且 $(\ln z)' = \dfrac{1}{z}$。</li>
+            </ul>
+          </li>
+          <li>
+            <span class="mark-key">幂函数</span>：$z^\mu = e^{\mu\operatorname{Ln} z}\ (z \neq 0)$，多值性由 $\operatorname{Ln} z$ 决定；在选定单值解析分支上满足 $(z^\mu)' = \mu z^{\mu - 1}$。
+          </li>
+          <li>
+            <span class="mark-key">三角与双曲函数</span>：均为整函数，由欧拉公式延拓至复平面：
+            $$\sin z = \frac{e^{iz} - e^{-iz}}{2i},\quad \cos z = \frac{e^{iz} + e^{-iz}}{2};\qquad \sinh z = \frac{e^z - e^{-z}}{2},\quad \cosh z = \frac{e^z + e^{-z}}{2}$$
+            <ul class="outline">
+              <li>$\sin z,\,\cos z$ 周期为 $2\pi$，但<span class="warn">在复平面上无界</span>；$\sinh z,\,\cosh z$ 周期为 $2\pi i$。</li>
+              <li>实虚转换关系：<span class="hl">$\sin(iz) = i\sinh z,\ \cos(iz) = \cosh z$</span>（从而 $\tan(iz) = i\tanh z$）。</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 4 复变函数积分 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-4"><span class="sec-num">4</span>复变函数积分</h1>
+
+        <h2 id="sec-4-1">4.1 复积分、柯西定理与原函数</h2>
+        <ul class="outline">
+          <li>
+            <strong>参数计算法</strong>：设 $C$ 为分段光滑有向曲线 $z = z(t) = x(t) + iy(t)\ (\alpha \le t \le \beta)$，$f(z)$ 在 $C$ 上连续，则
+            $$\int_C f(z)\,dz = \int_\alpha^\beta f\bigl[z(t)\bigr]z'(t)\,dt = \int_\alpha^\beta \bigl[u(x(t),y(t)) + iv(x(t),y(t))\bigr]\bigl[x'(t) + iy'(t)\bigr]\,dt$$
+          </li>
+          <li>
+            <span class="mark-key">柯西积分定理（单连通）</span>：若 $f(z)$ 在包含曲线 $C$ 的单连通区域 $D$ 内解析，则闭路积分恒为零，且开路积分仅与起终点有关：
+            $$\oint_C f(z)\,dz = 0, \qquad \int_{z_1}^{z_2} f(z)\,dz = F(z)\Big|_{z_1}^{z_2}$$
+          </li>
+          <li>
+            <span class="mark-key">原函数定理</span>：若 $f(z)$ 在单连通区域 $D$ 内解析，积分与路径无关；定义 $F(z) = \int_{z_0}^z f(\zeta)\,d\zeta$，则 $F(z)$ 在 $D$ 内解析且 $F'(z) = f(z)$。
+          </li>
+          <li>
+            <span class="mark-key">复连通形变公式</span>：设 $f(z)$ 在有界多连通区域 $D$ 内解析并在 $\bar{D}$ 上连续，外边界 $C_0$ 与各内边界 $C_1, \dots, C_n$ 均取<span class="warn">逆时针方向</span>时，外圈积分等于各内圈积分之和：
+            $$\oint_{C_0} f(z)\,dz = \sum_{i=1}^{n} \oint_{C_i} f(z)\,dz$$
+            <span class="anno anno--block">定向说明：区域边界 $\partial D$ 的正向规定为“沿曲线行进时区域总在左侧”（外边界逆时针、内边界顺时针），此时 $\oint_{\partial D} f(z)\,dz = 0$；将各内边界反转为逆时针并移项即得上式。</span>
+          </li>
+        </ul>
+
+        <h2 id="sec-4-2">4.2 柯西积分公式与高阶导数公式</h2>
+        <section class="knot knot--thm" id="thm-2">
+          <p><span class="knot-label">定理 2</span><span class="knot-title">（柯西积分公式与高阶导数公式）</span><span class="knot-dot">.</span> 设 $f(z)$ 在有界区域 $D$（单连通或多连通均可）内解析，在 $\bar{D}$ 上连续，$C = \partial D$ 取正向，则对任意内点 $z_0 \in D$，函数值与各阶导数均由边界值唯一确定：</p>
+          $$f(z_0) = \frac{1}{2\pi i}\oint_C \frac{f(z)}{z - z_0}\,dz, \qquad f^{(n)}(z_0) = \frac{n!}{2\pi i}\oint_C \frac{f(z)}{(z - z_0)^{n+1}}\,dz \quad (n = 1, 2, \dots)$$
+          <p>若 $z_0 \notin \bar{D}$，则被积函数在 $\bar{D}$ 内解析，对应闭路积分为 $0$。</p>
+        </section>
+
+        <ul class="outline">
+          <li>
+            <span class="mark-key">积分平均值定理</span>：若 $f(z)$ 在闭圆盘 $\lvert z - z_0\rvert \le R$ 上解析，在柯西积分公式中令 $z = z_0 + Re^{i\theta}$ 即得圆心函数值等于圆周平均值：
+            $$f(z_0) = \frac{1}{2\pi}\int_0^{2\pi} f(z_0 + Re^{i\theta})\,d\theta$$
+          </li>
+        </ul>
+
+        <h2 id="sec-4-3">4.3 柯西不等式与柳维尔定理</h2>
+        <div class="split-note">
+          <div>
+            <ul class="outline">
+              <li>
+                <span class="mark-key">柯西不等式</span>：若 $f(z)$ 在 $\lvert z - z_0\rvert \le R$ 上解析，沿圆周对高阶导数公式取模估计即得：
+                $$\bigl\lvert f^{(n)}(z_0)\bigr\rvert \le \frac{n!}{R^n}\max_{\lvert z - z_0\rvert \le R}\lvert f(z)\rvert$$
+              </li>
+            </ul>
+          </div>
+          <div class="split-note-side">
+            <p><strong class="accent">柳维尔定理</strong></p>
+            <p>有界整函数必为常数。</p>
+            <p class="anno">证：设全平面 $\lvert f(z)\rvert \le M$，取 $n = 1$ 得 $\lvert f'(z_0)\rvert \le M/R \to 0\ (R\to\infty)$，故 $f'(z) \equiv 0$。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5 级数、零点与孤立奇点 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-5"><span class="sec-num">5</span>级数、零点与孤立奇点</h1>
+
+        <h2 id="sec-5-1">5.1 幂级数与 Taylor 展开</h2>
+        <ul class="outline">
+          <li>
+            <span class="mark-key">幂级数与收敛半径</span>：对 $\sum_{k=0}^\infty c_k(z - z_0)^k$，当对应极限存在时，收敛半径 $R$ 可由比值法或根值法判定：
+            $$R = \lim_{k\to\infty}\left\lvert\frac{c_k}{c_{k+1}}\right\rvert \qquad \text{或} \qquad R = \lim_{k\to\infty}\frac{1}{\sqrt[k]{\lvert c_k\rvert}}$$
+            幂级数在收敛圆 $\lvert z - z_0\rvert &lt; R$ 内解析，且可逐项求导、逐项积分（收敛半径不变）。
+          </li>
+          <li>
+            <span class="mark-key">Taylor 定理</span>：若 $f(z)$ 在圆盘 $\lvert z - z_0\rvert &lt; R$ 内解析，则可唯一展开为幂级数 $f(z) = \sum_{n=0}^\infty \dfrac{f^{(n)}(z_0)}{n!}(z - z_0)^n$；取 $z_0 = 0$ 即为麦克劳林公式 $f(z) = \sum_{n=0}^\infty \dfrac{f^{(n)}(0)}{n!}z^n$。
+          </li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>函数</th>
+                <th>麦克劳林展开式</th>
+                <th>收敛域</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$e^z$</td>
+                <td>$\displaystyle\sum_{n=0}^{\infty}\frac{z^n}{n!}$</td>
+                <td>$\lvert z\rvert &lt; \infty$</td>
+              </tr>
+              <tr>
+                <td>$\sin z$</td>
+                <td>$\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n}{(2n+1)!}z^{2n+1}$</td>
+                <td>$\lvert z\rvert &lt; \infty$</td>
+              </tr>
+              <tr>
+                <td>$\cos z$</td>
+                <td>$\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}z^{2n}$</td>
+                <td>$\lvert z\rvert &lt; \infty$</td>
+              </tr>
+              <tr>
+                <td>$\dfrac{1}{1 - z}$</td>
+                <td>$\displaystyle\sum_{n=0}^{\infty} z^n$</td>
+                <td>$\lvert z\rvert &lt; 1$</td>
+              </tr>
+              <tr>
+                <td>$\ln(1 + z)$</td>
+                <td>$\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}z^n$</td>
+                <td>$\lvert z\rvert &lt; 1$</td>
+              </tr>
+              <tr>
+                <td>$\arctan z$</td>
+                <td>$\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n}{2n+1}z^{2n+1}$</td>
+                <td>$\lvert z\rvert &lt; 1$</td>
+              </tr>
+              <tr>
+                <td>$(1 + z)^\alpha$</td>
+                <td>$1 + \alpha z + \dfrac{\alpha(\alpha - 1)}{2!}z^2 + \cdots + \dfrac{\alpha(\alpha - 1)\cdots(\alpha - n + 1)}{n!}z^n + \cdots$</td>
+                <td>$\lvert z\rvert &lt; 1$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="sec-5-2">5.2 零点孤立性与 Laurent 展开</h2>
+        <ul class="outline">
+          <li>
+            <strong>零点孤立性与唯一性</strong>：设 $f(z)$ 在区域 $D$ 内解析，若存在互异零点列 $\{z_n\} \subset D$ 满足 $z_n \to z_0 \in D$ 且 $f(z_n) = 0$，则 $f(z) \equiv 0\ (z \in D)$。由此得两推论：
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>不恒为零的解析函数的零点必是孤立的；</li>
+              <li><span class="step-mark">2°</span>若两解析函数在某邻域内满足 $f(z) = g(z)$，则在整个连通区域 $D$ 内 $f(z) \equiv g(z)$。</li>
+            </ul>
+          </li>
+          <li>
+            <strong>$m$ 级零点</strong>：$z_0$ 为解析函数 $f(z)$ 的 $m$ 级零点 $\iff f(z_0) = f'(z_0) = \cdots = f^{(m-1)}(z_0) = 0$ 且 $f^{(m)}(z_0) \neq 0$。
+          </li>
+          <li>
+            <strong>双边幂级数收敛环域</strong>：对 $\sum_{n=-\infty}^{+\infty} c_n(z - z_0)^n$，负幂部分令 $\zeta = (z - z_0)^{-1}$，收敛域 $\lvert\zeta\rvert &lt; R$ 对应圆外 $\lvert z - z_0\rvert &gt; 1/R = R_1$；正幂部分收敛于圆内 $\lvert z - z_0\rvert &lt; R_2$。当 $R_1 &lt; R_2$ 时，交集构成收敛圆环 $R_1 &lt; \lvert z - z_0\rvert &lt; R_2$。
+          </li>
+        </ul>
+
+        <section class="knot knot--thm" id="thm-3">
+          <p><span class="knot-label">定理 3</span><span class="knot-title">（罗朗定理）</span><span class="knot-dot">.</span> 若 $f(z)$ 在圆环域 $R_1 &lt; \lvert z - z_0\rvert &lt; R_2$ 内解析，则可唯一展开为双边幂级数：<span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button><span class="sidenote"><span class="sidenote-symbol">?</span> 实算展开极少用系数积分，常先裂项再按环域不等式配凑几何级数。</span></span></p>
+          $$f(z) = \sum_{n=-\infty}^{+\infty} c_n (z - z_0)^n, \qquad c_n = \frac{1}{2\pi i}\oint_{C_R}\frac{f(z)}{(z - z_0)^{n+1}}\,dz \quad (n = 0, \pm 1, \pm 2, \dots)$$
+          <p>其中积分路径 $C_R : \lvert z - z_0\rvert = R\ (R_1 &lt; R &lt; R_2)$ 取逆时针方向。</p>
+        </section>
+
+        <p class="star-note star-note--thm">环域配凑技巧：将有理函数裂项为 $\dfrac{1}{a - (z - z_0)}$ 后，按待展开环域把模更大的一项提到分母前，凑成 $\dfrac{1}{1 - w} = \sum_{n=0}^\infty w^n\ (\lvert w\rvert &lt; 1)$——在 $\lvert z - z_0\rvert &lt; \lvert a\rvert$ 内提 $a$，在 $\lvert z - z_0\rvert &gt; \lvert a\rvert$ 内提 $z - z_0$。</p>
+
+        <h2 id="sec-5-3">5.3 孤立奇点分类与判别</h2>
+        <p>设 $z_0$ 为 $f(z)$ 的孤立奇点（在去心邻域 $0 &lt; \lvert z - z_0\rvert &lt; \delta$ 内解析），按该处罗朗展开的主部 $\sum_{n=1}^\infty c_{-n}(z - z_0)^{-n}$ 分为三类：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>奇点类型</th>
+                <th>罗朗展开主部</th>
+                <th>等价极限或结构判别</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="mark-key">可去奇点</span></td>
+                <td>主部为 $0$（$c_{-n} = 0,\ n \ge 1$）</td>
+                <td>① 去心邻域有界；② $\lim_{z\to z_0} f(z)$ 存在且有限；③ $\lim_{z\to z_0}(z - z_0)f(z) = 0$</td>
+              </tr>
+              <tr>
+                <td><span class="mark-key">$m$ 级极点</span></td>
+                <td>主部最高负幂为 $m$ 次（$c_{-m} \neq 0$）</td>
+                <td>$f(z) = \dfrac{\psi(z)}{(z - z_0)^m}$（$\psi$ 在 $z_0$ 解析且 $\psi(z_0) \neq 0$）；等价于 $\lim_{z\to z_0} f(z) = \infty$</td>
+              </tr>
+              <tr>
+                <td><span class="mark-key">本性奇点</span></td>
+                <td>主部含无穷多项</td>
+                <td>$\lim_{z\to z_0} f(z)$ 不存在且不为 $\infty$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="outline">
+          <li><strong>倒数关系与亚纯函数</strong>：$z_0$ 是 $f(z)$ 的 $m$ 级极点 $\iff z_0$ 是 $\dfrac{1}{f(z)}$ 的 $m$ 级零点；区域内除极点外无其他奇点的函数称为<span class="mark-key">亚纯函数</span>。</li>
+          <li>
+            <strong>商函数阶数判别</strong>：若 $z_0$ 分别为解析函数 $h(z),\,g(z)$ 的 $m$ 级与 $n$ 级零点，则将 $f(z) = \dfrac{h(z)}{g(z)} = \dfrac{(z - z_0)^m\psi_1(z)}{(z - z_0)^n\psi_2(z)}$ 约分后立得：
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>$m \ge n$ 时，$z_0$ 为 $f(z)$ 的可去奇点；</li>
+              <li><span class="step-mark">2°</span>$m &lt; n$ 时，$z_0$ 为 $f(z)$ 的 $n - m$ 级极点。</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 6 留数及其应用 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-6"><span class="sec-num">6</span>留数及其应用</h1>
+
+        <h2 id="sec-6-1">6.1 留数定理与常用计算法则</h2>
+        <p>设 $z_0$ 为 $f(z)$ 的孤立奇点，$f(z)$ 在 $0 &lt; \lvert z - z_0\rvert \le \rho$ 上解析，定义 $f(z)$ 在 $z_0$ 处的<span class="mark-key">留数</span>为 $\operatorname{Res}[f(z), z_0] = \dfrac{1}{2\pi i}\oint_{\lvert z - z_0\rvert = \rho} f(z)\,dz$（逆时针绕行）。</p>
+        <p class="star-note star-note--thm">由<a class="xref" href="#thm-3">罗朗定理</a>，$\operatorname{Res}[f(z), z_0] = c_{-1}$，即 $f(z)$ 在 $z_0$ 处罗朗展开式中 $\dfrac{1}{z - z_0}$ 项的系数。</p>
+
+        <section class="knot knot--thm" id="thm-4">
+          <p><span class="knot-label">定理 4</span><span class="knot-title">（留数定理）</span><span class="knot-dot">.</span> 设 $f(z)$ 在区域 $D$ 内除有限个孤立奇点 $z_1, z_2, \dots, z_n$ 外解析，在 $\bar{D}$ 上连续，$C = \partial D$ 为包围这些奇点的正向闭曲线，则</p>
+          $$\oint_C f(z)\,dz = 2\pi i \sum_{k=1}^{n} \operatorname{Res}\bigl[f(z),\,z_k\bigr].$$
+        </section>
+
+        <ul class="outline">
+          <li><strong>可去奇点</strong>：展开式无负幂项，故留数恒为 $0$。</li>
+          <li>
+            <strong>$m$ 级极点</strong>：
+            $$\operatorname{Res}\bigl[f(z),\,z_0\bigr] = \frac{1}{(m - 1)!}\lim_{z\to z_0}\frac{d^{m-1}}{dz^{m-1}}\bigl[(z - z_0)^m f(z)\bigr]$$
+            <ul class="outline">
+              <li><strong class="accent">※ 一阶极点商式法则</strong>：若 $f(z) = \dfrac{P(z)}{Q(z)}$，$P(z_0) \neq 0,\ Q(z_0) = 0,\ Q'(z_0) \neq 0$，则 <span class="hl">$\operatorname{Res}[f(z), z_0] = \dfrac{P(z_0)}{Q'(z_0)}$</span>。</li>
+            </ul>
+          </li>
+          <li><strong>偶函数性质</strong>：偶函数在原点处的罗朗展开不含奇次幂（包括 $z^{-1}$），故 $\operatorname{Res}[f(z), 0] = 0$。</li>
+          <li>
+            <strong>包围多奇点与无穷远点留数</strong>：若逆时针闭曲线 $C_R$ 内含全部有限奇点，可在外圆环 $\lvert z\rvert &gt; r$ 上展开求 $\dfrac{1}{z}$ 项系数 $c_{-1}$，直接得：<span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button><span class="sidenote"><span class="sidenote-symbol">?</span> 无穷远点留数按外圈顺时针定向定义，故逆时针围道积分等于 $-2\pi i\operatorname{Res}_\infty$。</span></span>
+            $$\oint_{C_R} f(z)\,dz = 2\pi i\cdot c_{-1} = -2\pi i\,\operatorname{Res}\bigl[f(z),\,\infty\bigr]$$
+          </li>
+        </ul>
+
+        <h2 id="sec-6-2">6.2 留数定理计算三类实积分</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>积分类型</th>
+                <th>围道与构造</th>
+                <th>衰减条件</th>
+                <th>留数公式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$\displaystyle\int_0^{2\pi} R(\cos\theta,\sin\theta)\,d\theta$</td>
+                <td>令 $z = e^{i\theta}$，单位圆 $\lvert z\rvert = 1$，$f(z) = \dfrac{1}{iz}R\!\left(\dfrac{z^2+1}{2z},\dfrac{z^2-1}{2zi}\right)$</td>
+                <td>$R$ 为有理函数且在 $[0,2\pi]$ 连续</td>
+                <td>$2\pi i\displaystyle\sum_{\lvert z_k\rvert &lt; 1}\operatorname{Res}[f, z_k]$</td>
+              </tr>
+              <tr>
+                <td>$\displaystyle\int_{-\infty}^{+\infty} f(x)\,dx$</td>
+                <td>实轴 $[-R,R]$ 与上半圆弧 $C_R^+$</td>
+                <td>实轴无奇点；$\lvert z\rvert \ge R$ 时 $\lvert f(z)\rvert \le \dfrac{M}{\lvert z\rvert^\alpha}\ (\alpha &gt; 1)$</td>
+                <td>$2\pi i\displaystyle\sum_{\operatorname{Im} z_k &gt; 0}\operatorname{Res}[f, z_k]$</td>
+              </tr>
+              <tr>
+                <td>$\displaystyle\int_{-\infty}^{+\infty} e^{i\alpha x}f(x)\,dx\ (\alpha &gt; 0)$</td>
+                <td>实轴 $[-R,R]$ 与上半圆弧 $C_R^+$</td>
+                <td>实轴无奇点；$\lvert z\rvert \ge R$ 时 $\lvert f(z)\rvert \le \dfrac{M}{\lvert z\rvert^{\beta-1}}\ (\beta &gt; 1)$ <span class="anno">（Jordan 引理前提）</span></td>
+                <td>$2\pi i\displaystyle\sum_{\operatorname{Im} z_k &gt; 0}\operatorname{Res}[f(z)e^{i\alpha z}, z_k]$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><span class="warn">实三角积分拆分</span>：计算 $\int_{-\infty}^{+\infty} f(x)\cos(\alpha x)\,dx$ 或 $\sin(\alpha x)\,dx$（$\alpha &gt; 0$）时，先构造 $e^{i\alpha z}f(z)$（因 $\lvert e^{i\alpha z}\rvert = e^{-\alpha y}$ 在上半平面衰减而 $\cos\alpha z$ 无界），求出复积分后再取实部或虚部。</p>
+      </section>
+
+      <!-- ==================== 7 保角变换 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-7"><span class="sec-num">7</span>保角变换</h1>
+
+        <h2 id="sec-7-1">7.1 导数几何意义与基本定理</h2>
+        <div class="split-note">
+          <div>
+            <ul class="outline">
+              <li>
+                <strong>导数几何意义</strong>：由 $f'(z_0) \approx \dfrac{\Delta w}{\Delta z}$ 得 $\Delta w \approx \lvert f'(z_0)\rvert\lvert\Delta z\rvert\,e^{i(\theta + \alpha)}$（其中 $\alpha = \arg f'(z_0)$），局部表现为<strong>旋转 $\alpha$ + 伸缩 $\lvert f'(z_0)\rvert$</strong>。
+              </li>
+              <li>
+                <span class="mark-key">保角映射</span>：保持交点处两曲线切线夹角大小与方向不变的双射；$f$ 在 $z_0$ 解析且 $f'(z_0) \neq 0 \iff f$ 在 $z_0$ 处保角。
+              </li>
+            </ul>
+          </div>
+          <div class="split-note-side">
+            <p><strong class="accent">切线转角与两大原理</strong></p>
+            <p>切线转角：$\arg(dw) = \arg f'(z_0) + \arg(dz)$。</p>
+            <p><strong>黎曼映射定理</strong>：边界至少含两点的单连通域均可保角映为单位圆盘。</p>
+            <p><strong>边界对应原理</strong>：边界同向单射诱导内部保角双射。</p>
+          </div>
+        </div>
+
+        <h2 id="sec-7-2">7.2 分式线性映射与典型区域变换</h2>
+        <ul class="outline">
+          <li><span class="mark-key">保圆性</span>：分式线性映射 $w = \dfrac{az + b}{cz + d}\ (ad - bc \neq 0)$ 将扩充复平面上的广义圆（圆周或直线）映为广义圆；<strong class="accent">※</strong> 两圆的夹角定义为交点处切线的夹角。</li>
+        </ul>
+
+        <section class="knot knot--thm" id="thm-5">
+          <p><span class="knot-label">定理 5</span><span class="knot-title">（三点定分式线性映射）</span><span class="knot-dot">.</span> 给定 $z$ 平面三互异点 $z_1, z_2, z_3$ 与 $w$ 平面三互异点 $w_1, w_2, w_3$，存在唯一分式线性映射将 $z_k \mapsto w_k\ (k = 1, 2, 3)$，由交比不变式确定：</p>
+          $$\frac{w - w_1}{w - w_2}\cdot\frac{w_3 - w_2}{w_3 - w_1} = \frac{z - z_1}{z - z_2}\cdot\frac{z_3 - z_2}{z_3 - z_1}$$
+          <p class="anno">若某点为 $\infty$，将含该点的因子替换为 $1$。</p>
+        </section>
+
+        <ul class="outline">
+          <li><strong>上半平面 → 单位圆内部</strong>：$w = e^{i\theta}\dfrac{z - z_0}{z - \bar{z}_0}\ (\operatorname{Im} z_0 &gt; 0,\ \theta \in \mathbb{R})$，将 $z_0 \mapsto 0$。</li>
+          <li><strong>单位圆内部 → 单位圆内部</strong>：$w = e^{i\theta}\dfrac{z - z_0}{1 - \bar{z}_0 z}\ (\lvert z_0\rvert &lt; 1,\ \theta \in \mathbb{R})$，将 $z_0 \mapsto 0$。</li>
+          <li><strong>带形区域 → 角形区域</strong>：$w = e^z$ <span class="anno">（水平带 $0 &lt; \operatorname{Im} z &lt; \alpha$ 映为角域 $0 &lt; \arg w &lt; \alpha$）</span>。</li>
+        </ul>
+
+        <p><span class="tag tag--eg">示范 1</span> 两圆内切于点 $z_0$，化其间月牙形区域为带形区域。</p>
+        <ul class="outline">
+          <li><span class="step-mark">1°</span>令切点 $z_0 \mapsto \infty$，取分式线性映射 $\zeta = \dfrac{\phi(z)}{z - z_0}$（如 $\zeta = \dfrac{1}{z - z_0}$）。</li>
+          <li><span class="step-mark">2°</span>由保圆性与保角性，过 $z_0$ 的两相切圆周映为两条平行直线，从而月牙形区域转化为两平行直线所夹的带形区域。</li>
+        </ul>
+
+        <p><span class="tag tag--eg">示范 2</span> 将半带形区域 $\{z \mid \operatorname{Re} z &gt; 0,\ 0 &lt; \operatorname{Im} z &lt; \pi\}$ 映为第一象限角域。</p>
+        <ul class="outline">
+          <li><span class="step-mark">1°</span>令 $\zeta_1 = e^z$，因 $\operatorname{Re} z &gt; 0 \implies \lvert\zeta_1\rvert &gt; 1$ 且 $0 &lt; \operatorname{Im} z &lt; \pi \implies 0 &lt; \arg\zeta_1 &lt; \pi$，将半带域映为单位圆外的上半平面。</li>
+          <li><span class="step-mark">2°</span>再作分式线性映射 $\zeta_2 = \dfrac{\zeta_1 - 1}{\zeta_1 + 1}$，将实轴仍映为实轴、单位圆周映为虚轴（$-1 \mapsto \infty,\ 1 \mapsto 0,\ i \mapsto i$）；代入测试点 $\zeta_1 = 2i$ 得 $\zeta_2 = \dfrac{3 + 4i}{5}$，故像域为第一象限角域 $0 &lt; \arg\zeta_2 &lt; \dfrac{\pi}{2}$。</li>
+        </ul>
+      </section>
+
+      <!-- ==================== 8 拉普拉斯变换 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-8"><span class="sec-num">8</span>拉普拉斯变换</h1>
+
+        <h2 id="sec-8-1">8.1 定义、存在性与常用变换对</h2>
+        <ul class="outline">
+          <li>
+            <span class="mark-key">拉普拉斯变换</span>：$\mathcal{L}\{f(t)\} = F(s) = \int_{0^-}^{+\infty} f(t)e^{-st}\,dt$，收敛域为右半平面 $\operatorname{Re} s &gt; \sigma_0$。
+          </li>
+          <li>
+            <strong>存在性定理</strong>：若 $f(t)$ 在 $[0, +\infty)$ 上分段连续，且存在常数 $M &gt; 0,\ \sigma_0 &gt; 0$ 使任意 $t \ge 0$ 有 $\lvert f(t)\rvert \le M e^{\sigma_0 t}$，则在 $\operatorname{Re} s &gt; \sigma_0$ 内 $F(s) = \mathcal{L}\{f(t)\}$ 必存在且解析。
+          </li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>原函数 $f(t)$</th>
+                <th>像函数 $F(s) = \mathcal{L}\{f(t)\}$</th>
+                <th>原函数 $f(t)$</th>
+                <th>像函数 $F(s) = \mathcal{L}\{f(t)\}$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$1$</td>
+                <td>$\dfrac{1}{s}$</td>
+                <td>$\sin(\omega t)$</td>
+                <td>$\dfrac{\omega}{s^2 + \omega^2}$</td>
+              </tr>
+              <tr>
+                <td>$e^{at}$</td>
+                <td>$\dfrac{1}{s - a}$</td>
+                <td>$\cos(\omega t)$</td>
+                <td>$\dfrac{s}{s^2 + \omega^2}$</td>
+              </tr>
+              <tr>
+                <td>$t^n\ (n &gt; -1)$</td>
+                <td>$\dfrac{\Gamma(n+1)}{s^{n+1}}$ <span class="anno">（$n\in\mathbb{N}$ 时为 $\dfrac{n!}{s^{n+1}}$）</span></td>
+                <td>$\sinh(\omega t)$ / $\cosh(\omega t)$</td>
+                <td>$\dfrac{\omega}{s^2 - \omega^2}$ / $\dfrac{s}{s^2 - \omega^2}$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="sec-8-2">8.2 基本运算性质</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>性质名称</th>
+                <th>变换公式</th>
+                <th>要点备注</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>时移性质</td>
+                <td>$\mathcal{L}\bigl[g(t - a)u(t - a)\bigr] = e^{-as}G(s)$</td>
+                <td>※ 延迟 $a$ 个单位对应乘 $e^{-as}\ (a &gt; 0)$</td>
+              </tr>
+              <tr>
+                <td>频移性质</td>
+                <td>$\mathcal{L}\bigl[e^{at}g(t)\bigr] = G(s - a)$</td>
+                <td>时域乘 $e^{at}$ 对应频域右移 $a$</td>
+              </tr>
+              <tr>
+                <td>时域微分</td>
+                <td>$\mathcal{L}\bigl[f^{(n)}(t)\bigr] = s^n F(s) - s^{n-1}f(0) - \cdots - f^{(n-1)}(0)$</td>
+                <td>逐阶减去 $0^-$ 处初值</td>
+              </tr>
+              <tr>
+                <td>时域积分</td>
+                <td>$\mathcal{L}\!\left[\int_0^t g(\tau)\,d\tau\right] = \dfrac{1}{s}G(s)$；$n$ 重积分对应 $\dfrac{1}{s^n}G(s)$</td>
+                <td>※ 时域积分对应乘 $\dfrac{1}{s}$</td>
+              </tr>
+              <tr>
+                <td>复频域微分</td>
+                <td>$\mathcal{L}\bigl[t^n f(t)\bigr] = (-1)^n \dfrac{d^n F(s)}{ds^n}$</td>
+                <td>乘 $t$ 等价于对 $s$ 求导加负号</td>
+              </tr>
+              <tr>
+                <td>复频域积分</td>
+                <td>$\mathcal{L}\!\left[\dfrac{f(t)}{t^n}\right] = \underbrace{\int_s^\infty\cdots\int_s^\infty}_{n\text{ 重}} F(\sigma)\,d\sigma\cdots d\sigma$</td>
+                <td>需 $\lim_{t\to 0^+} f(t)/t^n$ 存在</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="sec-8-3">8.3 拉氏逆变换</h2>
+        <ul class="outline">
+          <li>
+            <span class="step-mark">1°</span><span class="mark-key">部分分式法</span>：拆为简单分式后查表，常用三式：
+            $$\mathcal{L}^{-1}\!\left[\frac{1}{s^n}\right] = \frac{t^{n-1}}{(n-1)!},\qquad \mathcal{L}^{-1}\!\left[\frac{1}{s - a}\right] = e^{at},\qquad \mathcal{L}^{-1}\!\left[\frac{1}{(s - a)^n}\right] = e^{at}\frac{t^{n-1}}{(n-1)!}$$
+          </li>
+          <li>
+            <span class="step-mark">2°</span><span class="mark-key">卷积法</span>：$\mathcal{L}^{-1}[F(s)G(s)] = (f * g)(t) = \int_0^t f(\tau)g(t - \tau)\,d\tau$。
+          </li>
+          <li>
+            <span class="step-mark">3°</span><span class="mark-key">留数法</span>：若 $F(s)$ 仅有有限个孤立奇点 $s_1, \dots, s_n$ 且 $\lim_{s\to\infty} F(s) = 0$，则对 $t &gt; 0$ 有：<span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button><span class="sidenote"><span class="sidenote-symbol">?</span> 反演留数和来自布罗米奇积分，需 $F(s)\to 0$ 且奇点有限以令左半大弧积分为零。</span></span>
+            $$f(t) = \sum_{k=1}^{n} \operatorname{Res}\bigl[F(s)e^{st},\,s_k\bigr] \qquad (t &gt; 0)$$
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 9 作业与期末复习题 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-9"><span class="sec-num">9</span>作业与期末复习题</h1>
+
+        <h2 id="sec-9-1">9.1 作业选解（习题五：求孤立奇点留数）</h2>
+
+        <p><span class="tag tag--eg">作 1</span> 求下列函数在各有限孤立奇点处的留数：(2) $f(z) = \tan z$；(4) $f(z) = \dfrac{1}{z^2} + \dfrac{e^z}{z^2} + \dfrac{1}{z}$；(6) $f(z) = \dfrac{1}{z\sin z}$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">(2)</span>$f(z) = \dfrac{\sin z}{\cos z}$ 的奇点为 $z_k = \dfrac{\pi}{2} + k\pi\ (k \in \mathbb{Z})$。因 $\sin z_k \neq 0,\ \cos z_k = 0,\ (\cos z)'|_{z_k} = -\sin z_k \neq 0$，均为一阶极点，故 $\operatorname{Res}[f, z_k] = \dfrac{\sin z_k}{-\sin z_k} = -1$。</li>
+              <li><span class="step-mark">(4)</span>奇点 $z_0 = 0$。逐项考察 $z^{-1}$ 系数：$\operatorname{Res}[z^{-2}, 0] = 0$；$\dfrac{e^z}{z^2} = \dfrac{1 + z + z^2/2 + \cdots}{z^2}$ 的留数为 $1$；$\operatorname{Res}[z^{-1}, 0] = 1$。相加得 $\operatorname{Res}[f, 0] = 0 + 1 + 1 = 2$。</li>
+              <li><span class="step-mark">(6)</span>令 $Q(z) = z\sin z$，奇点为 $z_0 = 0$ 及 $z_k = k\pi\ (k = \pm 1, \pm 2, \dots)$。由 $Q'(z) = \sin z + z\cos z,\ Q''(z) = 2\cos z - z\sin z$ 知：$z_0 = 0$ 为二阶极点，算得 $\operatorname{Res}[f, 0] = \lim_{z\to 0}\bigl[\frac{z}{\sin z}\bigr]' = \lim_{z\to 0}\frac{\sin z - z\cos z}{z^2} = 0$（亦可由偶函数直接得 $0$）；$z_k = k\pi$ 为一阶极点，$\operatorname{Res}[f, k\pi] = \dfrac{1}{Q'(k\pi)} = \dfrac{(-1)^k}{k\pi}$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">作 2</span> 求下列本性奇点处的留数：(7) $f(z) = \sin\!\left(1 - \dfrac{1}{z+1}\right)$；(8) $f(z) = z^2 e^{\frac{1}{z-1}}$；(10) $f(z) = \dfrac{1}{z}e^{zt - \frac{1}{z}}$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">(7)</span>奇点 $z_0 = -1$。拆角展开 $f(z) = \sin 1\cos\dfrac{1}{z+1} - \cos 1\sin\dfrac{1}{z+1} = \sin 1\!\left(1 - \dfrac{1}{2!(z+1)^2} + \cdots\right) - \cos 1\!\left(\dfrac{1}{z+1} - \dfrac{1}{3!(z+1)^3} + \cdots\right)$，提取 $(z+1)^{-1}$ 项系数得 $\operatorname{Res}[f, -1] = -\cos 1$。</li>
+              <li><span class="step-mark">(8)</span>奇点 $z_0 = 1$。将 $z^2 = (z-1)^2 + 2(z-1) + 1$ 与 $e^{\frac{1}{z-1}} = 1 + \dfrac{1}{z-1} + \dfrac{1}{2(z-1)^2} + \dfrac{1}{6(z-1)^3} + \cdots$ 相乘，提取 $(z-1)^{-1}$ 项系数得 $\operatorname{Res}[f, 1] = \dfrac{1}{6} + 2\cdot\dfrac{1}{2} + 1 = \dfrac{13}{6}$。</li>
+              <li><span class="step-mark">(10)</span>奇点 $z_0 = 0$。写为 $f(z) = \dfrac{1}{z}\!\left(\sum_{n=0}^\infty \dfrac{t^n}{n!}z^n\right)\!\left(\sum_{m=0}^\infty \dfrac{(-1)^m}{m!}\dfrac{1}{z^m}\right)$，两级数乘积的常数项来自 $m = n$ 配对，乘外侧 $\dfrac{1}{z}$ 即得 $\operatorname{Res}[f, 0] = \sum_{n=0}^{\infty}\dfrac{(-1)^n}{(n!)^2}t^n$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <h2 id="sec-9-2">9.2 期末复习题</h2>
+
+        <p><span class="tag tag--eg">题 1</span> 设 $z = x + iy$，$\tan z = u(x,y) + iv(x,y)$，求 $u(x,y)$ 与 $v(x,y)$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>由 $\sin(iy) = i\sinh y,\ \cos(iy) = \cosh y$ 得 $\tan(iy) = i\tanh y$。</li>
+              <li><span class="step-mark">2°</span>展开和角公式并分母实数化：
+                $$\tan(x + iy) = \frac{\tan x + i\tanh y}{1 - i\tan x\tanh y} = \frac{\tan x(1 - \tanh^2 y)}{1 + \tan^2 x\tanh^2 y} + i\,\frac{\tanh y(1 + \tan^2 x)}{1 + \tan^2 x\tanh^2 y}$$
+                即 $u(x,y) = \dfrac{\tan x - \tan x\tanh^2 y}{1 + \tan^2 x\tanh^2 y},\ v(x,y) = \dfrac{\tanh y + \tan^2 x\tanh y}{1 + \tan^2 x\tanh^2 y}$。
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 2</span> 已知 $f(z) = (axy^2 + bx^3) + i(y^3 + cx^2 y)$ 为整函数，求 $a, b, c$ 并用 $z$ 表示 $f(z)$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>算偏导：$u_x = ay^2 + 3bx^2,\ v_y = 3y^2 + cx^2$；$u_y = 2axy,\ v_x = 2cxy$。</li>
+              <li><span class="step-mark">2°</span>由 C–R 条件得 $a = 3,\ 3b = c,\ a = -c$，解得 $a = 3,\ b = -1,\ c = -3$。</li>
+              <li><span class="step-mark">3°</span>回代得 $f(z) = 3xy^2 - x^3 + i(y^3 - 3x^2 y) = -(x + iy)^3 = -z^3$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 3</span> 设 $\lvert z\rvert &lt; 1$，求证 $-\dfrac{2\pi}{3} &lt; \arg(z^2 - 3z + 2) &lt; \dfrac{2\pi}{3}$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>因式分解为 $w = z^2 - 3z + 2 = (1 - z)(2 - z)$。</li>
+              <li><span class="step-mark">2°</span>因 $\lvert z\rvert &lt; 1$，$1 - z$ 落在以 $1$ 为圆心、半径为 $1$ 的开圆盘内（右半平面），故 $-\dfrac{\pi}{2} &lt; \arg(1 - z) &lt; \dfrac{\pi}{2}$；$2 - z$ 落在以 $2$ 为圆心、半径为 $1$ 的开圆盘内，原点向圆周所作切线倾角满足 $\sin\theta = \dfrac{1}{2}$，故 $-\dfrac{\pi}{6} &lt; \arg(2 - z) &lt; \dfrac{\pi}{6}$。</li>
+              <li><span class="step-mark">3°</span>两角之和落于 $\left(-\dfrac{2\pi}{3}, \dfrac{2\pi}{3}\right) \subset (-\pi, \pi]$，无需再增减 $2\pi$，故 $\arg w = \arg(1 - z) + \arg(2 - z) \in \left(-\dfrac{2\pi}{3}, \dfrac{2\pi}{3}\right)$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 4</span> 设 $C$ 为依次连接 $-1,\,i,\,1$ 的折线段，求 $\displaystyle\int_C \dfrac{1 + z}{z^2}\,dz$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>补下半单位圆弧 $C_R : z = e^{i\theta}$（$\theta$ 从 $0$ 顺时针变至 $-\pi$），则 $C + C_R$ 构成顺时针闭曲线，包围原点 $z = 0$。</li>
+              <li><span class="step-mark">2°</span>由留数定理（顺时针取负号）：$\oint_{C + C_R}\dfrac{1 + z}{z^2}\,dz = -2\pi i\,\operatorname{Res}\!\left[\dfrac{1}{z^2} + \dfrac{1}{z},\,0\right] = -2\pi i$。</li>
+              <li><span class="step-mark">3°</span>直接计算圆弧积分：$\int_{C_R}\dfrac{1 + z}{z^2}\,dz = \int_0^{-\pi}(ie^{-i\theta} + i)\,d\theta = \bigl[-e^{-i\theta} + i\theta\bigr]_0^{-\pi} = 2 - \pi i$。</li>
+              <li><span class="step-mark">4°</span>相减得 $\int_C \dfrac{1 + z}{z^2}\,dz = -2\pi i - (2 - \pi i) = -2 - \pi i$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 5</span> 求 $\displaystyle\oint_{\lvert z\rvert = 2} \dfrac{1 - e^z}{(z - \frac{\pi}{2}i)\sin z}\,dz$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>圆盘 $\lvert z\rvert &lt; 2$ 内奇点为 $z_1 = \dfrac{\pi}{2}i$（一阶极点）与 $z_2 = 0$；因 $1 - e^z \sim -z,\ \sin z \sim z$，故 $z_2 = 0$ 为可去奇点，留数为 $0$。</li>
+              <li><span class="step-mark">2°</span>计算一阶极点留数：$\operatorname{Res}\!\left[f, \dfrac{\pi}{2}i\right] = \dfrac{1 - e^{\frac{\pi}{2}i}}{\sin\left(\frac{\pi}{2}i\right)} = \dfrac{1 - i}{i\sinh\frac{\pi}{2}} = -\dfrac{1 + i}{\sinh\frac{\pi}{2}}$。</li>
+              <li><span class="step-mark">3°</span>由留数定理得积分值为 $2\pi i\!\left(-\dfrac{1 + i}{\sinh\frac{\pi}{2}}\right) = \dfrac{2\pi(1 - i)}{\sinh\frac{\pi}{2}}$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 6</span> 用留数法求 $\displaystyle\oint_{\lvert z\rvert = 4} \dfrac{\cos z}{z^2\sin z}\,dz$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>圆内奇点为 $z_1 = 0$（三阶极点）与 $z_2 = \pi,\ z_3 = -\pi$（一阶极点）。</li>
+              <li><span class="step-mark">2°</span>在 $z = 0$ 处级数相除求留数：
+                $$\frac{\cos z}{z^2\sin z} = \frac{1 - \frac{z^2}{2} + o(z^3)}{z^3\!\left(1 - \frac{z^2}{6} + o(z^3)\right)} = z^{-3}\!\left(1 - \frac{z^2}{2} + o(z^3)\right)\!\left(1 + \frac{z^2}{6} + o(z^3)\right) = z^{-3} - \frac{1}{3}z^{-1} + o(1)$$
+                故 $\operatorname{Res}[f, 0] = -\dfrac{1}{3}$。
+              </li>
+              <li><span class="step-mark">3°</span>由一阶极点商式法则：$\operatorname{Res}[f, \pm\pi] = \left.\dfrac{\cos z}{2z\sin z + z^2\cos z}\right|_{z=\pm\pi} = \dfrac{1}{\pi^2}$。</li>
+              <li><span class="step-mark">4°</span>合并得积分值为 $2\pi i\!\left(-\dfrac{1}{3} + \dfrac{1}{\pi^2} + \dfrac{1}{\pi^2}\right) = -\dfrac{2\pi i}{3} + \dfrac{4i}{\pi}$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 7</span> 求 $\displaystyle\int_0^{+\infty} \dfrac{\sin^2 x}{1 + x^2}\,dx$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>利用偶函数与降幂公式化为复指数实部：
+                $$I = \frac{1}{2}\int_{-\infty}^{+\infty}\frac{\sin^2 x}{1 + x^2}\,dx = \frac{1}{4}\int_{-\infty}^{+\infty}\frac{1 - \cos 2x}{1 + x^2}\,dx = \frac{1}{4}\operatorname{Re}\int_{-\infty}^{+\infty}\frac{1 - e^{2ix}}{1 + x^2}\,dx$$
+              </li>
+              <li><span class="step-mark">2°</span>记 $g(z) = \dfrac{1 - e^{2iz}}{1 + z^2}$，上半平面仅有一阶极点 $z = i$：$\operatorname{Res}[g, i] = \dfrac{1 - e^{-2}}{2i} = \dfrac{e^{-2} - 1}{2}i$。</li>
+              <li><span class="step-mark">3°</span>由留数定理得 $I = \dfrac{1}{4}\operatorname{Re}\!\left(2\pi i\cdot\dfrac{e^{-2} - 1}{2}i\right) = \dfrac{\pi}{4}(1 - e^{-2})$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 8</span> 求 $f(z) = \sin\!\left(\dfrac{z}{z + 1}\right)$ 在 $\lvert z + 1\rvert &gt; 0$ 处的罗朗展开，并求在 $z = -1$ 处的留数。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>令 $u = z + 1$，改写为 $f(z) = \sin\!\left(1 - \dfrac{1}{u}\right) = \sin 1\cos\dfrac{1}{u} - \cos 1\sin\dfrac{1}{u}$。</li>
+              <li><span class="step-mark">2°</span>代回正余弦麦克劳林级数：
+                $$f(z) = \sin 1 - \frac{\cos 1}{z+1} - \frac{\sin 1}{2!(z+1)^2} + \frac{\cos 1}{3!(z+1)^3} + \frac{\sin 1}{4!(z+1)^4} - \cdots$$
+              </li>
+              <li><span class="step-mark">3°</span>读取 $(z + 1)^{-1}$ 项系数得 $\operatorname{Res}[f(z), -1] = -\cos 1$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 9</span> 求 $\ln(2 + z - z^2)$ 在原点处取主值 $\ln 2$ 的麦克劳林级数。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>因式分解拆项：$\ln(2 + z - z^2) = \ln\!\bigl[2(1 - \tfrac{z}{2})(1 + z)\bigr] = \ln 2 + \ln\!\left(1 - \dfrac{z}{2}\right) + \ln(1 + z)$。</li>
+              <li><span class="step-mark">2°</span>分别展开并在交集 $\lvert z\rvert &lt; 1$ 上合并：
+                $$\ln(2 + z - z^2) = \ln 2 - \sum_{n=1}^{\infty}\frac{1}{n}\frac{z^n}{2^n} + \sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}z^n = \ln 2 + \sum_{n=1}^{\infty}\frac{1}{n}\!\left[(-1)^{n-1} - \frac{1}{2^n}\right]z^n \quad (\lvert z\rvert &lt; 1)$$
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 10</span> 求一保角映射将弓形域 $D = \{z = x + iy \mid x + y &gt; 1,\ x^2 + y^2 &lt; 1\}$ 映为单位圆盘 $\lvert w\rvert &lt; 1$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>边界直线与圆周交于 $1$ 与 $i$；令 $1 \mapsto 0,\ i \mapsto \infty$，取 $\zeta_1 = \dfrac{z - 1}{z - i}$。代入边界点 $\zeta_1(\frac{1}{2} + \frac{1}{2}i) = -1$、$\zeta_1(\frac{3}{5} + \frac{4}{5}i) = -1 + i$，知像域为角域 $D_1 = \bigl\{\zeta_1 \mid \frac{3\pi}{4} &lt; \arg\zeta_1 &lt; \pi\bigr\}$。</li>
+              <li><span class="step-mark">2°</span>旋转并四次幂张开为上半平面：$\zeta_2 = \bigl(\zeta_1 e^{-i\frac{3\pi}{4}}\bigr)^4 = -\left(\dfrac{z - 1}{z - i}\right)^4$，$D_2 = \{\zeta_2 \mid \operatorname{Im}\zeta_2 &gt; 0\}$。</li>
+              <li><span class="step-mark">3°</span>上半平面映为单位圆盘：
+                $$w = \frac{\zeta_2 - i}{\zeta_2 + i} = \frac{(z - 1)^4 + i(z - i)^4}{(z - 1)^4 - i(z - i)^4}$$
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 11</span> 求分式线性映射 $w$ 将半平面 $D = \{z = x + iy \mid x &gt; y\}$ 映为单位圆盘 $\lvert w\rvert &lt; 1$，且满足 $w(1) = 0,\ w'(1) &gt; 0$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>$D = \bigl\{z \mid -\frac{3\pi}{4} &lt; \arg z &lt; \frac{\pi}{4}\bigr\}$，先旋转至上半平面：$\zeta_1 = e^{i\frac{3\pi}{4}} z$。</li>
+              <li><span class="step-mark">2°</span>设 $w = e^{i\theta}\dfrac{\zeta_1 - \alpha}{\zeta_1 - \bar{\alpha}}\ (\operatorname{Im}\alpha &gt; 0)$；由 $w(1) = 0$ 得 $\alpha = e^{i\frac{3\pi}{4}}$，化简得 $w = e^{i\theta}\dfrac{z - 1}{z - i}$。</li>
+              <li><span class="step-mark">3°</span>求导得 $w'(1) = e^{i\theta}\dfrac{1}{1 - i} = \dfrac{\sqrt{2}}{2}e^{i(\theta + \frac{\pi}{4})}$；由 $w'(1) &gt; 0$ 取 $\theta = -\dfrac{\pi}{4}$，故 $w = e^{-i\frac{\pi}{4}}\dfrac{z - 1}{z - i}$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 12</span> 求 $f(t) = \cos t + t u(t - 1)$ 的拉普拉斯变换。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>$\mathcal{L}[\cos t] = \dfrac{s}{s^2 + 1}$；由时移性质得 $\mathcal{L}[u(t - 1)] = \dfrac{e^{-s}}{s}$。</li>
+              <li><span class="step-mark">2°</span>由复频域微分性质得 $\mathcal{L}[t u(t - 1)] = -\dfrac{d}{ds}\!\left(\dfrac{e^{-s}}{s}\right) = \dfrac{e^{-s}(s + 1)}{s^2}$。</li>
+              <li><span class="step-mark">3°</span>合并得 $F(s) = \dfrac{s}{s^2 + 1} + \dfrac{e^{-s}(s + 1)}{s^2}$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 13</span> 求 $F(s) = \dfrac{2s^2 + 4s + 1}{s(s + 1)^2}$ 的拉氏逆变换。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>检验 $\lim_{s\to\infty} F(s) = 0$，孤立奇点为一阶极点 $s = 0$ 与二阶极点 $s = -1$。</li>
+              <li><span class="step-mark">2°</span>分别算留数：$\operatorname{Res}[F(s)e^{st}, 0] = 1$；
+                $$\operatorname{Res}[F(s)e^{st}, -1] = \lim_{s\to -1}\left[\left(2s + 4 + \frac{1}{s}\right)e^{st}\right]' = \lim_{s\to -1} e^{st}\!\left[\left(2s + 4 + \frac{1}{s}\right)t + \left(2 - \frac{1}{s^2}\right)\right] = (t + 1)e^{-t}$$
+              </li>
+              <li><span class="step-mark">3°</span>由留数法得 $f(t) = 1 + (t + 1)e^{-t}\ (t &gt; 0)$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 14</span> 已知整函数 $f(z)$ 不取非正实数（即 $f(z) \notin (-\infty, 0]$），求证 $f(z)$ 为常数函数。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>因 $f(z)$ 值域落于裂平面 $\mathbb{C}\setminus(-\infty, 0]$，取平方根主值支 $\zeta_1 = \sqrt{f(z)}$，则 $\zeta_1$ 为整函数且值域落于右半平面 $\operatorname{Re}\zeta_1 &gt; 0$（$-\frac{\pi}{2} &lt; \arg\zeta_1 &lt; \frac{\pi}{2}$）。</li>
+              <li><span class="step-mark">2°</span>旋转至上半平面 $\zeta_2 = i\zeta_1$ 再映为单位圆盘，复合得 $w(z) = \dfrac{\zeta_2 - i}{\zeta_2 + i} = \dfrac{\sqrt{f(z)} - 1}{\sqrt{f(z)} + 1}$。</li>
+              <li><span class="step-mark">3°</span>因 $\operatorname{Re}\sqrt{f(z)} &gt; 0$，分母恒非零且 $\lvert w(z)\rvert &lt; 1$，故 $w(z)$ 是有界整函数；由柳维尔定理知 $w(z) \equiv c$（常数），从而 $f(z) = \left(\dfrac{1 + c}{1 - c}\right)^2$ 为常数函数。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <nav class="note-bottom-nav" aria-label="页面底部导航">
+        <a class="note-bottom-link" href="../index.html">← 返回课程主页</a>
+        <a class="note-bottom-link" id="noteBottomTop" href="#lectureMain">↑ 回到顶部</a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="../assets/courses.js"></script>
+  <script defer src="../assets/lecture.js"></script>
+</body>
+</html>

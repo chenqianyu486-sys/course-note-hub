@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大学物理（甲）Ⅰ 课程笔记</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/lecture.css">
+</head>
+<body class="mode-concise" data-note-id="physics-1" data-root-prefix="../">
+  <a class="skip-link" href="#lectureMain">跳至正文</a>
+  <div class="read-progress" aria-hidden="true"></div>
+  <div class="mobile-bar">
+    <span class="mobile-bar-title">大学物理（甲）Ⅰ 课程笔记</span>
+    <div class="mobile-bar-actions"><a class="toc-btn" href="../index.html" style="text-decoration:none;display:inline-flex;align-items:center;">主页</a><button class="toc-btn" type="button" id="tocToggle" aria-expanded="false" aria-controls="tocRail">目录</button></div>
+  </div>
+  <div class="toc-backdrop" id="tocBackdrop"></div>
+  <div class="toc-hover-zone" id="tocHoverZone">
+    <button class="toc-edge-tab" type="button" id="tocEdgeTab" aria-label="展开目录" title="展开目录">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <aside class="toc-rail" id="tocRail" aria-label="文档目录">
+    <div class="toc-nav-hub">
+      <a class="toc-home-link" href="../index.html">← 返回课程主页</a>
+      <details class="toc-course-switcher">
+        <summary>切换课程</summary>
+        <ul class="toc-course-list" id="tocCourseList">
+          <li><a href="../notes/physics-1.html" aria-current="page">大学物理（甲）Ⅰ 笔记<span class="toc-course-meta">大学物理（甲）Ⅰ · 2026-12-05</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <div class="toc-header">
+      <div class="toc-heading">本页目录</div>
+      <button class="toc-collapse-btn" type="button" id="tocCollapseBtn" aria-label="收起目录" title="收起目录" aria-expanded="true" aria-controls="tocRail">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2.5" width="12" height="11" rx="1.8"/>
+          <line x1="6" y1="2.5" x2="6" y2="13.5"/>
+          <polyline class="toc-collapse-arrow" points="10.5,6.2 8.7,8 10.5,9.8"/>
+        </svg>
+        <span class="toc-collapse-label">收起</span>
+      </button>
+    </div>
+    <nav aria-label="章节导航">
+      <ul class="toc-list" id="tocList"></ul>
+    </nav>
+    <div class="toc-footer">
+      <a class="toc-top-link" id="tocTopLink" href="#lectureMain">↑ 返回顶部</a>
+    </div>
+  </aside>
+
+  <div class="page-shell">
+    <main class="lecture-main" id="lectureMain" tabindex="-1">
+      <nav class="site-breadcrumb" aria-label="位置导航">
+        <a href="../index.html">课程主页</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span>大学物理（甲）Ⅰ</span>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-current">课程笔记</span>
+      </nav>
+
+      <header class="note-header">
+        <h1 class="note-header-title">大学物理（甲）Ⅰ 课程笔记</h1>
+        <div class="note-header-meta">
+          <span><span class="tag tag--thm">物理</span>大一春夏 · 手写笔记</span>
+          <span>OneNote 原稿 10 页（含 3 次习题课）</span>
+          <span>2026-12-05</span>
+        </div>
+      </header>
+
+      <!-- ==================== 1 质点力学与守恒定律 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-1"><span class="sec-num">1</span>质点力学与守恒定律</h1>
+
+        <h2 id="sec-1-1">1.1 运动学、自然坐标系与圆周运动</h2>
+        <ul class="outline">
+          <li><strong>矢量运动学</strong>：$\vec{r}=x\vec{i}+y\vec{j}$，$\vec{v}=\lim_{\Delta t\to 0}\dfrac{\Delta\vec{r}}{\Delta t}=\dfrac{d\vec{r}}{dt}$，$\vec{a}=\dfrac{d\vec{v}}{dt}$ <span class="anno">（$\vec{r}\xrightarrow{\text{求导}}\vec{v}\xrightarrow{\text{求导}}\vec{a}$，反之逐次积分）</span></li>
+          <li>
+            <strong>自然坐标系</strong>：沿切向 $\vec{e}_t$ 与指向凹侧的法向 $\vec{e}_n$ 分解加速度：
+            $$\vec{a}=\vec{a}_t+\vec{a}_n=\frac{dv}{dt}\vec{e}_t+\frac{v^2}{\rho}\vec{e}_n,\qquad \rho=\frac{dl}{d\theta}.$$
+            <ul class="outline">
+              <li>$a_t=\dfrac{dv}{dt}$ 只改速率大小，<span class="warn">须对速率标量 $v=|\vec{v}|$ 求导而非矢量 $\vec{v}$</span>；$a_n=\dfrac{v^2}{\rho}$ 只改速度方向，正交关系常写为 $a_n=\sqrt{a^2-a_t^2}$。</li>
+            </ul>
+          </li>
+          <li>
+            <strong>圆周运动</strong> <span class="anno">（半径 $R$，$\omega=\frac{d\theta}{dt},\ \beta=\frac{d^2\theta}{dt^2}$，$\vec{\omega}$ 由右手螺旋法则定方向）</span>
+            <ul class="outline">
+              <li>标量：$v=\omega R$，$a_t=\beta R$，$a_n=\omega^2 R$；矢量：$\vec{v}=\vec{\omega}\times\vec{R}$，$\vec{a}_t=\vec{\beta}\times\vec{R}$，$\vec{a}_n=\vec{\omega}\times(\vec{\omega}\times\vec{R})$。</li>
+              <li><strong>叉乘要点</strong>：$|\vec{A}\times\vec{B}|=|\vec{A}||\vec{B}|\sin\langle\vec{A},\vec{B}\rangle$，右手定则定方向，$\vec{A}\times\vec{B}=-\vec{B}\times\vec{A}$。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="sec-1-2">1.2 牛顿定律、变力积分与非惯性系</h2>
+        <ul class="outline">
+          <li><strong>牛顿第二定律</strong>：$\vec{F}(t)=\dfrac{d\vec{p}(t)}{dt}=m\vec{a}(t)$ <span class="anno">（仅惯性系且质量恒定成立）</span></li>
+          <li>
+            <strong>一维变力三类积分</strong> <span class="anno">（分离变量，已知初值 $v_0,x_0$）</span>
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>$F(t)=m\dfrac{dv}{dt}$ <span class="step-mark step-mark--arrow">⇒</span> $\displaystyle\int_{v_0}^{v} dv=\int_0^t\dfrac{F(t)}{m}\,dt$</li>
+              <li><span class="step-mark">2°</span>$F(v)=m\dfrac{dv}{dt}$ <span class="step-mark step-mark--arrow">⇒</span> $\displaystyle\int_{v_0}^{v}\dfrac{dv}{F(v)}=\int_0^t\dfrac{1}{m}\,dt$</li>
+              <li><span class="step-mark">3°</span>$F(x)=m\dfrac{dv}{dt}$ <span class="step-mark step-mark--arrow">⇒</span> 用 $\dfrac{dv}{dt}=v\dfrac{dv}{dx}$ 消去 $t$，得 $\displaystyle\int_{x_0}^{x}\dfrac{F(x)}{m}\,dx=\int_{v_0}^v v\,dv=\dfrac{1}{2}(v^2-v_0^2)$</li>
+            </ul>
+          </li>
+          <li>
+            <strong>伽利略变换与惯性力</strong> <span class="anno">（$K'$ 相对惯性系 $K$ 平动速度 $\vec{u}$、加速度 $\vec{a}_0$）</span>
+            <ul class="outline">
+              <li>$\vec{v}=\vec{v}'+\vec{u}$，$\vec{a}=\vec{a}'+\vec{a}_0$；代入 $\vec{F}=m(\vec{a}'+\vec{a}_0)$ 得非惯性系方程 <span class="hl">$\vec{F}+\vec{F}_i=m\vec{a}'$</span>。</li>
+              <li>平动惯性力 $\vec{F}_i=-m\vec{a}_0$（与参考系加速度反向）；匀速转动系惯性离心力 $\vec{F}_i=-m\omega^2 r\vec{e}_n$（背离转轴向外）。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="sec-1-3">1.3 动量、质心、变质量与功能、角动量原理</h2>
+        <ul class="outline">
+          <li><strong>动量定理与守恒</strong>：$\vec{p}=m\vec{v}$，冲量 $\vec{I}=\int_{t_0}^t \vec{F}\,dt=\Delta\vec{p}$。成对内力冲量和为零，不改总动量；当合外力（或某轴分量）为零，或碰撞瞬间内力远大于外力时，动量（或该分量）守恒。</li>
+          <li>
+            <strong>质心运动定律</strong>：$\vec{r}_c=\dfrac{\sum m_i\vec{r}_i}{m}$，连续体按体/面/线密度 $\rho,\sigma,\lambda$ 写为 $x_c=\dfrac{\int x\,dm}{m}$；$\vec{F}_{\text{外}}=m\vec{a}_c$。
+            <ul class="outline">
+              <li><strong>均匀半球壳质心</strong>（$\sigma=\frac{M}{2\pi R^2}$）：极角 $\theta$ 处圆环 $dm=\sigma\cdot 2\pi R\sin\theta\cdot R\,d\theta=M\sin\theta\,d\theta$、高 $z=R\cos\theta$，对称得 $x_c=y_c=0$，$z_c=\int_0^{\pi/2} R\cos\theta\sin\theta\,d\theta=\dfrac{R}{2}$。</li>
+            </ul>
+          </li>
+          <li>
+            <strong>变质量主体运动方程</strong>：吸纳（$\frac{dm}{dt} &gt; 0$）或抛射（$\frac{dm}{dt} &lt; 0$）微元相对主体速度为 $\vec{v}'$ 时，
+            $$\vec{F}+\vec{v}'\frac{dm}{dt}=m\frac{d\vec{v}}{dt}.$$
+            <ul class="outline">
+              <li><strong>火箭发射</strong>：忽略外力（$\vec{F}=\vec{0}$），燃气以恒定相对速率 $u$ 向后喷出（$dm &lt; 0$），化为 $m\,dv=-u\,dm$，积分得 $v-v_0=u\ln\dfrac{m_0}{m}$。</li>
+            </ul>
+          </li>
+          <li>
+            <strong>功、保守力与功能原理</strong>：$A=\int_a^b \vec{F}\cdot d\vec{r}$，$P=\vec{F}\cdot\vec{v}$，$A=\Delta E_k$。
+            <ul class="outline">
+              <li><strong>保守力</strong>（重力、万有引力、弹力）：做功与路径无关，$A_{\text{保}}=-\Delta E_p$，$\vec{F}_{\text{保}}=-\nabla E_p$。</li>
+              <li><strong>质点系功能原理</strong>：<span class="hl">$A_{\text{外}}+A_{\text{非保内}}=(E_k+E_p)-(E_{k0}+E_{p0})$</span>；外力与非保守内力总功为零时机械能守恒。</li>
+            </ul>
+          </li>
+          <li>
+            <strong>角动量定理</strong>：$\vec{L}=\vec{r}\times\vec{p}$，$\vec{M}=\vec{r}\times\vec{F}=\dfrac{d\vec{L}}{dt}$，冲量矩 $\int_{t_0}^t \vec{M}\,dt=\vec{L}-\vec{L}_0$。
+            <span class="sidenote-wrap">
+              <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button>
+              <span class="sidenote"><span class="sidenote-symbol">?</span>有心力对力心的力矩恒为零，轨道共面且角动量守恒。</span>
+            </span>
+            <ul class="outline">
+              <li><strong>椭圆轨道</strong>：$\vec{r}=a\cos\omega t\,\vec{i}+b\sin\omega t\,\vec{j}$ 求导得 $\vec{v}$，代入得 $\vec{L}=(xp_y-yp_x)\vec{k}=m\omega ab(\cos^2\omega t+\sin^2\omega t)\vec{k}=m\omega ab\vec{k}=\text{const}$（有心力）。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="sec-1-4">1.4 原稿典型模型与习题课 1</h2>
+        <ul class="outline">
+          <li>
+            <span class="tag tag--eg">原稿模型 1</span><strong>细链落桌支持力</strong>：长 $L$、质量 $M$ 均匀细链下端触桌静止释放，求下落 $x$ 时桌面支持力 $N$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p><span class="step-mark">1°</span>取已落到桌面静止的链段为主体（$m=\frac{M}{L}x,\ v\equiv 0$），设竖直向下为正方向；</p>
+                <p><span class="step-mark">2°</span>刚触桌的微元经自由下落 $x$，相对静止主体的速度 $v'=\sqrt{2gx}$，质量增长率 $\frac{dm}{dt}=\frac{M}{L}v'$；</p>
+                <p><span class="step-mark">3°</span>代入主体运动方程 $0=(mg-N)+v'\frac{dm}{dt}$，将 $v'^2=2gx$ 代入得 $v'\frac{dm}{dt}=\frac{M}{L}\cdot 2gx=2mg \Rightarrow N=3mg=\dfrac{3Mgx}{L}$。</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">原稿模型 2</span><strong>桌边粗糙链条滑落</strong>：长 $l$、质量 $m$ 链条初始下垂 $a$，桌面动摩擦因数 $\mu$，静止释放，求刚滑离速率 $v$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>设已下垂长度为 $x$（$a\le x\le l$），留在桌面的链段长为 $l-x$，摩擦力 $f=\mu\frac{l-x}{l}mg$，做功 $A_f=-\int_a^l f\,dx=-\dfrac{\mu mg(l-a)^2}{2l}$。</p>
+                <p>以桌面为零势能面，初态下垂段质心在 $-\frac{a}{2}$、末态整链质心在 $-\frac{l}{2}$，由质点系功能原理得：</p>
+                $$-\frac{\mu mg(l-a)^2}{2l}=\left(\frac{1}{2}mv^2-mg\frac{l}{2}\right)-\left(0-\frac{ma}{l}g\cdot\frac{a}{2}\right)\implies v=\sqrt{\frac{g}{l}\bigl[l^2-a^2-\mu(l-a)^2\bigr]}.$$
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">原稿模型 3</span><strong>子弹击中弹簧木块</strong>：光滑水平面弹簧（$k,l_0$）一端固定于 $O$、另端连 $m_0$；子弹 $(m,v_0)$ 垂直射入并留在块内，列弹簧长为 $l$、速度与弹簧夹角 $\theta$ 的联立方程。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>碰撞瞬间动量守恒 $mv_0=(m+m_0)v_1$（耗能，须与碰后分段）；碰后弹力始终过 $O$（有心保守力），机械能与对 $O$ 角动量均守恒：</p>
+                $$\frac{1}{2}(m+m_0)v_1^2=\frac{1}{2}(m+m_0)v^2+\frac{1}{2}k(l-l_0)^2,\qquad l_0(m+m_0)v_1=l(m+m_0)v\sin\theta.$$
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">习题课 1 · 例 1–2</span><strong>运动学求导与积分</strong>：(1) $\vec{r}=2t\vec{i}-t^2\vec{j}$，求初速、初加速度、平均速度与 $\vec{a}_t,\vec{a}_n$；(2) $\vec{a}=2\vec{i}+36t^2\vec{j}$，$\vec{v}(0)=\vec{r}(0)=\vec{0}$，求 $\vec{v},\vec{r}$、轨迹与 $a_t,a_n$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p><span class="step-mark">例 1</span>$\vec{v}=2\vec{i}-2t\vec{j},\ \vec{a}=-2\vec{j}$，初值 $\vec{v}_0=2\vec{i},\ \vec{a}_0=-2\vec{j}$；$\bar{\vec{v}}=\frac{\vec{r}_2-\vec{r}_1}{\Delta t}$；$v=\sqrt{4+4t^2}$，$\vec{a}_t=\dfrac{dv}{dt}\vec{e}_t$，$\vec{a}_n=\vec{a}-\vec{a}_t$。</p>
+                <p><span class="step-mark">例 2</span>逐次积分得 $\vec{v}=2t\vec{i}+12t^3\vec{j}$，$\vec{r}=t^2\vec{i}+3t^4\vec{j}$；消 $t$ 得轨迹 $y=3x^2\ (x\ge 0)$；$v=\sqrt{4t^2+144t^6}$，$a_t=\dfrac{dv}{dt}$，$a_n=\sqrt{a^2-a_t^2}$。</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">习题课 1 · 例 3</span><strong>加速电梯连接体</strong>：电梯向上加速度 $a'$，粗糙桌面（$\mu$）上 $A$ 经定滑轮连悬垂 $B$，求相对加速度 $a$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>在电梯系施加向下惯性力 $ma'$（等效 $g_{\text{eff}}=g+a'$），联立 $m_A a=T-\mu m_A(g+a')$ 与 $m_B a=m_B(g+a')-T$，得 $a=\dfrac{m_B-\mu m_A}{m_A+m_B}(g+a')$。</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">习题课 1 · 例 4</span><strong>二次阻力运动</strong>：物体 $(m,v_0)$ 受阻力 $F=-kv^2$，求 $v(t)$ 与 $x(t)$（$x(0)=0$）。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>由 $m\frac{dv}{dt}=-kv^2$ 积分得 $-\frac{1}{v}=-\frac{k}{m}t+C_1$，代 $v(0)=v_0$ 得 $C_1=-\frac{1}{v_0}$，故 $v(t)=\dfrac{v_0}{1+\frac{kv_0}{m}t}$；再积分并代 $x(0)=0$ 得 $x(t)=\dfrac{m}{k}\ln\!\left(1+\dfrac{kv_0}{m}t\right)$。</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">习题课 1 · 例 5</span><strong>碰撞压缩弹簧</strong>：$m_2$ 自高 $h$ 自由下落，与竖直弹簧上静平衡的 $m_1$（压缩 $y_0=\frac{m_1 g}{k}$）完全非弹性碰撞，求再压缩量 $\Delta h$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>分段列式：碰前 $v=\sqrt{2gh}$；碰撞瞬间动量守恒 $m_2 v=(m_1+m_2)v'$（耗能）；碰后以 $m_1$ 平衡处为零重力势能面（$m_2$ 已落至此面），机械能守恒：</p>
+                $$\frac{1}{2}(m_1+m_2)v'^2 + \frac{1}{2}k y_0^2 = -(m_1+m_2)g\Delta h + \frac{1}{2}k(y_0+\Delta h)^2.$$
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">习题课 1 · 习题 2.128</span><strong>行星引力场掠过</strong>：质点 $m$ 自无穷远以 $v_0$、瞄准距离 $b$ 恰好擦过行星 $(M,R)$ 表面，列求擦过速率 $v$ 的方程。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>有心保守力场中角动量与机械能均守恒：$bmv_0=Rmv$，$\dfrac{1}{2}mv_0^2=\dfrac{1}{2}mv^2-\dfrac{GMm}{R}$ <span class="anno anno--warn">（势能带负号、距离一次方）</span>。</p>
+              </div>
+            </details>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 2 刚体力学 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-2"><span class="sec-num">2</span>刚体力学</h1>
+
+        <h2 id="sec-2-1">2.1 定轴转动定律、转动惯量与两定理</h2>
+        <ul class="outline">
+          <li><strong>运动分类</strong>：刚体质点间相对位置不变，分平动与转动（定点/定轴）；定轴转动各质元共享同一 $\theta,\omega,\beta$。</li>
+          <li>
+            <strong>定轴转动定律</strong> <span class="anno">（规定逆时针为正）</span>：$M=J\beta$，$M=\sum F_i r_i$，$J=\sum m_i r_i^2=\int r^2\,dm$
+            <span class="anno anno--warn">（$r$ 为质元到转轴的垂直距离）</span>
+          </li>
+          <li>
+            <strong>两定理与回转半径</strong>：<strong>平行轴定理</strong> <span class="hl">$J=J_c+mh^2$</span>（$h$ 为转轴与过质心平行轴的垂直距离）；平面薄板<strong>垂直轴定理</strong> $J_z=J_x+J_y$；回转半径 $R_G=\sqrt{J/m}$。
+          </li>
+          <li>
+            <strong>原稿积分示范</strong>
+            <ul class="outline">
+              <li><strong>均质薄球壳绕直径</strong>（$\sigma=\frac{M}{4\pi R^2}$）：极角 $\theta$ 处圆环距轴 $r=R\sin\theta$、$dS=2\pi R^2\sin\theta\,d\theta$ <span class="step-mark step-mark--arrow">⇒</span> $J=\int_0^\pi (R\sin\theta)^2\frac{M}{2}\sin\theta\,d\theta=\dfrac{2}{3}MR^2$。</li>
+              <li><strong>均质薄圆盘绕中心轴</strong>（$\sigma=\frac{m}{\pi R^2}$）：同心环 $dm=\frac{2m}{R^2}r\,dr$ <span class="step-mark step-mark--arrow">⇒</span> $J=\int_0^R r^2\frac{2m}{R^2}r\,dr=\dfrac{1}{2}mR^2$。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 1：六种常见均质刚体的转动惯量（质量 $m$，长度 $l$ 或半径 $R$）</caption>
+            <thead>
+              <tr>
+                <th>刚体形状</th>
+                <th>转轴位置</th>
+                <th>转动惯量 $J$</th>
+                <th>要点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>均质细杆</td><td>过中心垂直于杆</td><td>$\dfrac{1}{12}ml^2$</td><td>$\int_{-l/2}^{l/2} x^2\frac{m}{l}\,dx$</td></tr>
+              <tr><td>均质细杆</td><td>过一端垂直于杆</td><td>$\dfrac{1}{3}ml^2$</td><td>平行轴：$\frac{1}{12}ml^2+m(\frac{l}{2})^2$</td></tr>
+              <tr><td>实心圆柱 / 圆盘</td><td>几何中心轴</td><td>$\dfrac{1}{2}mR^2$</td><td>同心圆环微元</td></tr>
+              <tr><td>薄圆环 / 薄壁筒</td><td>几何中心轴</td><td>$mR^2$</td><td>质元距轴均为 $R$</td></tr>
+              <tr><td>均质实心球</td><td>任意直径</td><td>$\dfrac{2}{5}mR^2$</td><td>薄圆盘切片叠加</td></tr>
+              <tr><td>均质薄球壳</td><td>任意直径</td><td>$\dfrac{2}{3}mR^2$</td><td>圆环 $r=R\sin\theta$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="sec-2-2">2.2 动能定理、纯滚动与旋进</h2>
+        <ul class="outline">
+          <li><strong>刚体动能定理</strong>：$A=\int M\,d\theta+\int F\,dx=\Delta\!\left(\dfrac{1}{2}mv_c^2+\dfrac{1}{2}J_c\omega^2\right)$（定轴转动时合外力矩做功等于转动动能增量）。</li>
+          <li>
+            <strong>纯滚动三步法</strong> <span class="anno">（无滑约束 $v_c=\omega R,\ a_c=\beta R$，静摩擦作用点瞬时静止、不做功）</span>
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>暂去摩擦，由其余外力对接触点（瞬时轴）的合力矩定刚体转向；</li>
+              <li><span class="step-mark">2°</span>暂设无滚动纯滑动，接触点切向加速度的反方向即为静摩擦力方向；</li>
+              <li><span class="step-mark">3°</span>校核 $|f|\le \mu_s N$，确保静摩擦足够提供纯滚动所需力矩。</li>
+            </ul>
+          </li>
+          <li><strong>角动量与旋进</strong>：$L=J\omega$，$\vec{M}=\dfrac{d\vec{L}}{dt}$。陀螺重力矩 $\vec{M}\perp\vec{L}$ 只改方向不改大小，满足 $\vec{M}=\vec{\Omega}\times\vec{L}$，进动角速度 $\Omega=\dfrac{M}{L\sin\varphi}$（$\varphi$ 为自转轴与竖直轴夹角）。</li>
+        </ul>
+
+        <h2 id="sec-2-3">2.3 习题课 2 · 割补法与轴反力</h2>
+        <p class="star-note star-note--thm">求转轴反力通法：能量守恒求 $\omega$ + 转动定律求 $\beta$ + 质心运动定理 $\vec{N}+m\vec{g}=m\vec{a}_c$ 沿径向 $\hat{l}$ 与切向 $\hat{t}$ 分解。</p>
+
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 600 225" role="img" aria-label="偏心转轴均匀直杆下摆受力与质心加速度分解示意图">
+            <defs>
+              <marker id="arrow-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+              <marker id="arrow-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--def)"/>
+              </marker>
+              <marker id="arrow-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+              </marker>
+            </defs>
+            <line x1="80" y1="68" x2="430" y2="68" class="svg-grid"/>
+            <text x="438" y="72" class="svg-label-muted">初始水平位置</text>
+            <line x1="125" y1="35" x2="425" y2="167" class="svg-curve-thm" stroke-width="5"/>
+            <circle cx="200" cy="68" r="5" class="svg-node"/>
+            <circle cx="275" cy="101" r="4" class="svg-dot"/>
+            <text x="112" y="34" class="svg-label-math">A</text>
+            <text x="206" y="54" class="svg-label svg-label--thm">O（转轴）</text>
+            <text x="284" y="96" class="svg-label">C（质心）</text>
+            <text x="434" y="172" class="svg-label-math">B</text>
+            <text x="235" y="102" class="svg-label-muted">l/4</text>
+            <path d="M 248 68 A 48 48 0 0 1 244 87" class="svg-axis"/>
+            <text x="256" y="81" class="svg-label-math">θ</text>
+            <line x1="275" y1="101" x2="275" y2="188" class="svg-curve-eg" marker-end="url(#arrow-eg)"/>
+            <text x="283" y="184" class="svg-label svg-label--eg">mg</text>
+            <line x1="200" y1="68" x2="145" y2="44" class="svg-curve-def" marker-end="url(#arrow-def)"/>
+            <text x="148" y="34" class="svg-label svg-label--def">N_l（沿杆向 O）</text>
+            <line x1="200" y1="68" x2="225" y2="14" class="svg-curve-def" marker-end="url(#arrow-def)"/>
+            <text x="232" y="22" class="svg-label svg-label--def">−N_t（实际反方向）</text>
+            <g transform="translate(475, 118)">
+              <text x="0" y="-12" class="svg-label-muted">正交分解方向</text>
+              <line x1="40" y1="22" x2="0" y2="5" class="svg-curve-thm" marker-end="url(#arrow-thm)"/>
+              <text x="-12" y="8" class="svg-label-math">l̂</text>
+              <line x1="40" y1="22" x2="22" y2="62" class="svg-curve-thm" marker-end="url(#arrow-thm)"/>
+              <text x="10" y="74" class="svg-label-math">t̂</text>
+            </g>
+          </svg>
+          <figcaption>图 1：偏心转轴直杆（$AO=l/4$）下摆至 $\theta$ 时的受力与正交分解</figcaption>
+        </figure>
+
+        <ul class="outline">
+          <li>
+            <span class="tag tag--eg">习题课 2 · 例 1</span><strong>组合与割补</strong>：求 $J_O$——① 杆 $(m,l)$ 端点接盘 $(M,R)$ 绕杆另端 $O$；② 双段杆 $(m_1,\frac{l}{2})+(m_2,\frac{l}{2})$ 绕左端；③ 半径 $R$ 圆盘挖半径 $\frac{R}{2}$ 内切孔，剩余质量 $m$，绕原盘心 $O$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>① $J_O=\frac{1}{3}ml^2+\frac{1}{2}MR^2+M(l+R)^2$；② $J_O=\frac{1}{3}m_1(\frac{l}{2})^2+\frac{1}{12}m_2(\frac{l}{2})^2+m_2(\frac{3l}{4})^2$。</p>
+                <p>③ 小孔占整盘面积 $\frac{1}{4}$、剩余占 $\frac{3}{4}$，故 $m_{\text{总}}=\frac{4}{3}m,\ m_{\text{孔}}=\frac{1}{3}m$（孔心距 $O$ 为 $\frac{R}{2}$）：</p>
+                $$J_O=\frac{1}{2}m_{\text{总}}R^2-\left[\frac{1}{2}m_{\text{孔}}\!\left(\frac{R}{2}\right)^2+m_{\text{孔}}\!\left(\frac{R}{2}\right)^2\right]=\frac{13}{24}mR^2.$$
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">习题课 2 · 例 2</span><strong>撞击中心</strong>：长 $l$ 均匀细棒上端铰接于 $O$，距轴 $l'$ 受水平力 $F$，求水平轴反力 $N_x=0$ 的 $l'$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>联立 $Fl'=\frac{1}{3}ml^2\beta$ 与 $F-N_x=m\beta\frac{l}{2}$、$N_y=mg$，消去 $\beta$ 得 $N_x=F\!\left(1-\frac{3l'}{2l}\right)$，令 $N_x=0$ 得 $l'=\dfrac{2}{3}l$。</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">习题课 2 · 例 3</span><strong>偏心转轴直杆下摆</strong>：直杆 $(m,l)$ 水平静止释放，光滑轴 $O$ 满足 $AO=\frac{l}{4}$，求下摆 $\theta$ 时的 $\omega$ 与 $\vec{N}$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p><span class="step-mark">1°</span>质心距轴 $h=\frac{l}{4}$，平行轴定理得 $J_O=\frac{1}{12}ml^2+m(\frac{l}{4})^2=\frac{7}{48}ml^2$；</p>
+                <p><span class="step-mark">2°</span>能量守恒 $\frac{1}{2}J_O\omega^2=mg\frac{l}{4}\sin\theta \Rightarrow \omega=2\sqrt{\dfrac{6g\sin\theta}{7l}}$；</p>
+                <p><span class="step-mark">3°</span>$M=\frac{l}{4}mg\cos\theta=J_O\beta \Rightarrow \beta=\frac{12g\cos\theta}{7l}$，质心加速度 $a_{cl}=\frac{l}{4}\omega^2=\frac{6}{7}g\sin\theta$，$a_{ct}=\frac{l}{4}\beta=\frac{3}{7}g\cos\theta$；</p>
+                <p><span class="step-mark">4°</span>沿 $\hat{l},\hat{t}$ 投影：$-mg\sin\theta+N_l=ma_{cl}$，$mg\cos\theta+N_t=ma_{ct}$ <span class="step-mark step-mark--arrow">⇒</span> $\vec{N}=\dfrac{13}{7}mg\sin\theta\,\hat{l}-\dfrac{4}{7}mg\cos\theta\,\hat{t}$。</p>
+              </div>
+            </details>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 3 理想流体力学 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-3"><span class="sec-num">3</span>理想流体力学</h1>
+        <ul class="outline">
+          <li><strong>基本条件</strong>：<strong>理想流体</strong>不可压缩（$\rho=\text{const}$）且无粘滞；<strong>定常流动</strong>任意固定点流速不随时间变；静压强 $p=\frac{F}{S}$，均质静液压强差 $\Delta p=\rho g\Delta h$。</li>
+          <li><strong>连续性方程</strong>：不可压缩体积流量 $S_1 v_1=S_2 v_2$，质量流量 $\rho S_1 v_1=\rho S_2 v_2$（截面积越小流速越大）。</li>
+          <li>
+            <strong>伯努利方程</strong> <span class="anno">（理想不可压缩流体定常流动的机械能守恒）</span>：
+            $$p+\frac{1}{2}\rho v^2+\rho gh=\text{const}.$$
+            <span class="anno anno--warn">仅适用于同种连续流体、同一流线；跨不相溶分层液体须分段列式。</span>
+            <ul class="outline">
+              <li>大容器小孔出流（$S_0\gg S_C \Rightarrow v_0\ll v_C$，液面与孔口均通大气 $p_0$）：$v_C=\sqrt{2gH}$。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="sec-3-1">3.1 典型流管与虹吸例题</h2>
+        <ul class="outline">
+          <li>
+            <span class="tag tag--eg">例 1</span><strong>变截面管等压</strong>：大容器总高 $H$，底接变截面管，$A,B$ 高 $h_A,h_B$，管口 $C$ 与 $B$ 等截面，列 $p_A=p_B$ 方程组。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>联立 $A,B$ 伯努利方程、液面至 $C$ 伯努利方程（大容器 $v_0\approx 0$）与连续性方程：</p>
+                $$p_A+\frac{1}{2}\rho v_A^2+\rho gh_A=p_B+\frac{1}{2}\rho v_B^2+\rho gh_B,\qquad p_0+\rho gH=p_0+\frac{1}{2}\rho v_C^2,$$
+                $$v_B=v_C,\qquad v_A S_A=v_B S_B.$$
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">例 2</span><strong>油水双层出流</strong>：大容器上油（$h_{\text{油}}=4\text{ m}$）、下水（$h_{\text{水}}=1\text{ m}$），求底孔水速 $v$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>分段列式：油层等截面（$v_1=v_2$）退化为静压 $p_2=p_0+\rho_{\text{油}}gh_{\text{油}}$；水层（$v_2\ll v$）满足 $p_2+\rho_{\text{水}}gh_{\text{水}}=p_0+\frac{1}{2}\rho_{\text{水}}v^2$ <span class="step-mark step-mark--arrow">⇒</span> $v=\sqrt{2g\!\left(\frac{\rho_{\text{油}}}{\rho_{\text{水}}}h_{\text{油}}+h_{\text{水}}\right)}$。</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">例 3</span><strong>虹吸连开口弯管</strong>：桶水深 $h_1=50\text{ cm}$，均匀虹吸管口 $C$ 低于桶底 $h_2=40\text{ cm}$，侧面 $B$ 连开口细弯管，求 $v_C$ 与稳定水面 $Q$ 对 $C$ 高差 $h_{QC}$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p><span class="step-mark">1°</span>液面至出口 $C$ 高差 $h_1+h_2=0.9\text{ m}$，由小孔流速公式得 $v_C=\sqrt{2g(h_1+h_2)}\approx 4.2\text{ m/s}$；</p>
+                <p><span class="step-mark">2°</span>均匀虹吸管内 $v_B=v_C$，沿 $B\to C$ 列伯努利方程消去动能项，得 $p_B+\rho g h_{BC}=p_0$；</p>
+                <p><span class="step-mark">3°</span>稳定后开口弯管内水静止，静压关系给出 $p_B+\rho g h_{BQ}=p_0$，对比得 $h_{BQ}=h_{BC}$，即 $Q$ 与 $C$ 等高（$h_{QC}=0$）。</p>
+              </div>
+            </details>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 4 狭义相对论 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-4"><span class="sec-num">4</span>狭义相对论</h1>
+
+        <h2 id="sec-4-1">4.1 洛伦兹变换、时空效应与动力学</h2>
+        <section class="knot knot--thm" id="thm-lorentz">
+          <p><span class="knot-label">核心公式</span><span class="knot-title">（洛伦兹变换、速度变换与质能关系）</span><span class="knot-dot">.</span> $K'$ 相对静止系 $K$ 沿 $+x$ 以恒速 $u$ 运动，$\gamma=(1-u^2/c^2)^{-1/2}\ge 1$（逆变换互换撇号并令 $u\to -u$）：</p>
+          $$x'=\gamma(x-ut),\quad y'=y,\quad z'=z,\quad t'=\gamma\!\left(t-\frac{u}{c^2}x\right),$$
+          $$v_x'=\frac{v_x-u}{1-\frac{u}{c^2}v_x},\qquad v_{y,z}'=\frac{v_{y,z}}{\gamma\!\left(1-\frac{u}{c^2}v_x\right)},$$
+          $$m=\gamma m_0,\quad p=\gamma m_0 v,\quad E=mc^2,\quad E_k=(m-m_0)c^2,\quad E^2=(pc)^2+(m_0c^2)^2.$$
+        </section>
+
+        <ul class="outline">
+          <li><strong>同时的相对性</strong>：$K'$ 系同时（$\Delta t'=0$）的两异地事件，在 $K$ 系中 $\Delta t=\gamma\dfrac{u}{c^2}\Delta x'$；沿运动方向<strong>后方先发生</strong>。</li>
+          <li><strong>长度收缩</strong>：<span class="hl">$l=\dfrac{l_0}{\gamma}=l_0\sqrt{1-\dfrac{u^2}{c^2}}$</span> <span class="anno anno--warn">（须在观察系同时 $\Delta t=0$ 读两端；静长 $l_0$ 最长，垂直方向不缩）</span></li>
+          <li><strong>时间膨胀</strong>：<span class="hl">$\Delta t=\gamma\Delta\tau$</span> <span class="anno">（原时 $\Delta\tau$ 为同一地点两事件在静止系用一只钟测得，原时最短）</span></li>
+          <li>
+            <strong>动力学补充</strong>：$\vec{F}=\dfrac{d\vec{p}}{dt}=m\dfrac{d\vec{v}}{dt}+\vec{v}\dfrac{dm}{dt}$（高速下力与加速度一般不共线）；静质量变化对应能量 $\Delta E=\Delta m_0 c^2$。
+            <span class="sidenote-wrap">
+              <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button>
+              <span class="sidenote"><span class="sidenote-symbol">?</span>$E^2-(pc)^2=(m_0c^2)^2$ 在各惯性系中不变，碰撞衰变中消参极简。</span>
+            </span>
+          </li>
+        </ul>
+
+        <h2 id="sec-4-2">4.2 习题课 3 · 时空与碰撞衰变</h2>
+        <ul class="outline">
+          <li>
+            <span class="tag tag--eg">例 1</span><strong>两事件换算</strong>：$K$ 系同时 $\Delta x=1\text{ m}$，$K'$ 系 $\Delta x'=3\text{ m}$，求 $u$ 与 $\Delta t'$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>由 $\Delta t=0$ 得 $\Delta x'=\gamma\Delta x=3\text{ m} \Rightarrow \gamma=3,\ u=\dfrac{2\sqrt{2}}{3}c$；$\Delta t'=\gamma\dfrac{u}{c^2}\Delta x=\dfrac{2\sqrt{2}}{c}\text{ s}$。</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">例 2</span><strong>车厢光脉冲</strong>：车厢速 $u$，中点距前端 $A$、后端 $B$ 静距均 $L_0$，点亮火柴发脉冲，求地面系时差 $\Delta t_{BA}$ 及光到 $A$ 时刻车厢长 $l_{BA}$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>车厢系 $x'_A=L_0,\ x'_B=-L_0,\ t'_A=t'_B=\frac{L_0}{c}$；逆变换 $t=\gamma(t'+\frac{u}{c^2}x')$ 得 $\Delta t_{BA}=\dfrac{2\gamma u L_0}{c^2}$（$B$ 先到）。光到 $A$ 时刻的车厢长须在地面系<strong>同一时刻</strong>（$t_A=t_B$）测量两端，由尺缩得 $l_{BA}=\dfrac{2L_0}{\gamma}=2L_0\sqrt{1-\dfrac{u^2}{c^2}}$。</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">例 3</span><strong>火车与隧道</strong>：隧道静长 $L_0$、火车静长 $L &gt; L_0$，地面系两端同时相遇，求车速 $v$ 与列车系时差 $\Delta t'$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>地面系 $t_A=t_B=0,\ x_A-x_B=L_0$，变换到列车系得 $|x'_A-x'_B|=\gamma L_0=L \Rightarrow \gamma=\dfrac{L}{L_0},\ v=c\sqrt{1-\dfrac{L_0^2}{L^2}}$；$\Delta t'=\gamma\dfrac{v}{c^2}L_0=\dfrac{1}{c}\sqrt{L^2-L_0^2}$。</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">例 4</span><strong>相向双尺与 $\pi$ 介子</strong>：(A) 两静长 $L_0$ 尺以 $V$ 相向运动，求互相测长；(B) $\tau_0=2.5\times 10^{-8}\text{ s}$、射程 $l=375\text{ m}$，求速率 $u$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p><span class="step-mark">A</span>取右行尺为 $K'$（$u=V$），左行尺速度 $v_x=-V$，由速度变换得相对速度 $v'_x=\dfrac{-V-V}{1+V^2/c^2}=-\dfrac{2V}{1+V^2/c^2}$，代入长度收缩得 $L=L_0\sqrt{1-\dfrac{v_x'^2}{c^2}}=L_0\dfrac{1-V^2/c^2}{1+V^2/c^2}$。</p>
+                <p><span class="step-mark">B</span>实验室中寿命膨胀为 $\tau=\gamma\tau_0$，由 $l=u\gamma\tau_0$ 得 $\dfrac{u/c}{\sqrt{1-u^2/c^2}}=50 \Rightarrow u=\dfrac{50}{\sqrt{2501}}c\approx 0.9998c$。</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">例 5</span><strong>飞船过站与信号往返</strong>：$v=0.8c$ 于 12:00 过地球，飞船钟 12:30 过站发信，地球即刻应答，求：(1) 站钟读数；(2) 站距 $l$；(3) 地球收信时刻；(4) 飞船收应答时刻。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p><span class="step-mark">(1)</span>$\gamma=(1-0.8^2)^{-1/2}=\frac{5}{3}$，飞船钟 $\tau_0=30\text{ min}$ 为原时，地球与宇航站系耗时 $\tau=\gamma\tau_0=50\text{ min}$（12:50 过站）；</p>
+                <p><span class="step-mark">(2)–(3)</span>站距 $l=v\tau=7.2\times 10^{11}\text{ m}$；电信号回传耗时 $l/c=40\text{ min}$，地球 13:30 收到；</p>
+                <p><span class="step-mark">(4)</span>地球系光往返追及飞船：$c\Delta t=l+(l+v\Delta t) \Rightarrow \Delta t=\frac{2l}{c-v}=400\text{ min}$，飞船系两事件同地，原时 $\Delta t'=\Delta t/\gamma=240\text{ min}=4\text{ h}$（16:30 收到）。</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">例 6</span><strong>$0.8c$ 粒子二体衰变</strong>：静质量 $M_0$ 粒子以 $0.8c$ 沿 $+x$ 衰变为两等静质量 $m_0$ 粒子，其一以 $0.6c$ 沿 $-y$，求另一粒子 $v_1,\theta$ 与 $m_0/M_0$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p><span class="step-mark">1°</span>$\gamma_0=\frac{5}{3},\ \gamma_2=\frac{5}{4}$；能量守恒 $E_0=E_1+E_2$，动量守恒 $p_0=p_1\cos\theta,\ p_2=p_1\sin\theta$（$p_1^2=p_0^2+p_2^2$）。</p>
+                <p><span class="step-mark">2°</span>将 $E_1=E_0-E_2$ 平方得 $E_1^2=E_0^2+E_2^2-2E_0E_2$，同时由 $E_1^2=(p_0^2+p_2^2)c^2+m_0^2c^4$ 并利用 $E_0^2-p_0^2c^2=M_0^2c^4$、$E_2^2-p_2^2c^2=m_0^2c^4$ 消去动量项，立得 $(M_0c^2)^2=2E_0E_2 \Rightarrow \dfrac{m_0}{M_0}=\dfrac{1}{2\gamma_0\gamma_2}=\dfrac{6}{25}$。</p>
+                <p><span class="step-mark">3°</span>代回能量守恒得 $\gamma_1=\gamma_0\frac{M_0}{m_0}-\gamma_2=\dfrac{205}{36} \Rightarrow v_1\approx 0.9845c$；$\tan\theta=\dfrac{p_2}{p_0}=\dfrac{27}{200} \Rightarrow \theta\approx 7.69^\circ$。</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <span class="tag tag--eg">例 7</span><strong>双质点对撞合成</strong>：$S'$ 系以 $v=\frac{3}{5}c$ 相对 $S$ 运动，$S'$ 系两 $m_0$ 质点自 $x'=\pm l$ 以 $a_0=\frac{9c^2}{50l}$ 加速至 $O'$ 对撞合体（无耗散），求 $S$ 系动质量 $M$。
+            <details class="answer">
+              <summary>解答</summary>
+              <div class="answer-body">
+                <p>碰前 $v'_A=v'_B=\sqrt{2la_0}=\frac{3}{5}c$；$S'$ 系能量守恒得合体静质量 $M_0=\dfrac{2m_0}{\sqrt{1-v_A'^2/c^2}}=\dfrac{5}{2}m_0$；$S$ 系动质量 $M=\dfrac{M_0}{\sqrt{1-v^2/c^2}}=\dfrac{25}{8}m_0$。</p>
+              </div>
+            </details>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 5 机械振动与机械波 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-5"><span class="sec-num">5</span>机械振动与机械波</h1>
+
+        <h2 id="sec-5-1">5.1 简谐、阻尼、受迫振动与合成</h2>
+        <div class="split-note">
+          <div>
+            <ul class="outline">
+              <li><strong>简谐振动</strong>：线性回复力 $F=-kx \Rightarrow \ddot{x}+\omega_0^2 x=0$，解为 $x=A\cos(\omega t+\varphi)$，$v=-A\omega\sin(\omega t+\varphi)$（$A$ 振幅、$\omega$ 角频率、$\varphi$ 初相）。</li>
+              <li><strong>能量守恒</strong>：$E=E_k+E_p=\dfrac{1}{2}kA^2$。</li>
+              <li><strong>旋转矢量</strong>：长 $A$、初角 $\varphi$ 逆时针旋，同相 $2k\pi$、反相 $(2k+1)\pi$，先达峰值者超前 <span class="anno">（如 $\frac{\pi}{3}$ 超前 $-\frac{\pi}{2}$ 为 $\frac{5\pi}{6}$）</span>。</li>
+            </ul>
+          </div>
+          <div class="split-note-side">
+            <p><strong class="accent">三类系统固有角频率</strong></p>
+            <p>弹簧振子：$\omega_0=\sqrt{k/m}$</p>
+            <p>单摆：$\omega_0=\sqrt{g/l},\ T=2\pi\sqrt{l/g}$</p>
+            <p>复摆（$l$ 为轴至质心）：$\omega_0=\sqrt{mgl/J},\ T=2\pi\sqrt{J/(mgl)}$</p>
+          </div>
+        </div>
+
+        <ul class="outline">
+          <li><strong>欠阻尼</strong> <span class="anno">（$\gamma &lt; \omega_0$）</span>：$\ddot{x}+2\gamma\dot{x}+\omega_0^2 x=0 \Rightarrow x=Ae^{-\gamma t}\cos(\omega t+\varphi)$，$\omega=\sqrt{\omega_0^2-\gamma^2}$。</li>
+          <li><strong>受迫振动</strong>：$x=A_0 e^{-\gamma t}\cos(\omega_d t+\psi)+A\cos(\omega t+\varphi)$（瞬态阻尼项 + 驱动频稳态项）；位移共振 $\omega_{\text{共振}}=\sqrt{\omega_0^2-2\gamma^2}$。</li>
+          <li>
+            <strong>同向合成</strong>：同频用旋转矢量平行四边形合成；等幅异频 $x_1+x_2=2A\cos\!\left(\frac{\omega_2-\omega_1}{2}t\right)\cos\!\left(\frac{\omega_2+\omega_1}{2}t\right)$，振幅取慢变因子绝对值，每周期强弱两次，故拍频 $f_{\text{拍}}=|f_1-f_2|$。
+          </li>
+          <li>
+            <strong>垂直合成</strong>：$x=A_1\cos(\omega_1 t+\varphi_1)$，$y=A_2\cos(\omega_2 t+\varphi_2)$
+            <ul class="outline">
+              <li>同频：$\Delta\varphi=0,\pm\pi$ 为直线 $\frac{x}{A_1}=\pm\frac{y}{A_2}$；$\Delta\varphi=\frac{\pi}{2},\frac{3\pi}{2}$ 为正椭圆（顺/逆时针）；其余为斜椭圆。</li>
+              <li>异频（简单整数比）<span class="step-mark step-mark--arrow">⇒</span> <strong>李萨如图形</strong>：$\omega_1:\omega_2=N_{\text{纵}}:N_{\text{横}}$ <span class="anno anno--warn">（平行 $y$ 轴纵截线 : 平行 $x$ 轴横截线）</span>。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="sec-5-2">5.2 机械波波函数、波速与能量</h2>
+        <ul class="outline">
+          <li>
+            <strong>平面简谐波</strong> <span class="anno">（固体才传横波；波线垂直波面；$\omega=\frac{2\pi}{T},\ uT=\lambda,\ k=\frac{2\pi}{\lambda}$）</span>
+            $$y(x,t)=A\cos\!\left[\omega\!\left(t-\frac{x}{u}\right)+\varphi\right]=A\cos\!\left[2\pi\!\left(\frac{t}{T}-\frac{x}{\lambda}\right)+\varphi\right]=A\cos(\omega t-kx+\varphi).$$
+            <ul class="outline">
+              <li>沿 $+x$ 传播时 $x$ 处复现原点在 $t-\frac{x}{u}$ 的状态（相位落后 $\frac{2\pi x}{\lambda}$）；沿 $-x$ 传播则 $-x/u$ 换为 $+x/u$。</li>
+              <li><strong>原稿示范</strong>：已知 $x=a$ 处 $y_P=A\cos(\omega t+\varphi_P)$ 沿 $+x$ 传播，因传至 $x$ 需时 $\frac{x-a}{u}$，得 $y(x,t)=A\cos\!\left[\omega\!\left(t-\frac{x-a}{u}\right)+\varphi_P\right]$。</li>
+            </ul>
+          </li>
+          <li><strong>波动方程与波速</strong> <span class="anno">（波速由介质决定）</span>：$\dfrac{\partial^2 y}{\partial x^2}=\dfrac{1}{u^2}\dfrac{\partial^2 y}{\partial t^2}$；绳横波 $u=\sqrt{F/\mu}$，棒纵波 $u=\sqrt{Y/\rho}$。</li>
+          <li><strong>波的能量与球面波</strong>：平均能量密度 $\bar{w}=\dfrac{1}{2}\rho A^2\omega^2$，波强 $I=\bar{w}u$；无吸收球面波总功率 $\bar{P}=4\pi r^2 I=\text{const} \Rightarrow I\propto 1/r^2,\ A\propto 1/r$。</li>
+        </ul>
+        <p class="star-note star-note--warn">行波质元 $dE_k=dE_p$ 同相变化、单质元能量不守恒（边接能边传能）；孤立振子 $E_k,E_p$ 反相转化、局域总能守恒。</p>
+
+        <h2 id="sec-5-3">5.3 干涉、驻波、半波损失与多普勒效应</h2>
+        <ul class="outline">
+          <li><strong>波的干涉</strong>：$\Delta\varphi=\varphi_2-\varphi_1-\dfrac{2\pi(r_2-r_1)}{\lambda}$，$A=\sqrt{A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi}$。</li>
+          <li>
+            <strong>驻波</strong>：同频等幅反向波叠加 $y_1+y_2=A\cos(\omega t-kx)+A\cos(\omega t+kx)$ 得：
+            $$y=2A\cos(kx)\cos(\omega t).$$
+            <ul class="outline">
+              <li>波腹 $x=k\frac{\lambda}{2}$，波节 $x=(k+\frac{1}{2})\frac{\lambda}{2}$；相邻节距 $\frac{\lambda}{2}$，腹节距 $\frac{\lambda}{4}$；波形不移、不传能量，波节两侧反相。</li>
+              <li><strong>半波损失</strong>（看波阻 $\rho u$）：自由端（波密 $\to$ 波疏）$\Delta\varphi=0$（波腹）；固定端（波疏 $\to$ 波密）$\Delta\varphi=\pi$（波节）。</li>
+            </ul>
+          </li>
+          <li>
+            <strong>多普勒效应三步法</strong> <span class="anno">（靠近取上号，远离取下号）</span>：① 波源定介质波长 $\lambda'=\frac{u\mp v_s}{\nu_0}$；② 观察者定相对波速 $u'=u\pm v_o$；③ 合并得 <span class="hl">$\nu'=\dfrac{u'}{\lambda'}=\nu_0\dfrac{u\pm v_o}{u\mp v_s}$</span>。
+          </li>
+        </ul>
+
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 600 180" role="img" aria-label="驻波波形、波腹与波节分布示意图">
+            <line x1="36" y1="92" x2="568" y2="92" class="svg-axis"/>
+            <text x="574" y="96" class="svg-label-math">x</text>
+            <line x1="120" y1="24" x2="120" y2="152" class="svg-grid"/>
+            <line x1="280" y1="24" x2="280" y2="152" class="svg-grid"/>
+            <line x1="440" y1="24" x2="440" y2="152" class="svg-grid"/>
+            <path d="M 40 36 Q 80 36 120 92 T 200 148 T 280 92 T 360 36 T 440 92 T 520 148" class="svg-curve-thm"/>
+            <path d="M 40 148 Q 80 148 120 92 T 200 36 T 280 92 T 360 148 T 440 92 T 520 36" class="svg-curve-warn"/>
+            <circle cx="120" cy="92" r="4" class="svg-dot"/>
+            <circle cx="280" cy="92" r="4" class="svg-dot"/>
+            <circle cx="440" cy="92" r="4" class="svg-dot"/>
+            <text x="200" y="24" text-anchor="middle" class="svg-label svg-label--def">波腹 (|cos kx|=1)</text>
+            <text x="360" y="24" text-anchor="middle" class="svg-label svg-label--def">波腹</text>
+            <text x="120" y="168" text-anchor="middle" class="svg-label svg-label--thm">波节 λ/4</text>
+            <text x="280" y="168" text-anchor="middle" class="svg-label svg-label--thm">波节 3λ/4</text>
+            <text x="440" y="168" text-anchor="middle" class="svg-label svg-label--thm">波节 5λ/4</text>
+            <line x1="120" y1="128" x2="280" y2="128" class="svg-curve-eg"/>
+            <text x="200" y="122" text-anchor="middle" class="svg-label svg-label--eg">相邻波节间距 λ/2</text>
+          </svg>
+          <figcaption>图 2：驻波相隔 $T/2$ 的两瞬时波形，波节两侧反相</figcaption>
+        </figure>
+      </section>
+
+      <!-- ==================== 6 气体动理论 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-6"><span class="sec-num">6</span>气体动理论</h1>
+
+        <h2 id="sec-6-1">6.1 压强、温度、均分定理与速率分布</h2>
+        <section class="knot knot--thm" id="thm-kinetic">
+          <p><span class="knot-label">核心公式</span><span class="knot-title">（理想气体微观统计与麦克斯韦特征速率）</span><span class="knot-dot">.</span> $N_A\approx 6.02\times 10^{23}\text{ mol}^{-1}$（$mN_A=M_{\text{mol}}$），$R\approx 8.314\text{ J/(mol}\cdot\text{K)}$，$k=R/N_A\approx 1.381\times 10^{-23}\text{ J/K}$：</p>
+          $$p=\frac{2}{3}n\bar{\varepsilon}_t=nkT\quad (pV=\nu RT),\qquad \bar{\varepsilon}_t=\frac{3}{2}kT,\qquad E=\frac{i}{2}\nu RT=\frac{i}{2}pV,$$
+          $$v_p=\sqrt{\frac{2RT}{M_{\text{mol}}}} &lt; \bar{v}=\sqrt{\frac{8RT}{\pi M_{\text{mol}}}} &lt; v_{\text{rms}}=\sqrt{\frac{3RT}{M_{\text{mol}}}}.$$
+        </section>
+
+        <ul class="outline">
+          <li><strong>微观推演</strong>：统计平均 $\bar{\xi}=\frac{\sum N_i\xi_i}{\sum N_i}$，数密度 $n=\frac{N}{V}=\frac{N_A}{V_m}$；联立 $p=\frac{2}{3}n\bar{\varepsilon}_t$（$\bar{\varepsilon}_t=\frac{1}{2}m\overline{v^2}$）与 $p=nkT$ 得 $\bar{\varepsilon}_t=\frac{3}{2}kT$ 及 $v_{\text{rms}}=\sqrt{\frac{3kT}{m}}=\sqrt{\frac{3RT}{M_{\text{mol}}}}$。</li>
+          <li><strong>能量均分与分布</strong>：平衡态每自由度均分 $\frac{1}{2}kT$，单分子平均动能 $\bar{\varepsilon}_k=\frac{i}{2}kT$；速率分布 $f(v)=\frac{dN}{N\,dv}$，区间平均 $\bar{v}_{1\sim 2}=\frac{\int_{v_1}^{v_2} vf(v)\,dv}{\int_{v_1}^{v_2} f(v)\,dv}$，三特征速率系数依次约 $1.41,\ 1.60,\ 1.73$。</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 2：常温刚性气体分子自由度与摩尔热容</caption>
+            <thead>
+              <tr>
+                <th>分子类型</th>
+                <th>典型气体</th>
+                <th>平动 $t$</th>
+                <th>转动 $r$</th>
+                <th>总自由度 $i$</th>
+                <th>$C_{V,m}$</th>
+                <th>$\gamma$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>单原子分子</td><td>$\text{He},\ \text{Ne}$</td><td>$3$</td><td>$0$</td><td>$3$</td><td>$\frac{3}{2}R$</td><td>$\frac{5}{3}\approx 1.67$</td></tr>
+              <tr><td>双原子 / 线性多原子</td><td>$\text{O}_2,\ \text{N}_2,\ \text{CO}_2$</td><td>$3$</td><td>$2$</td><td>$5$</td><td>$\frac{5}{2}R$</td><td>$\frac{7}{5}=1.40$</td></tr>
+              <tr><td>非线性多原子分子</td><td>$\text{H}_2\text{O},\ \text{CH}_4$</td><td>$3$</td><td>$3$</td><td>$6$</td><td>$3R$</td><td>$\frac{4}{3}\approx 1.33$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="sec-6-2">6.2 玻尔兹曼分布、自由程与实际气体</h2>
+        <ul class="outline">
+          <li><strong>玻尔兹曼分布</strong>：$N\propto e^{-E/(kT)}$（$E$ 含动能与势能，高能态少、升温增多）；重力场 $n(z)=n_0 e^{-\frac{mgz}{kT}}$，结合 $p=nkT$ 得等温气压 $p(z)=p_0 e^{-\frac{M_{\text{mol}}gz}{RT}}$。</li>
+          <li><strong>平均自由程</strong>：两次碰撞间平均路程 $\bar{\lambda}=\dfrac{\bar{v}}{\bar{Z}}=\dfrac{1}{\sqrt{2}\pi d^2 n}=\dfrac{kT}{\sqrt{2}\pi d^2 p}$（分子视为直径 $d$ 刚球）。</li>
+          <li><strong>气体迁移现象</strong> <span class="anno">（输运速率 $\propto$ 空间梯度）</span>：<span class="step-mark">1°</span>热传导（温度 $\to$ 能量）；<span class="step-mark">2°</span>粘滞（流速 $\to$ 动量）；<span class="step-mark">3°</span>扩散（密度 $\to$ 质量）。</li>
+          <li>
+            <strong>范德瓦尔斯方程</strong>（$V=\nu V_m$）：
+            $$\left(p+\frac{a}{V_m^2}\right)(V_m-b)=RT,\qquad \left(p+\nu^2\frac{a}{V^2}\right)(V-\nu b)=\nu RT.$$
+            <span class="anno">体积修正 $V_m-b$ 扣除分子自身体积；分子间引力拉住近壁分子，使实测压强 $p$ 偏小，故还原理想压强须<strong>加上</strong>内压强 $p_i=\frac{a}{V_m^2}$。</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 7 热力学基础 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-7"><span class="sec-num">7</span>热力学基础</h1>
+
+        <h2 id="sec-7-1">7.1 热力学第一定律与准静态过程</h2>
+        <section class="knot knot--thm" id="thm-thermo">
+          <p><span class="knot-label">核心公式</span><span class="knot-title">（热力学第一定律与迈耶公式）</span><span class="knot-dot">.</span> 统一采用<span class="accent">系统对外做功</span>（$Q &gt; 0$ 吸热，$\Delta E &gt; 0$ 内能增，$dA=p\,dV &gt; 0$ 对外做功）：</p>
+          $$Q=\Delta E+A\quad (dQ=dE+p\,dV),\qquad \Delta E=\nu C_{V,m}\Delta T,\qquad Q=\nu C_m\Delta T,$$
+          $$C_{V,m}=\frac{i}{2}R,\qquad C_{p,m}=C_{V,m}+R,\qquad \gamma=\frac{C_{p,m}}{C_{V,m}}=1+\frac{2}{i}.$$
+        </section>
+
+        <ul class="outline">
+          <li>
+            <strong>功、热与内能推算</strong>
+            <span class="sidenote-wrap">
+              <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button>
+              <span class="sidenote"><span class="sidenote-symbol">?</span>摩尔热容 $C_m=\frac{Q}{\nu\Delta T}$ 是过程量，1 mol 气体升温 1 K 吸热因过程而异。</span>
+            </span>
+            <ul class="outline">
+              <li><strong>等体 / 等压</strong>：等体 $A=0 \Rightarrow Q_V=\Delta E$，得 $C_{V,m}=\frac{i}{2}R$；等压 $A=p\Delta V=\nu R\Delta T$，代入 $Q_p=\Delta E+A$ 得迈耶公式 $C_{p,m}=C_{V,m}+R$。</li>
+              <li><strong>等温 / 绝热 / 多方</strong>：等温 $\Delta E=0 \Rightarrow Q=A=\nu RT\ln\frac{V_2}{V_1}$；绝热 $Q=0$，对外做功全部消耗内能，故 $A=-\Delta E=\frac{p_1V_1-p_2V_2}{\gamma-1}$；多方（$1 &lt; n &lt; \gamma$）由 $A=\frac{p_1V_1-p_2V_2}{n-1}=-\frac{\nu R\Delta T}{n-1}$ 代入 $Q=\Delta E+A$ 推出 $C_n=C_{V,m}\frac{n-\gamma}{n-1}$。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <caption>表 3：四大准静态过程与多方过程公式对照（统一 $Q=\Delta E+A$，$A$ 为系统对外做功）</caption>
+            <thead>
+              <tr>
+                <th>过程类型</th>
+                <th>过程方程</th>
+                <th>内能变化 $\Delta E$</th>
+                <th>对外做功 $A$</th>
+                <th>吸热 $Q$</th>
+                <th>摩尔热容 $C_m$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th>等体过程</th><td>$V=\text{const}$</td><td>$\nu C_{V,m}\Delta T$</td><td>$0$</td><td>$\nu C_{V,m}\Delta T$</td><td>$C_{V,m}=\frac{i}{2}R$</td></tr>
+              <tr><th>等压过程</th><td>$p=\text{const}$</td><td>$\nu C_{V,m}\Delta T$</td><td>$p(V_2-V_1)=\nu R\Delta T$</td><td>$\nu C_{p,m}\Delta T$</td><td>$C_{p,m}=C_{V,m}+R$</td></tr>
+              <tr><th>等温过程</th><td>$T=\text{const}$</td><td>$0$</td><td>$\nu RT\ln\dfrac{V_2}{V_1}$</td><td>$\nu RT\ln\dfrac{V_2}{V_1}$</td><td>$\infty$</td></tr>
+              <tr><th>绝热过程</th><td>$pV^\gamma=\text{const}$</td><td>$\nu C_{V,m}\Delta T$</td><td>$-\Delta E=\dfrac{p_1V_1-p_2V_2}{\gamma-1}$</td><td>$0$</td><td>$0$</td></tr>
+              <tr><th>多方过程</th><td>$pV^n=\text{const}$</td><td>$\nu C_{V,m}\Delta T$</td><td>$\dfrac{p_1V_1-p_2V_2}{n-1}$</td><td>$\nu C_n\Delta T$</td><td>$C_n=C_{V,m}\dfrac{n-\gamma}{n-1}$</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="no-indent">
+          <span class="anno">理想气体内能仅取决于温度，故任意过程均有 $\Delta E=\nu C_{V,m}\Delta T$。</span>
+          <span class="sidenote-wrap">
+            <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button>
+            <span class="sidenote"><span class="sidenote-symbol">?</span>多方指数 $n=0,1,\gamma,\infty$ 依次退化为等压、等温、绝热、等体过程。</span>
+          </span>
+        </p>
+
+        <h2 id="sec-7-2">7.2 循环、卡诺循环与熵</h2>
+        <ul class="outline">
+          <li>
+            <strong>闭合循环</strong> <span class="anno">（$\Delta E=0 \Rightarrow A_{\text{净}}=Q_{\text{净}}$，净功等于 $p\text{-}V$ 图闭合面积）</span>
+            <ul class="outline">
+              <li><strong>热机（顺时针）</strong>：$A=Q_1-Q_2$，$\eta=\dfrac{A}{Q_1}=1-\dfrac{Q_2}{Q_1}$；卡诺循环（两等温 + 两绝热）$\eta_{\text{卡诺}}=1-\dfrac{T_c}{T_h}$。</li>
+              <li><strong>致冷机（逆时针）</strong>：$Q_1=Q_2+A$，$w=\dfrac{Q_2}{A}=\dfrac{Q_2}{Q_1-Q_2}$；卡诺 $w_{\text{卡诺}}=\dfrac{T_c}{T_h-T_c}$。</li>
+            </ul>
+          </li>
+          <li>
+            <strong>熵与熵变</strong>：可逆过程 $dS=\dfrac{dQ_{\text{可逆}}}{T}$，$\Delta S=\int_a^b \dfrac{dQ_{\text{可逆}}}{T}$；代入 $dQ_{\text{可逆}}=\nu C_{V,m}\,dT+\frac{\nu RT}{V}\,dV$ 得理想气体熵变 <span class="hl">$\Delta S=\nu C_{V,m}\ln\dfrac{T_2}{T_1}+\nu R\ln\dfrac{V_2}{V_1}$</span>（态函数，不可逆过程可构造「等体 + 等温」可逆路径直接套用）。
+          </li>
+        </ul>
+
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 560 225" role="img" aria-label="卡诺正循环 p-V 图与吸放热过程示意图">
+            <defs>
+              <marker id="arrow-carnot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+            </defs>
+            <line x1="76" y1="186" x2="490" y2="186" class="svg-axis"/>
+            <line x1="76" y1="186" x2="76" y2="24" class="svg-axis"/>
+            <text x="498" y="190" class="svg-label-math">V</text>
+            <text x="68" y="18" class="svg-label-math">p</text>
+            <path d="M 145 48 Q 225 66 305 90 Q 345 128 395 150 Q 290 144 215 122 Q 175 88 145 48 Z" class="svg-fill-thm" stroke="none"/>
+            <path d="M 145 48 Q 225 66 305 90" class="svg-curve-eg" marker-end="url(#arrow-carnot)"/>
+            <path d="M 305 90 Q 345 128 395 150" class="svg-curve-thm" marker-end="url(#arrow-carnot)"/>
+            <path d="M 395 150 Q 290 144 215 122" class="svg-curve-def" marker-end="url(#arrow-carnot)"/>
+            <path d="M 215 122 Q 175 88 145 48" class="svg-curve-thm" marker-end="url(#arrow-carnot)"/>
+            <circle cx="145" cy="48" r="3.5" class="svg-dot"/>
+            <circle cx="305" cy="90" r="3.5" class="svg-dot"/>
+            <circle cx="395" cy="150" r="3.5" class="svg-dot"/>
+            <circle cx="215" cy="122" r="3.5" class="svg-dot"/>
+            <text x="134" y="44" text-anchor="end" class="svg-label">1</text>
+            <text x="316" y="86" class="svg-label">2</text>
+            <text x="406" y="156" class="svg-label">3</text>
+            <text x="204" y="132" text-anchor="end" class="svg-label">4</text>
+            <text x="242" y="54" class="svg-label svg-label--eg">等温膨胀 T_h（吸热 Q₁）</text>
+            <text x="364" y="114" class="svg-label svg-label--thm">绝热膨胀（Q=0）</text>
+            <text x="308" y="168" text-anchor="middle" class="svg-label svg-label--def">等温压缩 T_c（放热 Q₂）</text>
+            <text x="116" y="102" text-anchor="middle" class="svg-label svg-label--thm">绝热压缩</text>
+            <text x="262" y="112" text-anchor="middle" class="svg-label-muted">净功 A = Q₁ − Q₂</text>
+          </svg>
+          <figcaption>图 3：可逆卡诺正循环 $p\text{-}V$ 图（$|\frac{dp}{dV}|_{\text{绝热}}=\gamma|\frac{dp}{dV}|_{\text{等温}}$）</figcaption>
+        </figure>
+      </section>
+
+      <nav class="note-bottom-nav" aria-label="页面底部导航">
+        <a class="note-bottom-link" href="../index.html">← 返回课程主页</a>
+        <a class="note-bottom-link" id="noteBottomTop" href="#lectureMain">↑ 回到顶部</a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="../assets/courses.js"></script>
+  <script defer src="../assets/lecture.js"></script>
+</body>
+</html>

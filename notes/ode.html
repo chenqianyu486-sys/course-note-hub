@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常微分方程 课程笔记</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/lecture.css">
+</head>
+<body class="mode-concise" data-note-id="ode" data-root-prefix="../">
+  <a class="skip-link" href="#lectureMain">跳至正文</a>
+  <div class="read-progress" aria-hidden="true"></div>
+  <div class="mobile-bar">
+    <span class="mobile-bar-title">常微分方程</span>
+    <div class="mobile-bar-actions"><a class="toc-btn" href="../index.html" style="text-decoration:none;display:inline-flex;align-items:center;">主页</a><button class="toc-btn" type="button" id="tocToggle" aria-expanded="false" aria-controls="tocRail">目录</button></div>
+  </div>
+  <div class="toc-backdrop" id="tocBackdrop"></div>
+  <div class="toc-hover-zone" id="tocHoverZone">
+    <button class="toc-edge-tab" type="button" id="tocEdgeTab" aria-label="展开目录" title="展开目录">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <aside class="toc-rail" id="tocRail" aria-label="文档目录">
+    <div class="toc-nav-hub">
+      <a class="toc-home-link" href="../index.html">← 返回课程主页</a>
+      <details class="toc-course-switcher">
+        <summary>切换课程</summary>
+        <ul class="toc-course-list" id="tocCourseList">
+          <li><a href="../notes/ode.html" aria-current="page">常微分方程 笔记<span class="toc-course-meta">数学 · 2026-12-05</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <div class="toc-header">
+      <div class="toc-heading">本页目录</div>
+      <button class="toc-collapse-btn" type="button" id="tocCollapseBtn" aria-label="收起目录" title="收起目录" aria-expanded="true" aria-controls="tocRail">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2.5" width="12" height="11" rx="1.8"/>
+          <line x1="6" y1="2.5" x2="6" y2="13.5"/>
+          <polyline class="toc-collapse-arrow" points="10.5,6.2 8.7,8 10.5,9.8"/>
+        </svg>
+        <span class="toc-collapse-label">收起</span>
+      </button>
+    </div>
+    <nav aria-label="章节导航">
+      <ul class="toc-list" id="tocList"></ul>
+    </nav>
+    <div class="toc-footer">
+      <a class="toc-top-link" id="tocTopLink" href="#lectureMain">↑ 返回顶部</a>
+    </div>
+  </aside>
+
+  <div class="page-shell">
+    <main class="lecture-main" id="lectureMain" tabindex="-1">
+      <nav class="site-breadcrumb" aria-label="位置导航">
+        <a href="../index.html">课程主页</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span>常微分方程</span>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-current">课程笔记</span>
+      </nav>
+      <header class="note-header">
+        <h1 class="note-header-title">常微分方程</h1>
+        <div class="note-header-meta">
+          <span><span class="tag tag--thm">数学</span>大一春夏 · 手写笔记</span>
+          <span>初等积分法 · 线性方程 · 复习与习题</span>
+          <span>2026-12-05</span>
+        </div>
+      </header>
+
+      <!-- ==================== 1 初等积分法 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-1"><span class="sec-num">1</span>初等积分法</h1>
+
+        <h2 id="sec-1-1">1.1 一阶基本方程</h2>
+        <ul class="outline">
+          <li>
+            <span class="mark-key">可分离变量方程</span>：$\dfrac{dy}{dx} = \varphi(y)\psi(x)$
+            <ul class="outline">
+              <li>当 $\varphi(y) \neq 0$ 时分离变量为 $\dfrac{dy}{\varphi(y)} = \psi(x)\,dx$，两边分别积分即得隐式通解。</li>
+              <li><span class="warn">漏解检查</span>：若存在常数 $y_0$ 使 $\varphi(y_0) = 0$，则常值函数 $y \equiv y_0$ 也是原方程的解，须确认它是否已包含在通解中，否则应单独补出。</li>
+            </ul>
+          </li>
+          <li>
+            <span class="mark-key">齐次方程</span>：$\dfrac{dy}{dx} = f(x,y) = f\!\left(1,\dfrac{y}{x}\right)$ <span class="anno">（右端仅依赖于比值 $y/x$）</span>
+            <ul class="outline">
+              <li>令 $u = \dfrac{y}{x}$，即 $y = ux$，微分得 $dy = x\,du + u\,dx$（等价于 $\dfrac{dy}{dx} = u + x\dfrac{du}{dx}$）。</li>
+              <li>代入原方程得 $u + x\dfrac{du}{dx} = f(1,u)$，化为关于 $u$ 与 $x$ 的可分离变量方程。</li>
+            </ul>
+          </li>
+          <li>
+            <span class="mark-key">一阶线性 ODE</span>：$\dfrac{dy}{dx} + p(x)y = f(x)$
+            <ul class="outline">
+              <li><strong>线性叠加原理</strong>：$y(x) = Y(x) + y^*(x)$，其中 $Y(x)$ 为对应齐次方程 $y' + p(x)y = 0$ 的通解，$y^*(x)$ 为非齐次方程的一个特解。</li>
+              <li>
+                <strong>积分因子法</strong>：取 $\mu(x) = e^{\int p(x)\,dx}$，两边同乘 $\mu(x)$ 后左端恰好凑成全导数 $\dfrac{d}{dx}\bigl(\mu(x)y\bigr) = \mu(x)f(x)$，直接积分得通解公式：
+                $$y(x) = \frac{1}{\mu}\left[C + \int \mu f(x)\,dx\right] = e^{-\int p\,dx}\left[C + \int f e^{\int p\,dx}\,dx\right]$$
+              </li>
+              <li>
+                若附带初值条件 $y(x_0) = y_0$，将积分下限取为 $x_0$ 即自动定出 $C = y_0$：
+                $$y(x) = e^{-\int_{x_0}^{x} p(t)\,dt}\left[y_0 + \int_{x_0}^{x} f(t)\,e^{\int_{x_0}^{t} p(s)\,ds}\,dt\right]$$
+              </li>
+            </ul>
+          </li>
+          <li>
+            <span class="mark-key">伯努利方程</span>：$\dfrac{dy}{dx} + p(x)y = f(x)y^n\ (n \neq 0,\,1)$
+            <ul class="outline">
+              <li>两边同除 $y^n$（<span class="warn">$n &gt; 0$ 时须另验 $y \equiv 0$</span>），得 $y^{-n}\dfrac{dy}{dx} + p(x)y^{1-n} = f(x)$。</li>
+              <li>令 $z = y^{1-n}$，由链式法则 $\dfrac{dz}{dx} = (1-n)y^{-n}\dfrac{dy}{dx}$，代入化为关于 $z$ 的一阶线性方程：
+                $$\frac{dz}{dx} + (1-n)p(x)z = (1-n)f(x)$$
+              </li>
+              <li><span class="anno">若方程关于 $y$ 非线性但关于 $x$ 呈线性或伯努利形，可倒置自变量视 $x = x(y)$。</span></li>
+            </ul>
+          </li>
+        </ul>
+
+        <p><span class="tag tag--eg">例 1</span> 求解 $x\,dy + 2y\ln y\,dx = 4x^2 y\,dx$。</p>
+        <ul class="outline">
+          <li><span class="step-mark">1°</span>由 $\ln y$ 有意义知 $y &gt; 0$；当 $x \neq 0$ 时两边同除 $y\,dx$ 得 $x\dfrac{1}{y}\dfrac{dy}{dx} + 2\ln y = 4x^2$，注意到 $\dfrac{1}{y}\dfrac{dy}{dx} = \dfrac{d(\ln y)}{dx}$，再同除 $x$ 化为关于 $\ln y$ 的一阶线性方程：
+            $$\frac{d(\ln y)}{dx} + \frac{2}{x}\ln y = 4x$$
+          </li>
+          <li><span class="step-mark">2°</span>取积分因子 $\mu(x) = e^{\int \frac{2}{x}\,dx} = x^2$，代入通解公式：
+            $$\ln y = \frac{1}{x^2}\left(C + \int 4x\cdot x^2\,dx\right) = \frac{C}{x^2} + x^2$$
+          </li>
+          <li><span class="step-mark">3°</span>取指数得通解：$y = \exp\!\left(x^2 + \dfrac{C}{x^2}\right)$。</li>
+        </ul>
+
+        <p><span class="tag tag--eg">例 2</span> 求解 $(e^{x+y} - e^x)\,dx + (e^{x+y} + e^y)\,dy = 0$。</p>
+        <ul class="outline">
+          <li><span class="step-mark">1°</span>提取公因式并凑微分：$e^x(e^y - 1)\,dx + e^y(e^x + 1)\,dy = 0 \implies (e^y - 1)\,d(e^x) + (e^x + 1)\,d(e^y) = 0$。</li>
+          <li><span class="step-mark">2°</span>当 $e^y \neq 1$ 时同除 $(e^x + 1)(e^y - 1)$ 分离变量：
+            $$\frac{d(e^x)}{e^x + 1} + \frac{d(e^y)}{e^y - 1} = 0$$
+          </li>
+          <li><span class="step-mark">3°</span>积分得 $\ln(e^x + 1) + \ln\lvert e^y - 1\rvert = C_0$，化简为 $(e^x + 1)(e^y - 1) = C$ <span class="anno">（$C = 0$ 时恰好涵盖特解 $y \equiv 0$；此方程亦满足全微分条件，展开即 $e^{x+y} - e^x + e^y = C_1$）</span>。</li>
+        </ul>
+
+        <h2 id="sec-1-2">1.2 全微分方程与积分因子</h2>
+        <p>考虑对称形式 $M(x,y)\,dx + N(x,y)\,dy = 0$。求偏微分时把其余变量当作常数；若存在二元函数 $u(x,y)$ 使其全微分 $du = M\,dx + N\,dy$（即 $M = \dfrac{\partial u}{\partial x},\ N = \dfrac{\partial u}{\partial y}$），则方程化为 $du = 0$，通解为 $u(x,y) = C$。</p>
+
+        <section class="knot knot--thm" id="thm-1">
+          <p><span class="knot-label">定理 1</span><span class="knot-title">（全微分方程判定定理）</span><span class="knot-dot">.</span> 在单连通区域 $D$ 内，设 $M(x,y),\,N(x,y)$ 具有连续一阶偏导数，则 $M\,dx + N\,dy = 0$ 为全微分方程的充要条件是</p>
+          $$\frac{\partial M}{\partial y} \equiv \frac{\partial N}{\partial x}.$$
+        </section>
+
+        <ul class="outline">
+          <li>
+            <strong>偏积分求势函数 $u(x,y)$</strong>：
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>对 $M(x,y)$ 关于 $x$ 偏积分：因积分时将 $y$ 视为常数，积分“常数”实际上是仅依赖 $y$ 的待定函数 $\varphi(y)$，故写为 $u(x,y) = \int M(x,y)\,dx + \varphi(y)$。</li>
+              <li><span class="step-mark">2°</span>对上式关于 $y$ 求偏导并令 $\dfrac{\partial u}{\partial y} = N(x,y)$，解出 $\varphi'(y)$（此时 $x$ 必全部抵消），再积分求得 $\varphi(y)$，通解为 $u(x,y) = C$。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <p><span class="tag tag--eg">例 3</span> 求解 $\dfrac{dy}{dx} = -\dfrac{x^3(1 + 4y)}{x^4 + y^2}$。</p>
+        <ul class="outline">
+          <li><span class="step-mark">1°</span>改写为对称形式 $x^3(1 + 4y)\,dx + (x^4 + y^2)\,dy = 0$，检验偏导：$\dfrac{\partial M}{\partial y} = 4x^3 = \dfrac{\partial N}{\partial x}$，确为全微分方程。</li>
+          <li><span class="step-mark">2°</span>对 $M$ 关于 $x$ 偏积分：$u(x,y) = \int x^3(1 + 4y)\,dx = \dfrac{x^4}{4}(1 + 4y) + \varphi(y) = \dfrac{1}{4}x^4 + x^4 y + \varphi(y)$。</li>
+          <li><span class="step-mark">3°</span>求偏导 $\dfrac{\partial u}{\partial y} = x^4 + \varphi'(y)$，与 $N = x^4 + y^2$ 比较得 $\varphi'(y) = y^2$，积分得 $\varphi(y) = \dfrac{1}{3}y^3$。</li>
+          <li><span class="step-mark">4°</span>故 $u(x,y) = \dfrac{1}{4}x^4 + x^4 y + \dfrac{1}{3}y^3$，通解为 $\dfrac{1}{4}x^4 + x^4 y + \dfrac{1}{3}y^3 = C$。</li>
+        </ul>
+
+        <ul class="outline">
+          <li>
+            <span class="mark-key">积分因子法</span>：当 $\dfrac{\partial M}{\partial y} \neq \dfrac{\partial N}{\partial x}$ 时，寻找非零函数 $\mu(x,y)$ 使 $\mu M\,dx + \mu N\,dy = 0$ 成为全微分方程，即由乘积求导满足
+            $$\frac{\partial(\mu M)}{\partial y} = \frac{\partial(\mu N)}{\partial x} \implies \mu\frac{\partial M}{\partial y} + M\frac{\partial\mu}{\partial y} = \mu\frac{\partial N}{\partial x} + N\frac{\partial\mu}{\partial x}$$
+            <ul class="outline">
+              <li><span class="step-mark">1°</span><strong>仅含 $x$ 的积分因子</strong>：令 $\mu = \mu(x)$（$\dfrac{\partial\mu}{\partial y} = 0$），整理得 $\dfrac{1}{\mu}\dfrac{d\mu}{dx} = \dfrac{M_y - N_x}{N}$；若右端仅为 $x$ 的函数 $\psi(x)$，则 $\mu(x) = e^{\int \psi(x)\,dx}$。</li>
+              <li><span class="step-mark">2°</span><strong>仅含 $y$ 的积分因子</strong>：对称地令 $\mu = \mu(y)$（$\dfrac{\partial\mu}{\partial x} = 0$），若 $\dfrac{N_x - M_y}{M} = \phi(y)$ 仅含 $y$，则 $\mu(y) = e^{\int \phi(y)\,dy}$。</li>
+              <li>
+                <span class="step-mark">3°</span><strong>同次齐次 $M,N$</strong>：若 $M,N$ 为同次齐次函数且 $xM + yN \not\equiv 0$，则有积分因子
+                <span class="hl">$\mu = \dfrac{1}{xM + yN}$</span>
+                <span class="sidenote-wrap">
+                  <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button>
+                  <span class="sidenote"><span class="sidenote-symbol">?</span> 欧拉齐次定理 $xM_x + yM_y = kM$，代入恰当条件后分子恒为零。</span>
+                </span>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <p class="star-note star-note--warn">方程同乘积分因子 $\mu$ 后，须检验使 $\mu = 0$ 或 $\mu$ 分母为零的曲线，排查可能引入的增解与遗漏的特解。</p>
+
+        <h2 id="sec-1-3">1.3 可降阶的高阶方程</h2>
+        <div class="split-note">
+          <div>
+            <ul class="outline">
+              <li><span class="step-mark">1°</span><strong>纯自变量型</strong> $y'' = f(x)$：连续直接积分两次，每次引入一个任意常数。</li>
+              <li>
+                <span class="step-mark">2°</span><strong>缺 $y$ 型</strong> $y'' = f(x, y')$：令 $p = y'$，则 $y'' = p'$，化为一阶方程 $p' = f(x, p)$；求出 $p(x)$ 后再积分一次得 $y$。
+                <ul class="outline">
+                  <li>推广至高阶：形如 $y^{(n)} = f\!\bigl(x, y^{(n-1)}\bigr)$，令 $p = y^{(n-1)}$，即得 $p' = f(x, p)$。</li>
+                </ul>
+              </li>
+              <li><span class="step-mark">3°</span><strong>缺 $x$ 型</strong> $y'' = f(y, y')$：令 $p = y'$ 并将 $p$ 视为 $y$ 的函数，方程降阶为 $p\dfrac{dp}{dy} = f(y, p)$。</li>
+            </ul>
+          </div>
+          <div class="split-note-side">
+            <p><strong class="accent">※ 缺 $x$ 型链式法则</strong></p>
+            <p>将 $p = y'$ 视作 $y$ 的函数：</p>
+            <p>$y'' = \dfrac{dp}{dx} = \dfrac{dp}{dy}\cdot\dfrac{dy}{dx} = p\dfrac{dp}{dy}$</p>
+            <p class="warn">若两边约去 $p$，须另验 $p \equiv 0$（即常值解 $y \equiv C$）。</p>
+          </div>
+        </div>
+
+        <p><span class="tag tag--eg">例 4</span> 求解初值问题 $\begin{cases} y'' = (1 - 2y)(y')^3 - (y')^2 \\ y(1) = 0,\; y'(1) = -1 \end{cases}$。</p>
+        <ul class="outline">
+          <li><span class="step-mark">1°</span>方程缺 $x$，令 $p = y'$，则 $p\dfrac{dp}{dy} = (1 - 2y)p^3 - p^2$。由初值 $p(1) = -1 \neq 0$，在初值附近同除 $p$ 得伯努利方程：
+            $$\frac{dp}{dy} + p = (1 - 2y)p^2$$
+          </li>
+          <li><span class="step-mark">2°</span>令 $z = p^{-1}$，则 $\dfrac{dz}{dy} = -\dfrac{1}{p^2}\dfrac{dp}{dy}$，将上式两边同除 $-p^2$ 化为一阶线性方程：
+            $$\frac{dz}{dy} - z = 2y - 1$$
+          </li>
+          <li><span class="step-mark">3°</span>积分因子 $\mu(y) = e^{-y}$，分部积分算得 $\int (2y - 1)e^{-y}\,dy = -(2y + 1)e^{-y}$，从而 $z = e^y\bigl[C_1 - (2y + 1)e^{-y}\bigr] = C_1 e^y - 2y - 1$。</li>
+          <li><span class="step-mark">4°</span>代入初值 $y = 0,\ z = p^{-1} = -1$ 得 $-1 = C_1 - 1 \implies C_1 = 0$，故 $\dfrac{dx}{dy} = \dfrac{1}{p} = -2y - 1$。</li>
+          <li><span class="step-mark">5°</span>两边对 $y$ 积分得 $x = -y^2 - y + C_2$；代入 $y(1) = 0$ 得 $C_2 = 1$，即 $y^2 + y + x - 1 = 0$。解二次方程并由 $y(1) = 0$ 确定取正号，得特解：
+            $$y = \frac{-1 + \sqrt{5 - 4x}}{2} \quad \left(x &lt; \frac{5}{4}\right)$$
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 2 线性微分方程 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-2"><span class="sec-num">2</span>线性微分方程</h1>
+
+        <h2 id="sec-2-1">2.1 线性算子与解空间</h2>
+        <ul class="outline">
+          <li><strong>线性微分算子</strong>：记 $L[y] = \sum_{k=0}^{n} p_k(x)y^{(k)}$，其核心性质是线性叠加性：$L\!\left[\sum_{i=1}^{m} c_i y_i\right] = \sum_{i=1}^{m} c_i L[y_i]$。</li>
+          <li><strong>函数组的线性无关</strong>：若恒等式 $a_1 y_1 + a_2 y_2 + \cdots + a_m y_m \equiv 0$ 当且仅当 $a_1 = a_2 = \cdots = a_m = 0$ 时成立，则称 $y_1, \dots, y_m$ 线性无关。</li>
+        </ul>
+
+        <section class="knot knot--thm" id="thm-2">
+          <p><span class="knot-label">定理 2</span><span class="knot-title">（齐次解空间与朗斯基判别）</span><span class="knot-dot">.</span> $n$ 阶齐次线性微分方程 $L[y] = 0$ 的解空间是 $n$ 维线性空间；任意 $n$ 个线性无关解 $y_1, \dots, y_n$ 构成一组基，通解为 $Y = C_1 y_1 + \cdots + C_n y_n$。定义朗斯基行列式：</p>
+          $$W(x) = \begin{vmatrix} y_1 &amp; y_2 &amp; \cdots &amp; y_m \\ y_1' &amp; y_2' &amp; \cdots &amp; y_m' \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ y_1^{(m-1)} &amp; y_2^{(m-1)} &amp; \cdots &amp; y_m^{(m-1)} \end{vmatrix}$$
+          <p>若存在一点使 $W(x) \neq 0$，则 $y_1, \dots, y_m$ 线性无关。<span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button><span class="sidenote"><span class="sidenote-symbol">?</span> 对 $n$ 阶齐次线性方程的 $n$ 个解，$W(x)$ 要么处处非零，要么恒为零。</span></span></p>
+        </section>
+
+        <h2 id="sec-2-2">2.2 常系数齐次线性 ODE</h2>
+        <p>对常系数齐次方程 $L[y] = 0$，代入指数试解 $y = e^{\lambda x}$ 并约去非零因子 $e^{\lambda x}$，即得特征方程（二阶为 $\lambda^2 + p\lambda + q = 0$，一般 $n$ 阶因式分解为 $(\lambda - \lambda_1)^{n_1}(\lambda - \lambda_2)^{n_2}\cdots(\lambda - \lambda_k)^{n_k} = 0$）。按特征根类型与重数直接写出实值基本解：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>特征根类型</th>
+                <th>重数</th>
+                <th>对应实值基本解</th>
+                <th>二阶通解 $Y(x)$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>单实根 $\lambda$</td>
+                <td>$1$</td>
+                <td>$e^{\lambda x}$</td>
+                <td>$C_1 e^{\lambda_1 x} + C_2 e^{\lambda_2 x}$</td>
+              </tr>
+              <tr>
+                <td>重实根 $\lambda$</td>
+                <td>$m$</td>
+                <td>$e^{\lambda x},\; x e^{\lambda x},\; \dots,\; x^{m-1} e^{\lambda x}$</td>
+                <td>$(C_1 + C_2 x)e^{\lambda x}$</td>
+              </tr>
+              <tr>
+                <td>单共轭复根 $\alpha \pm \beta i$</td>
+                <td>$1$</td>
+                <td>$e^{\alpha x}\cos\beta x,\; e^{\alpha x}\sin\beta x$</td>
+                <td>$e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)$</td>
+              </tr>
+              <tr>
+                <td>重共轭复根 $\alpha \pm \beta i$</td>
+                <td>$m$</td>
+                <td>$x^j e^{\alpha x}\cos\beta x,\; x^j e^{\alpha x}\sin\beta x\ (j=0,\dots,m-1)$</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><span class="tag tag--eg">例 5</span> 求解 $y^{(4)} + 2y'' + y = 0$。</p>
+        <ul class="outline">
+          <li><span class="step-mark">1°</span>写出特征方程 $\lambda^4 + 2\lambda^2 + 1 = (\lambda^2 + 1)^2 = 0$，解得共轭复根 $\lambda = \pm i$（各为二重根，$\alpha = 0,\ \beta = 1,\ m = 2$）。</li>
+          <li><span class="step-mark">2°</span>对应实值基本解为 $\cos x,\ \sin x,\ x\cos x,\ x\sin x$，故通解为：
+            $$y = C_1\cos x + C_2\sin x + C_3 x\cos x + C_4 x\sin x$$
+          </li>
+        </ul>
+
+        <h2 id="sec-2-3">2.3 非齐次线性 ODE</h2>
+        <p>由线性算子叠加性，非齐次线性方程 $L[y] = f(x)$ 的通解结构为 <span class="hl">$y(x) = Y(x) + y_p(x)$</span>，即对应齐次通解 $Y(x)$ 加上非齐次方程的一个特解 $y_p(x)$。</p>
+
+        <ul class="outline">
+          <li>
+            <span class="step-mark">1°</span><span class="mark-key">待定系数法</span> <span class="anno">（适用于常系数方程且自由项为多项式、指数与正余弦的乘积之和）</span>
+            <ul class="outline">
+              <li>当自由项为 $f(x) = P_m(x)e^{\alpha x}$ 时，设 $y_p = x^r e^{\alpha x} R_m(x)$，其中 $r$ 为实数 $\alpha$ 作为特征根的重数。</li>
+              <li>当自由项为 $f(x) = e^{\alpha x}\bigl[P_l(x)\cos kx + Q_s(x)\sin kx\bigr]$（即便只含 $\sin kx$ 或只含 $\cos kx$）时，令 $m = \max(l,s)$，设：
+                $$y_p = x^r e^{\alpha x}\bigl[R_m(x)\sin kx + S_m(x)\cos kx\bigr]$$
+                其中 $R_m, S_m$ 均为待定 $m$ 次多项式（<span class="warn">$\sin kx$ 与 $\cos kx$ 须同时配齐</span>）。
+              </li>
+              <li><strong>共振因子 $x^r$</strong>：检查 $\alpha + ki$ 是否为特征方程的根——不是特征根则取 $r = 0$，若是 $r$ 重根则必须乘上 $x^r$，以避免所设特解被齐次通解吸收而在代入左端后归零。</li>
+            </ul>
+          </li>
+          <li>
+            <span class="step-mark">2°</span><span class="mark-key">变易常数法</span> <span class="anno">（适用于一般二阶线性方程，不限常系数与自由项形式）</span>
+            <ul class="outline">
+              <li><span class="warn">先将方程首一化</span>为 $y'' + p(x)y' + q(x)y = f(x)$；已知齐次通解 $Y = C_1 y_1 + C_2 y_2$，将常数换为待定函数，设 $y_p = u_1(x)y_1 + u_2(x)y_2$。</li>
+              <li>由于有两个未知函数，可主动施加约束 $u_1' y_1 + u_2' y_2 = 0$，这样求 $y_p'$ 时消去 $u_1', u_2'$，再求导一次不出现 $u_1'', u_2''$；代入原方程联立得线性方程组：
+                $$\begin{cases} u_1' y_1 + u_2' y_2 = 0 \\ u_1' y_1' + u_2' y_2' = f(x) \end{cases}$$
+              </li>
+              <li>系数行列式恰为朗斯基行列式 $W(x) = y_1 y_2' - y_1' y_2 \neq 0$，由克莱姆法则直接解出并分别积分即得 $u_1, u_2$：
+                $$u_1' = -\frac{y_2 f(x)}{W(x)},\qquad u_2' = \frac{y_1 f(x)}{W(x)}$$
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="sec-2-4">2.4 欧拉方程与二阶变系数降阶</h2>
+        <ul class="outline">
+          <li>
+            <span class="mark-key">欧拉方程</span>：$a_0 x^n y^{(n)} + a_1 x^{n-1} y^{(n-1)} + \cdots + a_{n-1} x y' + a_n y = f(x)$
+            <ul class="outline">
+              <li><strong>算子换元化常系数</strong>：当 $x &gt; 0$ 时令 $x = e^t$（即 $t = \ln x$；若 $x &lt; 0$ 则令 $x = -e^t$），记微分算子 $D = \dfrac{d}{dt}$。由链式法则有 $xy' = x\dfrac{dy}{dt}\dfrac{1}{x} = Dy$，$x^2 y'' = D(D - 1)y$，归纳得：
+                $$x^k y^{(k)} = D(D - 1)(D - 2)\cdots(D - k + 1)y$$
+                代入原方程即转化为关于 $t$ 的常系数线性微分方程。
+              </li>
+              <li><strong>齐次欧拉方程特征法</strong>：等价于直接试解 $y = x^\lambda$，得特征方程 $a_0\lambda(\lambda - 1)\cdots(\lambda - n + 1) + \cdots + a_{n-1}\lambda + a_n = 0$：
+                <ul class="outline">
+                  <li>$k$ 重实根 $\lambda$ <span class="step-mark step-mark--arrow">⇒</span> $x^\lambda,\; x^\lambda\ln x,\; x^\lambda(\ln x)^2,\; \dots,\; x^\lambda(\ln x)^{k-1}$</li>
+                  <li>$k$ 重共轭复根 $\alpha \pm \beta i$ <span class="step-mark step-mark--arrow">⇒</span> $x^\alpha\cos(\beta\ln x)(\ln x)^j,\; x^\alpha\sin(\beta\ln x)(\ln x)^j\ (j = 0, \dots, k - 1)$</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <section class="knot knot--thm" id="thm-3">
+          <p><span class="knot-label">公式</span><span class="knot-title">（二阶变系数线性方程两条降阶公式）</span><span class="knot-dot">.</span> 对首一化的二阶方程 $y'' + p(x)y' + q(x)y = f(x)$：</p>
+          <p><strong>1. 已知齐次特解 $y_1$（刘维尔公式）</strong>：可求得另一线性无关齐次解 $y_2$ 与齐次通解 $Y = C_1 y_1 + C_2 y_2$：</p>
+          $$y_2 = y_1\int \frac{e^{-\int p(x)\,dx}}{y_1^2}\,dx,\qquad Y = y_1\!\left(C_1 + C_2\int \frac{e^{-\int p(x)\,dx}}{y_1^2}\,dx\right)$$
+          <p><strong>2. 特殊系数化常系数</strong>：若 <span class="hl">$2p' + p^2 - 4q = a$（常数）</span>，设 $y = u(x)v(x)$ 并取 $v = e^{-\frac{1}{2}\int p\,dx}$，方程化为常系数方程：</p>
+          $$u'' - \frac{a}{4}u = \frac{f(x)}{v}$$
+        </section>
+
+        <ul class="outline">
+          <li><strong>公式 1 原理</strong>：设 $y_2 = u(x)y_1$ 代入齐次方程，含 $u$ 项因 $L[y_1] = 0$ 消去，得 $y_1 u'' + (2y_1' + p y_1)u' = 0$，整理 $\dfrac{u''}{u'} = -2\dfrac{y_1'}{y_1} - p$，积分得 $u' = C_2\dfrac{e^{-\int p\,dx}}{y_1^2}$，再积分即得。</li>
+          <li><strong>公式 2 原理</strong>：设 $y = uv$ 代入得 $v u'' + (2v' + pv)u' + (v'' + pv' + qv)u = f$；令一阶导系数 $2v' + pv = 0$ 解出 $v = e^{-\frac{1}{2}\int p\,dx}$，代入后 $u$ 的系数化为 $\dfrac{v'' + pv' + qv}{v} = q - \dfrac{1}{2}p' - \dfrac{1}{4}p^2 = -\dfrac{a}{4}$。</li>
+        </ul>
+
+        <h2 id="sec-2-5">2.5 常系数线性方程组</h2>
+        <ul class="outline">
+          <li>
+            <span class="step-mark">1°</span><strong>齐次方程组</strong>：$\dfrac{d\mathbf{X}}{dt} = A\mathbf{X}$ <span class="anno">（如 $\begin{pmatrix}x\\y\\z\end{pmatrix}' = A\begin{pmatrix}x\\y\\z\end{pmatrix}$）</span>
+            <ul class="outline">
+              <li>先解特征方程 $\lvert A - \lambda E\rvert = 0$ 求特征值 $\lambda$，再解齐次线性方程组 $(A - \lambda E)\mathbf{v} = \mathbf{0}$ 求特征向量 $\mathbf{v}$。</li>
+              <li>
+                <strong>实特征值</strong>（存在 $n$ 个线性无关特征向量时）：通解为
+                $$\mathbf{X}(t) = C_1\mathbf{v}_1 e^{\lambda_1 t} + C_2\mathbf{v}_2 e^{\lambda_2 t} + \cdots + C_n\mathbf{v}_n e^{\lambda_n t}$$
+                <span class="sidenote-wrap">
+                  <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button>
+                  <span class="sidenote"><span class="sidenote-symbol">?</span> 二重实根若仅有一个特征向量 $\mathbf{v}$，再解 $(A-\lambda E)\mathbf{p}=\mathbf{v}$ 得 $(\mathbf{v}t+\mathbf{p})e^{\lambda t}$。</span>
+                </span>
+              </li>
+              <li>
+                <strong>共轭复特征值 $\lambda = \alpha \pm \beta i$</strong>：只需取 $\alpha + \beta i$ 对应的复特征向量 $\mathbf{w} = \mathbf{u} + i\mathbf{v}$，按欧拉公式展开 $\mathbf{X} = e^{\alpha t}(\cos\beta t + i\sin\beta t)(\mathbf{u} + i\mathbf{v})$，分别取实部与虚部即得两个线性无关实解：
+                $$\mathbf{X}_1 = e^{\alpha t}(\mathbf{u}\cos\beta t - \mathbf{v}\sin\beta t),\qquad \mathbf{X}_2 = e^{\alpha t}(\mathbf{v}\cos\beta t + \mathbf{u}\sin\beta t)$$
+              </li>
+            </ul>
+          </li>
+          <li>
+            <span class="step-mark">2°</span><strong>非齐次方程组</strong>：<strong>代入消元法</strong>
+            <ul class="outline">
+              <li>挑选形式最简的一个方程反解出某未知函数（如 $y$）并求导，代入其余方程消去该未知函数，化为单变量高阶常系数线性 ODE。</li>
+              <li>求出 $x(t)$ 通解后，<span class="warn">直接利用反解关系代数回代求 $y(t)$</span>，切勿再次积分以免引入多余任意常数。</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 3 复习要点整合 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-3"><span class="sec-num">3</span>复习要点整合</h1>
+        <p>对照手写复习页，将全章核心判型路径与重点公式归整如下，便于做题时快速识别方法：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>方程类型</th>
+                <th>识别特征</th>
+                <th>核心换元或求解公式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>可分离 / 齐次</td>
+                <td>右端可拆乘积或仅含 $y/x$</td>
+                <td>分离积分；齐次令 $u = y/x,\ dy = x\,du + u\,dx$</td>
+              </tr>
+              <tr>
+                <td>一阶线性 / 伯努利</td>
+                <td>$y' + py = f$ 或右端含 $y^n$</td>
+                <td>$\mu = e^{\int p\,dx},\ y = \dfrac{1}{\mu}\!\left[C + \int \mu f\,dx\right]$；伯努利令 $z = y^{1-n}$ 同除 $y^n$</td>
+              </tr>
+              <tr>
+                <td>全微分 / 积分因子</td>
+                <td>$M\,dx + N\,dy = 0$</td>
+                <td>判定 $M_y = N_x$；非恰当时试 $\mu(x),\ \mu(y)$ 或同次齐次 $\mu = \dfrac{1}{xM+yN}$</td>
+              </tr>
+              <tr>
+                <td>可降阶高阶</td>
+                <td>缺 $y$ 或缺 $x$</td>
+                <td>令 $p = y'$：缺 $y$ 得 $p' = f(x,p)$；缺 $x$ 得 $p\dfrac{dp}{dy} = f(y,p)$</td>
+              </tr>
+              <tr>
+                <td>常系数 / 欧拉</td>
+                <td>常系数或 $x^k y^{(k)}$ 配对</td>
+                <td>特征方程 + 待定系数 / 变易常数；欧拉令 $x = e^t,\ x^k y^{(k)} = D\cdots(D-k+1)y$</td>
+              </tr>
+              <tr>
+                <td>二阶变系数降阶</td>
+                <td>已知 $y_1$ 或 $2p' + p^2 - 4q = a$</td>
+                <td>$y_2 = y_1\int \dfrac{e^{-\int p\,dx}}{y_1^2}\,dx$；或 $v = e^{-\frac{1}{2}\int p\,dx},\ u'' - \dfrac{a}{4}u = \dfrac{f}{v}$</td>
+              </tr>
+              <tr>
+                <td>常系数方程组</td>
+                <td>$\mathbf{X}' = A\mathbf{X}$ 或含非齐次项</td>
+                <td>齐次求特征值与特征向量（复根取实虚部）；非齐次用代入消元法</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="star-note star-note--thm">三类高频前提检查：（1）一阶方程对 $y$ 非线性时，优先试倒置自变量 $x = x(y)$ 或整体换元（如 $\ln y,\ \cos y$）；（2）变易常数法与二阶变系数降阶公式均须先首一化；（3）分离变量、同除 $y^n$ 或约去 $p$ 时，别漏检验零解与常值解。</p>
+      </section>
+
+      <!-- ==================== 4 复习题 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-4"><span class="sec-num">4</span>复习题</h1>
+
+        <p><span class="tag tag--eg">题 1</span> 求解微分方程：$2xyy' = 4x^2 + 3y^2,\quad y(1) = 1$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>在初值 $x = 1,\ y = 1$ 附近 $x, y \neq 0$，方程整理为伯努利方程（$n = -1$）：
+                $$y' - \frac{3}{2x}y = 2x y^{-1}$$
+              </li>
+              <li><span class="step-mark">2°</span>两边同乘 $y$ 得 $yy' - \dfrac{3}{2x}y^2 = 2x$；令 $z = y^2$，则 $\dfrac{dz}{dx} = 2yy'$，代入化为一阶线性方程：
+                $$\frac{1}{2}\frac{dz}{dx} - \frac{3}{2x}z = 2x \implies \frac{dz}{dx} - \frac{3}{x}z = 4x$$
+              </li>
+              <li><span class="step-mark">3°</span>取积分因子 $\mu(x) = e^{\int -\frac{3}{x}\,dx} = x^{-3}$（$x &gt; 0$），求解得：
+                $$z = x^3\left[C + \int x^{-3}\cdot 4x\,dx\right] = x^3\left(C - \frac{4}{x}\right) = C x^3 - 4x^2$$
+              </li>
+              <li><span class="step-mark">4°</span>由 $y(1) = 1 &gt; 0$ 取正算术平方根 $y = \sqrt{Cx^3 - 4x^2}$，代入初值 $1 = \sqrt{C - 4}$ 得 $C = 5$，故特解为 $y = \sqrt{5x^3 - 4x^2}\ \left(x &gt; \frac{4}{5}\right)$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 2</span> 求解微分方程：$2x^2\,dy - (x^2 + y^2)\,dx = 0,\quad y(1) = 0$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>当 $x \neq 0$ 时两边同除 $x^2$，化为齐次方程 $2\,dy - \left(1 + \dfrac{y^2}{x^2}\right)dx = 0$。</li>
+              <li><span class="step-mark">2°</span>令 $u = \dfrac{y}{x}$，则 $dy = u\,dx + x\,du$，代入合并 $dx$ 项：
+                $$2(u\,dx + x\,du) - (1 + u^2)\,dx = 0 \implies 2x\,du - (u - 1)^2\,dx = 0$$
+              </li>
+              <li><span class="step-mark">3°</span>由初值 $y(1) = 0$ 知 $u(1) = 0 \neq 1$，在初值附近分离变量并积分：
+                $$\frac{du}{(u - 1)^2} = \frac{dx}{2x} \implies -\frac{1}{u - 1} = \frac{1}{2}\ln\lvert x\rvert + C \quad\text{即}\quad \frac{1}{1 - u} = \frac{1}{2}\ln x + C\ (x &gt; 0)$$
+              </li>
+              <li><span class="step-mark">4°</span>代入 $x = 1,\ u = 0$ 得 $C = 1$，从而 $1 - u = \dfrac{2}{\ln x + 2}$，解得 $u = \dfrac{\ln x}{\ln x + 2}$，回代 $y = ux$ 得特解：
+                $$y = \frac{x\ln x}{\ln x + 2} \quad (x &gt; e^{-2})$$
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 3</span> 求方程的通解或特解：$\dfrac{dy}{dx} = \dfrac{y}{x(x^2 y^2 - 1)},\quad y(1) = 1$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>在初值 $(1,1)$ 附近 $x, y \neq 0$，方程关于 $y$ 非线性，倒置自变量视 $x = x(y)$：
+                $$\frac{dx}{dy} = \frac{x(x^2 y^2 - 1)}{y} = y x^3 - \frac{1}{y}x \implies \frac{dx}{dy} + \frac{1}{y}x = y x^3$$
+              </li>
+              <li><span class="step-mark">2°</span>这是关于 $x(y)$ 的伯努利方程（$n = 3$）。同除 $x^3$ 得 $x^{-3}\dfrac{dx}{dy} + \dfrac{1}{y}x^{-2} = y$；令 $z = x^{-2}$，则 $\dfrac{dz}{dy} = -2x^{-3}\dfrac{dx}{dy}$，代入得：
+                $$\frac{dz}{dy} - \frac{2}{y}z = -2y$$
+              </li>
+              <li><span class="step-mark">3°</span>取积分因子 $\mu(y) = e^{\int -\frac{2}{y}\,dy} = y^{-2}$（$y &gt; 0$），积分得：
+                $$z = y^2\left[C + \int y^{-2}(-2y)\,dy\right] = y^2(C - 2\ln y)$$
+              </li>
+              <li><span class="step-mark">4°</span>回代 $z = x^{-2}$ 得通解 $x^{-2} = y^2(C - 2\ln y)$；代入 $x = 1,\ y = 1$ 得 $C = 1$，故特解为 $x^2 y^2(1 - 2\ln y) = 1$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 4</span> 求解微分方程：$(\cos y - x)\,dx + \sin y\,dy = 0$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>观察到 $\sin y\,dy = -d(\cos y)$，令 $t = \cos y$，则 $dt = -\sin y\,dy$，方程化为一阶线性方程：
+                $$(t - x)\,dx - dt = 0 \implies \frac{dt}{dx} - t = -x$$
+              </li>
+              <li><span class="step-mark">2°</span>取积分因子 $\mu(x) = e^{\int (-1)\,dx} = e^{-x}$，分部积分算得 $\int (-x)e^{-x}\,dx = x e^{-x} - \int e^{-x}\,dx = (x + 1)e^{-x}$，故：
+                $$t = e^x\left[C + \int (-x)e^{-x}\,dx\right] = C e^x + x + 1$$
+              </li>
+              <li><span class="step-mark">3°</span>回代 $t = \cos y$ 得通解：$\cos y = C e^x + x + 1$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 5</span> 求解微分方程：$y\,dx - x(1 + x^2 y^3)\,dy = 0$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>直接检验知 $x \equiv 0$ 与 $y \equiv 0$ 均为解。当 $x \neq 0,\ y \neq 0$ 时视 $x = x(y)$，化为伯努利方程：
+                $$\frac{dx}{dy} - \frac{1}{y}x = y^2 x^3$$
+              </li>
+              <li><span class="step-mark">2°</span>同除 $x^3$ 得 $x^{-3}\dfrac{dx}{dy} - \dfrac{1}{y}x^{-2} = y^2$；令 $z = x^{-2}$，由链式法则 $\dfrac{dz}{dy} = -2x^{-3}\dfrac{dx}{dy}$，方程化为：
+                $$\frac{dz}{dy} + \frac{2}{y}z = -2y^2$$
+              </li>
+              <li><span class="step-mark">3°</span>取积分因子 $\mu(y) = e^{\int \frac{2}{y}\,dy} = y^2$，解得：
+                $$z = y^{-2}\left[C + \int y^2(-2y^2)\,dy\right] = C y^{-2} - \frac{2}{5}y^3$$
+              </li>
+              <li><span class="step-mark">4°</span>回代 $z = x^{-2}$ 得通解 $\dfrac{1}{x^2} = C y^{-2} - \dfrac{2}{5}y^3$，去分母写作 $x^2\!\left(C - \dfrac{2}{5}y^5\right) = y^2$（同时包含平凡解 $x \equiv 0$ 与 $y \equiv 0$）。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 6</span> 求解微分方程：$(y^2 + 3xy^3)\,dx + (1 - xy)\,dy = 0$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>记 $M = y^2 + 3xy^3,\ N = 1 - xy$，计算偏导 $\dfrac{\partial M}{\partial y} = 2y + 9xy^2 \neq -y = \dfrac{\partial N}{\partial x}$，非全微分方程。</li>
+              <li><span class="step-mark">2°</span>先试 $\mu = \mu(x)$：$\dfrac{M_y - N_x}{N} = \dfrac{3y + 9xy^2}{1 - xy}$ 无法消去 $y$，不存在仅含 $x$ 的积分因子；转试 $\mu = \mu(y)$：
+                $$\frac{N_x - M_y}{M} = \frac{-3y - 9xy^2}{y^2 + 3xy^3} = \frac{-3y(1 + 3xy)}{y^2(1 + 3xy)} = -\frac{3}{y}$$
+                仅含 $y$，故取积分因子 $\mu(y) = e^{\int -\frac{3}{y}\,dy} = y^{-3}$（$y \neq 0$；单独检验知 $y \equiv 0$ 亦满足原方程）。
+              </li>
+              <li><span class="step-mark">3°</span>原方程同乘 $y^{-3}$ 化为全微分方程：
+                $$\left(\frac{1}{y} + 3x\right)dx + \left(\frac{1}{y^3} - \frac{x}{y^2}\right)dy = 0$$
+              </li>
+              <li><span class="step-mark">4°</span>偏积分求势函数：$u = \int \left(\dfrac{1}{y} + 3x\right)dx = \dfrac{x}{y} + \dfrac{3}{2}x^2 + \varphi(y)$；再由 $\dfrac{\partial u}{\partial y} = -\dfrac{x}{y^2} + \varphi'(y) = \dfrac{1}{y^3} - \dfrac{x}{y^2}$ 得 $\varphi'(y) = y^{-3}$，故 $\varphi(y) = -\dfrac{1}{2y^2}$。</li>
+              <li><span class="step-mark">5°</span>通解为 $\dfrac{x}{y} + \dfrac{3}{2}x^2 - \dfrac{1}{2y^2} = C$，另含特解 $y \equiv 0$。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <nav class="note-bottom-nav" aria-label="页面底部导航">
+        <a class="note-bottom-link" href="../index.html">← 返回课程主页</a>
+        <a class="note-bottom-link" id="noteBottomTop" href="#lectureMain">↑ 回到顶部</a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="../assets/courses.js"></script>
+  <script defer src="../assets/lecture.js"></script>
+</body>
+</html>
