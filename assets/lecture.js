@@ -505,7 +505,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* 6. Sidenotes collision-free layout */
+  /* 6. Sidenotes collision-free layout & non-conflicting wide split-note */
   var mainEl = document.querySelector(".lecture-main");
   Array.prototype.slice.call(document.querySelectorAll(".sidenote-wrap")).forEach(function (wrap) {
     var btn = wrap.querySelector(".sidenote-toggle");
@@ -518,25 +518,79 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
   });
+  var isLayouting = false;
+  var lastMainW = 0;
+  var lastMainH = 0;
   function layoutSidenotes() {
-    if (!mainEl) return;
-    var notes = Array.prototype.slice.call(document.querySelectorAll(".sidenote"));
-    if (window.innerWidth < 960 || !notes.length) {
-      notes.forEach(function (n) { n.style.top = ""; });
-      mainEl.style.minHeight = "";
-      return;
-    }
-    mainEl.style.minHeight = "";
-    var mainRect = mainEl.getBoundingClientRect();
-    var lastBottom = 0;
-    notes.forEach(function (n) {
-      var anchorTop = n.parentElement.getBoundingClientRect().top - mainRect.top;
-      var top = Math.max(anchorTop, lastBottom);
-      n.style.top = top + "px";
-      lastBottom = top + n.offsetHeight + 14;
-    });
-    if (lastBottom > mainEl.offsetHeight) {
-      mainEl.style.minHeight = Math.ceil(lastBottom) + "px";
+    if (!mainEl || isLayouting) return;
+    isLayouting = true;
+    try {
+      var notes = Array.prototype.slice.call(document.querySelectorAll(".sidenote"));
+      var splits = Array.prototype.slice.call(mainEl.querySelectorAll(".split-note"));
+      if (window.innerWidth < 960) {
+        notes.forEach(function (n) { n.style.top = ""; });
+        splits.forEach(function (s) { s.classList.remove("is-wide"); });
+        mainEl.style.minHeight = "";
+        lastMainW = mainEl.offsetWidth;
+        lastMainH = mainEl.offsetHeight;
+        return;
+      }
+
+      var eligible = [];
+      splits.forEach(function (s) {
+        var canWiden = !s.closest(".knot, .selftest, details, .note, .quoted, table") && !s.querySelector(".sidenote");
+        if (canWiden) {
+          s.classList.add("is-wide");
+          eligible.push(s);
+        } else {
+          s.classList.remove("is-wide");
+        }
+      });
+
+      var buffer = 12;
+      var pass = 0;
+      var lastBottom = 0;
+      while (pass < 4) {
+        pass++;
+        mainEl.style.minHeight = "";
+        var mainRect = mainEl.getBoundingClientRect();
+        lastBottom = 0;
+        var noteBoxes = [];
+        notes.forEach(function (n) {
+          var anchorTop = n.parentElement.getBoundingClientRect().top - mainRect.top;
+          var top = Math.max(anchorTop, lastBottom);
+          n.style.top = top + "px";
+          var bottom = top + n.offsetHeight;
+          noteBoxes.push({ top: top, bottom: bottom });
+          lastBottom = bottom + 14;
+        });
+
+        var changed = false;
+        if (noteBoxes.length && eligible.length) {
+          eligible.forEach(function (s) {
+            if (!s.classList.contains("is-wide")) return;
+            var rect = s.getBoundingClientRect();
+            var sTop = rect.top - mainRect.top - buffer;
+            var sBottom = rect.bottom - mainRect.top + buffer;
+            for (var i = 0; i < noteBoxes.length; i++) {
+              if (sTop < noteBoxes[i].bottom && sBottom > noteBoxes[i].top) {
+                s.classList.remove("is-wide");
+                changed = true;
+                break;
+              }
+            }
+          });
+        }
+        if (!changed) break;
+      }
+
+      if (lastBottom > mainEl.offsetHeight) {
+        mainEl.style.minHeight = Math.ceil(lastBottom) + "px";
+      }
+      lastMainW = mainEl.offsetWidth;
+      lastMainH = mainEl.offsetHeight;
+    } finally {
+      isLayouting = false;
     }
   }
   layoutSidenotes();
@@ -549,7 +603,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }, true);
   if ("ResizeObserver" in window && mainEl) {
-    var ro = new ResizeObserver(function () { requestAnimationFrame(layoutSidenotes); });
+    var ro = new ResizeObserver(function () {
+      if (!isLayouting && (mainEl.offsetWidth !== lastMainW || mainEl.offsetHeight !== lastMainH)) {
+        requestAnimationFrame(layoutSidenotes);
+      }
+    });
     ro.observe(mainEl);
   }
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(layoutSidenotes); }

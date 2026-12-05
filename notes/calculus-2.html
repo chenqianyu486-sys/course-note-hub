@@ -146,15 +146,24 @@
         <section class="knot knot--thm" id="thm-abel-dirichlet">
           <p><span class="knot-label">Theorem 1</span><span class="knot-title">（Abel 变换与乘积级数判别法）</span><span class="knot-dot">.</span> 记部分和 $B_k = \sum_{j=1}^k b_j$（$B_0 = 0$），代入 $b_k = B_k - B_{k-1}$ 并移标分离末项：</p>
           $$\sum_{k=1}^n a_k b_k = \sum_{k=1}^n a_k(B_k - B_{k-1}) = a_n B_n + \sum_{k=1}^{n-1} a_k B_k - \sum_{k=1}^{n-1} a_{k+1} B_k = a_n B_n + \sum_{k=1}^{n-1}(a_k - a_{k+1})B_k.$$
-          <p><strong>推论</strong>：① <strong>Abel 判别法</strong>：$\{a_n\}$ 单调有界且 $\sum b_n$ 收敛时，$a_n B_n$ 收敛且 $|(a_k-a_{k+1})B_k|\le M|a_k-a_{k+1}|$（求和裂项有界），故 $\sum a_n b_n$ 收敛；<span class="line-break">② <strong>Dirichlet 判别法</strong>：$a_n\downarrow 0$ 且 $\{B_n\}$ 有界时，$a_n B_n\to 0$ 且 $\sum|a_k-a_{k+1}|\le a_1$，后项绝对收敛，故 $\sum a_n b_n$ 收敛。</span></p>
+          <p><strong>推论</strong>：</p>
+          <ul class="outline">
+            <li><span class="step-mark">①</span><strong>Abel 判别法</strong>：$\{a_n\}$ 单调有界且 $\sum b_n$ 收敛时，$a_n B_n$ 收敛且 $|(a_k-a_{k+1})B_k|\le M|a_k-a_{k+1}|$（求和裂项有界），故 $\sum a_n b_n$ 收敛；</li>
+            <li><span class="step-mark">②</span><strong>Dirichlet 判别法</strong>：$a_n\downarrow 0$ 且 $\{B_n\}$ 有界时，$a_n B_n\to 0$ 且 $\sum|a_k-a_{k+1}|\le a_1$，后项绝对收敛，故 $\sum a_n b_n$ 收敛。</li>
+          </ul>
         </section>
 
         <ul class="outline">
-          <li><strong>随堂示范</strong>：① 判别 $\sum_{n=1}^{\infty}\dfrac{(-1)^n}{\sqrt[3]{n}}\bigl(1+\frac{1}{n}\bigr)^n$；② 证 $\sum_{k=1}^n \sin kx$ 有界。
+          <li><strong>随堂示范</strong>：
+            <span class="line-break"><span class="step-mark">①</span>判别 $\sum_{n=1}^{\infty}\dfrac{(-1)^n}{\sqrt[3]{n}}\bigl(1+\frac{1}{n}\bigr)^n$；</span>
+            <span class="line-break"><span class="step-mark">②</span>证 $\sum_{k=1}^n \sin kx$ 有界。</span>
             <ul class="outline">
               <li><span class="step-mark">1°</span>将原级数看作收敛级数 $\sum\frac{(-1)^n}{\sqrt[3]{n}}$ 与单调递增有界数列 $\left\{\bigl(1+\frac{1}{n}\bigr)^n\right\}$（极限为 $e$）的乘积，由 <a class="xref" href="#thm-abel-dirichlet">Theorem 1</a>（Abel）知收敛。</li>
-              <li><span class="step-mark">2°</span>对 $x\neq 2k\pi$，由 $\sin kx = \frac{\cos(k-\frac{1}{2})x - \cos(k+\frac{1}{2})x}{2\sin(x/2)}$ 逐项相消得
-                $$\left|\sum_{k=1}^n \sin kx\right| = \left|\frac{\cos\frac{x}{2}-\cos\bigl(n+\frac{1}{2}\bigr)x}{2\sin\frac{x}{2}}\right| \le \frac{1}{\left|\sin\frac{x}{2}\right|},$$
+              <li><span class="step-mark">2°</span>对 $x\neq 2k\pi$，利用积化和差逐项相消：
+                $$\begin{aligned}
+                  \sin kx &amp;= \frac{\cos\!\left(k-\frac{1}{2}\right)x - \cos\!\left(k+\frac{1}{2}\right)x}{2\sin\frac{x}{2}}, \\
+                  \left|\sum_{k=1}^n \sin kx\right| &amp;= \left|\frac{\cos\frac{x}{2}-\cos\!\left(n+\frac{1}{2}\right)x}{2\sin\frac{x}{2}}\right| \le \frac{1}{\left|\sin\frac{x}{2}\right|},
+                \end{aligned}$$
                 部分和一致有界（$x=2k\pi$ 恒为 $0$），配任意 $a_n\downarrow 0$ 均可由 Dirichlet 判别法判敛。</li>
             </ul>
           </li>
@@ -168,14 +177,20 @@
               <li><span class="step-mark">2°</span>$|x| &gt; 1$ 时 $\ln(1+|x|^n)=n\ln|x|+\ln(1+|x|^{-n})\sim n\ln|x|$，通项 $\sim\frac{\ln|x|}{n+1}$ 与调和级数同发散 <span class="step-mark step-mark--arrow">⇒</span> 收敛域 $[-1, 1]$。</li>
             </ul>
           </li>
-          <li><span class="tag tag--eg">例 1</span>（期中）判别 $\sum_{n=1}^{\infty}\dfrac{1}{1+\sqrt{2}+\cdots+\sqrt{n}}$；求使 $\sum_{n=2}^{\infty}\sqrt{n}\bigl(\ln\frac{n+1}{n-1}\bigr)^p$ 收敛的 $p$ 范围。
+          <li><span class="tag tag--eg">例 1</span>（期中）
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>判别 $\sum_{n=1}^{\infty}\dfrac{1}{1+\sqrt{2}+\cdots+\sqrt{n}}$ 的敛散性；</li>
+              <li><span class="step-mark">2°</span>求使 $\sum_{n=2}^{\infty}\sqrt{n}\bigl(\ln\frac{n+1}{n-1}\bigr)^p$ 收敛的 $p$ 范围。</li>
+            </ul>
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
                 <p><span class="step-mark">1°</span>因 $\sqrt{x}$ 单调递增，由积分不等式夹逼部分和：</p>
                 $$\int_0^n \sqrt{x}\,dx &lt; \sum_{k=1}^n \sqrt{k} &lt; \int_1^{n+1}\sqrt{x}\,dx \implies \sum_{k=1}^n\sqrt{k} \sim \frac{2}{3}n^{3/2},$$
                 <p>故通项 $\sim \frac{3}{2n^{3/2}}$（$p=\frac{3}{2} &gt; 1$），原级数收敛。</p>
-                <p><span class="step-mark">2°</span>正项等价替换：$\ln\frac{n+1}{n-1}=\ln\bigl(1+\frac{2}{n-1}\bigr)\sim\frac{2}{n}$，通项 $\sim\frac{2^p}{n^{p-1/2}}$，故 $p-\frac{1}{2} &gt; 1 \iff p &gt; \frac{3}{2}$。</p>
+                <p><span class="step-mark">2°</span>正项等价替换：</p>
+                $$\ln\frac{n+1}{n-1} = \ln\!\left(1+\frac{2}{n-1}\right) \sim \frac{2}{n} \implies \sqrt{n}\left(\ln\frac{n+1}{n-1}\right)^p \sim \frac{2^p}{n^{p-1/2}},$$
+                <p>故收敛充要条件为 $p-\frac{1}{2} &gt; 1 \iff p &gt; \frac{3}{2}$。</p>
               </div>
             </details>
           </li>
@@ -184,7 +199,10 @@
               <summary>解答</summary>
               <div class="answer-body">
                 <p>由极限定义，$\forall\varepsilon &gt; 0$，充分大 $n$ 有 $q-\varepsilon &lt; \frac{\ln u_n}{\ln n} &lt; q+\varepsilon$，即 $n^{q-\varepsilon} &lt; u_n &lt; n^{q+\varepsilon}$。</p>
-                <p>$q &lt; -1$ 时取 $\varepsilon = \frac{-1-q}{2} &gt; 0$，则 $-(q+\varepsilon)=\frac{1-q}{2} &gt; 1$，由 $u_n &lt; \frac{1}{n^{-(q+\varepsilon)}}$ 比较判敛；$q &gt; -1$ 时取 $\varepsilon = \frac{q+1}{2} &gt; 0$，则 $\varepsilon-q=\frac{1-q}{2} &lt; 1$，由 $u_n &gt; \frac{1}{n^{\varepsilon-q}}$ 比较判散。</p>
+                <ul class="outline">
+                  <li>$q &lt; -1$ 时取 $\varepsilon = \frac{-1-q}{2} &gt; 0$，则 $-(q+\varepsilon)=\frac{1-q}{2} &gt; 1$，由 $u_n &lt; \frac{1}{n^{-(q+\varepsilon)}}$ 比较判敛；</li>
+                  <li>$q &gt; -1$ 时取 $\varepsilon = \frac{q+1}{2} &gt; 0$，则 $\varepsilon-q=\frac{1-q}{2} &lt; 1$，由 $u_n &gt; \frac{1}{n^{\varepsilon-q}}$ 比较判散。</li>
+                </ul>
               </div>
             </details>
           </li>
@@ -192,18 +210,26 @@
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
-                <p>记 $u_n = \frac{(-1)^n}{n^p-(-1)^n} = \frac{(-1)^n}{n^p}\cdot\frac{1}{1-(-1)^n/n^p} = \frac{(-1)^n}{n^p}+\frac{1}{n^{2p}}+O(n^{-3p})$，做二阶泰勒展开：</p>
-                $$\ln(1+u_n) = u_n - \frac{1}{2}u_n^2 + O(u_n^3) = \frac{(-1)^n}{n^p} + \frac{1}{2n^{2p}} + O\!\left(\frac{1}{n^{3p}}\right).$$
+                <p>记 $u_n = \frac{(-1)^n}{n^p-(-1)^n}$，先展开 $u_n$ 再对 $\ln(1+u_n)$ 做二阶泰勒展开：</p>
+                $$\begin{aligned}
+                  u_n &amp;= \frac{(-1)^n}{n^p}\cdot\frac{1}{1-(-1)^n/n^p} = \frac{(-1)^n}{n^p} + \frac{1}{n^{2p}} + O\!\left(\frac{1}{n^{3p}}\right), \\
+                  \ln(1+u_n) &amp;= u_n - \frac{1}{2}u_n^2 + O(u_n^3) = \frac{(-1)^n}{n^p} + \frac{1}{2n^{2p}} + O\!\left(\frac{1}{n^{3p}}\right).
+                \end{aligned}$$
                 <p>首项由 Leibniz 恒收敛，余项 $\sim\frac{1}{2n^{2p}} &gt; 0$ 为正项，故 $\frac{1}{2} &lt; p &lt; 1$ 时收敛，$0 &lt; p \le \frac{1}{2}$ 时发散。</p>
               </div>
             </details>
           </li>
-          <li><span class="tag tag--eg">例 4</span>（期中）① $\{a_n\}$ 递增有界，判别 $\sum(a_{n+1}^2-a_n^2)$ 与 $\sum\frac{a_n}{n}$；② $a_n=\int_{(n-1)\pi}^{n\pi} e^{-x}\sin x\,dx$，证 $\sum a_n$ 收敛并求和。
+          <li><span class="tag tag--eg">例 4</span>（期中）
+            <ul class="outline">
+              <li><span class="step-mark">①</span>$\{a_n\}$ 递增有界，判别 $\sum(a_{n+1}^2-a_n^2)$ 与 $\sum\frac{a_n}{n}$ 的敛散性；</li>
+              <li><span class="step-mark">②</span>$a_n=\int_{(n-1)\pi}^{n\pi} e^{-x}\sin x\,dx$，证 $\sum a_n$ 收敛并求和。</li>
+            </ul>
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
                 <p><span class="step-mark">①</span>由单调有界准则 $\lim a_n = A$ 存在，部分和裂项得 $S_n = a_{n+1}^2 - a_1^2 \to A^2-a_1^2$，收敛；取反例 $a_n = \frac{n}{n+1}$ 得 $\sum\frac{1}{n+1}$ 发散。</p>
-                <p><span class="step-mark">②</span>作换元 $x = (n-1)\pi + t$ 得 $a_n = (-1)^{n-1} e^{-(n-1)\pi}\int_0^\pi e^{-t}\sin t\,dt$（交错等比，收敛）；部分和为积分拼接，故 $\sum_{n=1}^{\infty} a_n = \int_0^{+\infty} e^{-x}\sin x\,dx = \left[-\frac{e^{-x}(\sin x+\cos x)}{2}\right]_0^{+\infty} = \frac{1}{2}$。</p>
+                <p><span class="step-mark">②</span>作换元 $x = (n-1)\pi + t$ 得 $a_n = (-1)^{n-1} e^{-(n-1)\pi}\int_0^\pi e^{-t}\sin t\,dt$（交错等比，收敛）；部分和为积分拼接，故</p>
+                $$\sum_{n=1}^{\infty} a_n = \int_0^{+\infty} e^{-x}\sin x\,dx = \left[-\frac{e^{-x}(\sin x+\cos x)}{2}\right]_0^{+\infty} = \frac{1}{2}.$$
               </div>
             </details>
           </li>
@@ -216,8 +242,13 @@
 
         <h2 id="sec-2-1">2.1 幂级数收敛域与逐项微积分</h2>
         <ul class="outline">
-          <li><strong>Abel 定理</strong>：$\sum_{n=0}^{\infty} a_n x^n$ 在 $x_0\neq 0$ 收敛 $\Rightarrow |x| &lt; |x_0|$ 绝对收敛；在 $x_1$ 发散 $\Rightarrow |x| &gt; |x_1|$ 发散，故收敛域必关于原点对称。</li>
-          <li><strong>收敛半径</strong>：若 $\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|=l$ 或 $\lim_{n\to\infty}\sqrt[n]{|a_n|}=l$，则
+          <li><strong>Abel 定理</strong>（收敛域必关于原点对称）：
+            <ul class="outline">
+              <li>$\sum_{n=0}^{\infty} a_n x^n$ 在 $x_0\neq 0$ 收敛 $\implies |x| &lt; |x_0|$ 绝对收敛；</li>
+              <li>在 $x_1$ 发散 $\implies |x| &gt; |x_1|$ 发散。</li>
+            </ul>
+          </li>
+          <li><strong>收敛半径</strong>：若存在极限 $l = \lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|$ 或 $l = \lim_{n\to\infty}\sqrt[n]{|a_n|}$，则
             $$R = \begin{cases} 1/l, &amp; 0 &lt; l &lt; +\infty \\ +\infty, &amp; l = 0 \\ 0, &amp; l = +\infty \end{cases}$$
             <span class="sidenote-wrap">
               <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">!</button>
@@ -283,15 +314,32 @@
         </div>
 
         <ul class="outline">
-          <li><strong>随堂示范</strong>：① 展开 $g(x)=\arctan x$；② 将 $f(x)=\dfrac{x^2}{(1-x)^2}$ 关于 $(x-3)$ 展开。
+          <li><strong>随堂示范</strong>：
+            <span class="line-break"><span class="step-mark">①</span>展开 $g(x)=\arctan x$；</span>
+            <span class="line-break"><span class="step-mark">②</span>将 $f(x)=\dfrac{x^2}{(1-x)^2}$ 关于 $(x-3)$ 展开。</span>
             <ul class="outline">
-              <li><span class="step-mark">1°</span>对 $\arctan x$ 先求导得 $g'(x)=\frac{1}{1+x^2}=\sum_{n=0}^{\infty}(-1)^n x^{2n}$（$|x| &lt; 1$），从 $0$ 到 $x$ 逐项积分得 $\arctan x = \sum_{n=0}^{\infty}(-1)^n\frac{x^{2n+1}}{2n+1}$（$|x|\le 1$，端点由 Leibniz 判敛）。</li>
-              <li><span class="step-mark">2°</span>令 $t=x-3$，先裂项降次得 $\frac{x^2}{(1-x)^2} = \frac{(1-(1-x))^2}{(1-x)^2} = 1 - \frac{2}{1-x} + \frac{1}{(1-x)^2}$。</li>
-              <li><span class="step-mark">3°</span>提公因式 $-2$ 配出等比级数：$\frac{1}{1-x}=\frac{1}{-2-t}=-\frac{1}{2}\cdot\frac{1}{1+t/2}=\sum_{n=0}^{\infty}\frac{(-1)^{n+1}}{2^{n+1}}t^n$（$|t| &lt; 2$）；逐项求导得 $\frac{1}{(1-x)^2}=\sum_{n=0}^{\infty}\frac{(-1)^n(n+1)}{2^{n+2}}t^n$。</li>
-              <li><span class="step-mark">4°</span>合并同类项得 $f(x) = 1 + \sum_{n=0}^{\infty}\dfrac{(-1)^n(n+5)}{2^{n+2}}(x-3)^n$，收敛区间 $1 &lt; x &lt; 5$。</li>
+              <li><span class="step-mark">1°</span>对 $\arctan x$ 先求导再从 $0$ 到 $x$ 逐项积分（端点由 Leibniz 判敛）：
+                $$g'(x) = \frac{1}{1+x^2} = \sum_{n=0}^{\infty}(-1)^n x^{2n}\ (|x| &lt; 1) \implies \arctan x = \sum_{n=0}^{\infty}(-1)^n\frac{x^{2n+1}}{2n+1}\ (|x|\le 1).$$
+              </li>
+              <li><span class="step-mark">2°</span>令 $t=x-3$，先裂项降次：
+                $$\frac{x^2}{(1-x)^2} = \frac{(1-(1-x))^2}{(1-x)^2} = 1 - \frac{2}{1-x} + \frac{1}{(1-x)^2}.$$
+              </li>
+              <li><span class="step-mark">3°</span>提公因式 $-2$ 配出等比级数（$|t| &lt; 2$）并逐项求导：
+                $$\begin{aligned}
+                  \frac{1}{1-x} &amp;= \frac{1}{-2-t} = -\frac{1}{2}\cdot\frac{1}{1+t/2} = \sum_{n=0}^{\infty}\frac{(-1)^{n+1}}{2^{n+1}}t^n, \\
+                  \frac{1}{(1-x)^2} &amp;= \sum_{n=0}^{\infty}\frac{(-1)^n(n+1)}{2^{n+2}}t^n.
+                \end{aligned}$$
+              </li>
+              <li><span class="step-mark">4°</span>合并同类项，收敛区间 $1 &lt; x &lt; 5$：
+                $$f(x) = 1 + \sum_{n=0}^{\infty}\frac{(-1)^n(n+5)}{2^{n+2}}(x-3)^n.$$
+              </li>
             </ul>
           </li>
-          <li><span class="tag tag--eg">例 5</span>（期中）① 求 $\sum_{n=1}^{\infty}(-1)^n\frac{2^n}{\sqrt{n}}\bigl(x-\frac{1}{2}\bigr)^n$ 收敛域；② $\sum a_n x^n$ 在 $x=-1$ 条件收敛，求 $\sum a_n(n+1)x^n$ 收敛半径。
+          <li><span class="tag tag--eg">例 5</span>（期中）
+            <ul class="outline">
+              <li><span class="step-mark">①</span>求 $\sum_{n=1}^{\infty}(-1)^n\frac{2^n}{\sqrt{n}}\bigl(x-\frac{1}{2}\bigr)^n$ 的收敛域；</li>
+              <li><span class="step-mark">②</span>$\sum a_n x^n$ 在 $x=-1$ 条件收敛，求 $\sum a_n(n+1)x^n$ 的收敛半径。</li>
+            </ul>
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
@@ -300,27 +348,44 @@
               </div>
             </details>
           </li>
-          <li><span class="tag tag--eg">例 6</span>（期中展开与高阶导）① 展开 $\frac{1}{1-x-2x^2}$；② 将 $\frac{x-1}{3+2x-x^2}$ 按 $(x-1)$ 展开并求 $f^{(m)}(1)$；③ 展开 $\arcsin x$ 并求 $f^{(99)}(0)$。
+          <li><span class="tag tag--eg">例 6</span>（期中展开与高阶导）
+            <ul class="outline">
+              <li><span class="step-mark">①</span>展开 $\dfrac{1}{1-x-2x^2}$；</li>
+              <li><span class="step-mark">②</span>将 $\dfrac{x-1}{3+2x-x^2}$ 按 $(x-1)$ 展开并求 $f^{(m)}(1)$；</li>
+              <li><span class="step-mark">③</span>展开 $\arcsin x$ 并求 $f^{(99)}(0)$。</li>
+            </ul>
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
-                <p><span class="step-mark">①</span>部分分式拆分：$\frac{1}{(1+x)(1-2x)}=\frac{1}{3}\bigl(\frac{1}{1+x}+\frac{2}{1-2x}\bigr)=\frac{1}{3}\sum_{n=0}^{\infty}[(-1)^n+2^{n+1}]x^n$，取交集得收敛区间 $\bigl(-\frac{1}{2},\frac{1}{2}\bigr)$。</p>
-                <p><span class="step-mark">②</span>令 $t=x-1$，$\frac{t}{4-t^2}=\sum_{n=0}^{\infty}\frac{(x-1)^{2n+1}}{4^{n+1}}$（$-1 &lt; x &lt; 3$）；对比泰勒系数 $\frac{f^{(m)}(1)}{m!}$：$m$ 偶时 $f^{(m)}(1)=0$，$m$ 奇时 $f^{(m)}(1)=\frac{m!}{2^{m+1}}$。</p>
-                <p><span class="step-mark">③</span>用二项级数展开 $(1-x^2)^{-1/2}=1+\sum_{n=1}^{\infty}\frac{(2n-1)!!}{2^n n!}x^{2n}$，从 $0$ 逐项积分得</p>
+                <p><span class="step-mark">①</span>部分分式拆分并取收敛区间交集 $\bigl(-\frac{1}{2},\frac{1}{2}\bigr)$：</p>
+                $$\frac{1}{(1+x)(1-2x)} = \frac{1}{3}\left(\frac{1}{1+x}+\frac{2}{1-2x}\right) = \frac{1}{3}\sum_{n=0}^{\infty}\bigl[(-1)^n+2^{n+1}\bigr]x^n.$$
+                <p><span class="step-mark">②</span>令 $t=x-1$，得 $\frac{t}{4-t^2}=\sum_{n=0}^{\infty}\frac{(x-1)^{2n+1}}{4^{n+1}}$（$-1 &lt; x &lt; 3$）；对比泰勒系数 $\frac{f^{(m)}(1)}{m!}$：$m$ 偶时 $f^{(m)}(1)=0$，$m$ 奇时 $f^{(m)}(1)=\frac{m!}{2^{m+1}}$。</p>
+                <p><span class="step-mark">③</span>用二项级数展开 $(1-x^2)^{-1/2}=1+\sum_{n=1}^{\infty}\frac{(2n-1)!!}{2^n n!}x^{2n}$，从 $0$ 逐项积分得：</p>
                 $$\arcsin x = x + \sum_{n=1}^{\infty}\frac{(2n-1)!!}{2^n n!(2n+1)}x^{2n+1}\quad (|x|\le 1).$$
-                <p>令 $2n+1=99$，由系数唯一性得 $f^{(99)}(0)=99!\cdot\frac{97!!}{98!!\cdot 99}=\frac{98!\cdot 97!!}{98!!}=(97!!)^2$。</p>
+                <p>令 $2n+1=99$，由系数唯一性得：</p>
+                $$f^{(99)}(0) = 99!\cdot\frac{97!!}{98!!\cdot 99} = \frac{98!\cdot 97!!}{98!!} = (97!!)^2.$$
               </div>
             </details>
           </li>
-          <li><span class="tag tag--eg">例 7</span>（期中和函数）求收敛域与和函数：① $\sum_{n=1}^{\infty}\bigl(1-\frac{1}{2n+1}\bigr)x^{2n}$；② $\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{2n+1}}{n(2n-1)}$；③ $\sum_{n=1}^{\infty} n^2 x^{n-1}$、$\sum_{n=1}^{\infty}\frac{n^2}{n+1}x^n$ 与 $\sum_{n=1}^{\infty}\frac{n}{2^n}$。
+          <li><span class="tag tag--eg">例 7</span>（期中和函数）求下列幂级数的收敛域与和函数：
+            <ul class="outline">
+              <li><span class="step-mark">①</span>$\sum_{n=1}^{\infty}\bigl(1-\frac{1}{2n+1}\bigr)x^{2n}$；</li>
+              <li><span class="step-mark">②</span>$\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}x^{2n+1}}{n(2n-1)}$；</li>
+              <li><span class="step-mark">③</span>$\sum_{n=1}^{\infty} n^2 x^{n-1}$、$\sum_{n=1}^{\infty}\dfrac{n^2}{n+1}x^n$ 与 $\sum_{n=1}^{\infty}\dfrac{n}{2^n}$。</li>
+            </ul>
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
-                <p><span class="step-mark">①</span>收敛域 $(-1,1)$。拆成两项，对第二项凑 $x^{2n+1}$ 后先导后积，$x\neq 0$ 时</p>
+                <p><span class="step-mark">①</span>收敛域 $(-1,1)$。拆成两项，对第二项凑 $x^{2n+1}$ 后先导后积，$x\neq 0$ 时：</p>
                 $$\sum_{n=1}^{\infty}\frac{x^{2n}}{2n+1}=\frac{1}{x}\int_0^x\left(\frac{1}{1-t^2}-1\right)dt=\frac{1}{2x}\ln\frac{1+x}{1-x}-1,$$
                 <p>合得 $S(x)=\frac{1}{1-x^2}-\frac{1}{2x}\ln\frac{1+x}{1-x}$（补充 $S(0)=0$）。</p>
                 <p><span class="step-mark">②</span>端点 $x=\pm 1$ 绝对收敛，收敛域 $[-1,1]$；部分分式拆 $\frac{1}{n(2n-1)}=-\frac{1}{n}+\frac{2}{2n-1}$，分别套 $\ln(1+x^2)$ 与 $\arctan x$ 得 $S(x)=-x\ln(1+x^2)+2x^2\arctan x$。</p>
-                <p><span class="step-mark">③</span>由 $\sum x^n=\frac{x}{1-x}$ 求导得 $\sum n x^{n-1}=\frac{1}{(1-x)^2}$：乘 $x$ 代 $x=\frac{1}{2}$ 得 $\sum\frac{n}{2^n}=2$；对 $\frac{x}{(1-x)^2}$ 再求导得 $\sum n^2 x^{n-1}=\frac{1+x}{(1-x)^3}$；拆 $\frac{n^2}{n+1}=n-1+\frac{1}{n+1}$ 得 $S(x)=\frac{x^2}{(1-x)^2}-\frac{\ln(1-x)}{x}-1$（$x\in(-1,1),\ S(0)=0$）。</p>
+                <p><span class="step-mark">③</span>由 $\sum_{n=1}^{\infty} x^n=\frac{x}{1-x}$ 逐次求导：</p>
+                <ul class="outline">
+                  <li>求导得 $\sum_{n=1}^{\infty} n x^{n-1}=\frac{1}{(1-x)^2}$，乘 $x$ 代 $x=\frac{1}{2}$ 得 $\sum_{n=1}^{\infty}\frac{n}{2^n}=2$；</li>
+                  <li>对 $\frac{x}{(1-x)^2}$ 再求导得 $\sum_{n=1}^{\infty} n^2 x^{n-1}=\frac{1+x}{(1-x)^3}$；</li>
+                  <li>拆 $\frac{n^2}{n+1}=n-1+\frac{1}{n+1}$ 得 $S(x)=\frac{x^2}{(1-x)^2}-\frac{\ln(1-x)}{x}-1$（$x\in(-1,1),\ S(0)=0$）。</li>
+                </ul>
               </div>
             </details>
           </li>
@@ -361,13 +426,21 @@
               <li><strong>奇延拓（正弦级数）</strong>：补 $f(-x)=-f(x)$ 再周期延拓，恒有 $a_n=0$，$b_n=\dfrac{2}{l}\int_0^l f(x)\sin\frac{n\pi x}{l}\,dx$；代入边界求数项和前须核对延拓后该点是否连续。</li>
             </ul>
           </li>
-          <li><span class="tag tag--eg">例 9</span>（期中）① $f(x)=x-1$（$[0,2]$）偶延拓为 $T=4$ 余弦级数，求 $\sum\frac{1}{(2k-1)^2}$；② $2\pi$ 周期函数 $f(x)=\frac{1}{4}x(2\pi-x)$（$[0,2\pi]$）展开求 $\sum\frac{1}{n^2}$；③ $2\pi$ 周期奇函数 $f(x)=x$（$0 &lt; x\le\frac{\pi}{2}$）、$0$（$\frac{\pi}{2} &lt; x\le\pi$），求 $S(-\frac{9\pi}{2})$。
+          <li><span class="tag tag--eg">例 9</span>（期中）
+            <ul class="outline">
+              <li><span class="step-mark">①</span>$f(x)=x-1$（$[0,2]$）偶延拓为 $T=4$ 余弦级数，求 $\sum\frac{1}{(2k-1)^2}$；</li>
+              <li><span class="step-mark">②</span>$2\pi$ 周期函数 $f(x)=\frac{1}{4}x(2\pi-x)$（$[0,2\pi]$）展开求 $\sum\frac{1}{n^2}$；</li>
+              <li><span class="step-mark">③</span>$2\pi$ 周期奇函数 $f(x)=x$（$0 &lt; x\le\frac{\pi}{2}$）、$0$（$\frac{\pi}{2} &lt; x\le\pi$），求 $S\!\left(-\frac{9\pi}{2}\right)$。</li>
+            </ul>
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
-                <p><span class="step-mark">①</span>$l=2$，偶延拓为 $|x|-1$（$x=0$ 连续）。$a_0=0$，分部积分得 $a_n=\int_0^2(x-1)\cos\frac{n\pi x}{2}\,dx=\frac{4}{n^2\pi^2}[(-1)^n-1]$，故 $n=2k-1$ 时 $a_{2k-1}=-\frac{8}{(2k-1)^2\pi^2}$；令 $x=0$（$f(0)=-1$）得 $\sum_{k=1}^{\infty}\frac{1}{(2k-1)^2}=\frac{\pi^2}{8}$。</p>
+                <p><span class="step-mark">①</span>$l=2$，偶延拓为 $|x|-1$（$x=0$ 连续）。$a_0=0$，分部积分得：</p>
+                $$a_n = \int_0^2(x-1)\cos\frac{n\pi x}{2}\,dx = \frac{4}{n^2\pi^2}\bigl[(-1)^n-1\bigr],$$
+                <p>故 $n=2k-1$ 时 $a_{2k-1}=-\frac{8}{(2k-1)^2\pi^2}$；令 $x=0$（$f(0)=-1$）得 $\sum_{k=1}^{\infty}\frac{1}{(2k-1)^2}=\frac{\pi^2}{8}$。</p>
                 <p><span class="step-mark">②</span>由对称轴 $x=\pi$ 知为偶函数，$b_n=0$，$a_0=\frac{\pi^2}{3}$，$a_n=-\frac{1}{n^2}$，得 $f(x)=\frac{\pi^2}{6}-\sum_{n=1}^{\infty}\frac{\cos nx}{n^2}$，令 $x=0$ 得 $\sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}$。</p>
-                <p><span class="step-mark">③</span>由周期性与奇函数定义，$S(-\frac{9\pi}{2})=S(-\frac{\pi}{2})=\frac{f(-\pi/2-0)+f(-\pi/2+0)}{2}=\frac{0+(-\pi/2)}{2}=-\frac{\pi}{4}$。</p>
+                <p><span class="step-mark">③</span>由周期性与奇函数定义：</p>
+                $$S\!\left(-\frac{9\pi}{2}\right) = S\!\left(-\frac{\pi}{2}\right) = \frac{f(-\pi/2-0)+f(-\pi/2+0)}{2} = \frac{0+(-\pi/2)}{2} = -\frac{\pi}{4}.$$
               </div>
             </details>
           </li>
@@ -452,21 +525,35 @@
         </div>
 
         <ul class="outline">
-          <li><span class="tag tag--eg">例 10</span>（期中向量与直线）① $E,F$ 为平行四边形 $BC,CD$ 中点，用 $\overrightarrow{AE},\overrightarrow{AF}$ 表 $S_{ABCD}$；四点共面与 $\triangle P_1P_2P_3$ 面积；② 求 $L_1:\frac{x+2}{1}=\frac{y-3}{-1}=\frac{z+1}{1}$ 与 $L_2:\frac{x+4}{2}=\frac{y}{1}=\frac{z-4}{3}$ 公垂线。
+          <li><span class="tag tag--eg">例 10</span>（期中向量与直线）
+            <ul class="outline">
+              <li><span class="step-mark">①</span>$E,F$ 为平行四边形 $BC,CD$ 中点，用 $\overrightarrow{AE},\overrightarrow{AF}$ 表 $S_{ABCD}$；并写四点共面与 $\triangle P_1P_2P_3$ 面积公式；</li>
+              <li><span class="step-mark">②</span>求 $L_1:\frac{x+2}{1}=\frac{y-3}{-1}=\frac{z+1}{1}$ 与 $L_2:\frac{x+4}{2}=\frac{y}{1}=\frac{z-4}{3}$ 的公垂线。</li>
+            </ul>
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
-                <p><span class="step-mark">①</span>$\overrightarrow{AE}=\overrightarrow{AB}+\frac{1}{2}\overrightarrow{AD}$，$\overrightarrow{AF}=\frac{1}{2}\overrightarrow{AB}+\overrightarrow{AD}$，展开叉积得 $\overrightarrow{AE}\times\overrightarrow{AF}=\frac{3}{4}\overrightarrow{AB}\times\overrightarrow{AD}$，故 $S_{ABCD}=\frac{4}{3}|\overrightarrow{AE}\times\overrightarrow{AF}|$；四点共面令同顶点混合积 $[\overrightarrow{P_1P_2},\overrightarrow{P_1P_3},\overrightarrow{P_1P_4}]=0$，三角形面积 $\frac{1}{2}|\overrightarrow{P_1P_2}\times\overrightarrow{P_1P_3}|$。</p>
-                <p><span class="step-mark">②</span>公垂线方向 $\vec{s}_3=\vec{s}_1\times\vec{s}_2=(-4,-1,3)$；设垂足 $M_1(-2+t,3-t,-1+t), M_2(-4+2u,u,4+3u)$，令 $\overrightarrow{M_1M_2}=(-2+2u-t,\ -3+u+t,\ 5+3u-t)=k\vec{s}_3$，解得 $k=1, u=0, t=2 \Rightarrow M_1(0,1,1)$，公垂线 $\frac{x}{-4}=\frac{y-1}{-1}=\frac{z-1}{3}$。</p>
+                <p><span class="step-mark">①</span>$\overrightarrow{AE}=\overrightarrow{AB}+\frac{1}{2}\overrightarrow{AD}$，$\overrightarrow{AF}=\frac{1}{2}\overrightarrow{AB}+\overrightarrow{AD}$，展开叉积得：</p>
+                $$\overrightarrow{AE}\times\overrightarrow{AF} = \frac{3}{4}\overrightarrow{AB}\times\overrightarrow{AD} \implies S_{ABCD} = \frac{4}{3}|\overrightarrow{AE}\times\overrightarrow{AF}|.$$
+                <p>四点共面令同顶点混合积 $[\overrightarrow{P_1P_2},\overrightarrow{P_1P_3},\overrightarrow{P_1P_4}]=0$，三角形面积 $\frac{1}{2}|\overrightarrow{P_1P_2}\times\overrightarrow{P_1P_3}|$。</p>
+                <p><span class="step-mark">②</span>公垂线方向 $\vec{s}_3=\vec{s}_1\times\vec{s}_2=(-4,-1,3)$；设垂足 $M_1(-2+t,3-t,-1+t),\ M_2(-4+2u,u,4+3u)$，令：</p>
+                $$\overrightarrow{M_1M_2} = (-2+2u-t,\ -3+u+t,\ 5+3u-t) = k\vec{s}_3,$$
+                <p>解得 $k=1,\ u=0,\ t=2 \Rightarrow M_1(0,1,1)$，公垂线为 $\dfrac{x}{-4}=\dfrac{y-1}{-1}=\dfrac{z-1}{3}$。</p>
               </div>
             </details>
           </li>
-          <li><span class="tag tag--eg">例 11</span>（期中投影与曲面）① 求 $l:\frac{x-1}{1}=\frac{y}{1}=\frac{z-1}{-1}$ 在 $\pi:x-y+2z-1=0$ 上投影，及过 $A(-1,0,4)$ 平行 $3x-4y+z=0$ 且与 $\frac{x+1}{1}=\frac{y-3}{1}=\frac{z}{2}$ 相交的直线；② 求与 $(1,1,1)$ 夹角 $\frac{\pi}{3}$ 的锥面，及 $\{x+y+z=0,\ y-z-1=0\}$ 绕 $Oz$ 旋转曲面。
+          <li><span class="tag tag--eg">例 11</span>（期中投影与曲面）
+            <ul class="outline">
+              <li><span class="step-mark">①</span>求 $l:\frac{x-1}{1}=\frac{y}{1}=\frac{z-1}{-1}$ 在 $\pi:x-y+2z-1=0$ 上投影，及过 $A(-1,0,4)$ 平行 $3x-4y+z=0$ 且与 $\frac{x+1}{1}=\frac{y-3}{1}=\frac{z}{2}$ 相交的直线；</li>
+              <li><span class="step-mark">②</span>求与 $(1,1,1)$ 夹角 $\frac{\pi}{3}$ 的锥面，及 $\{x+y+z=0,\ y-z-1=0\}$ 绕 $Oz$ 旋转曲面。</li>
+            </ul>
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
                 <p><span class="step-mark">①</span>投影平面法向量 $\vec{m}=\vec{s}\times\vec{n}=(1,-3,-2)$，过点 $(1,0,1)$ 得 $x-3y-2z+1=0$，与 $\pi$ 联立即为投影直线 $l_0$；第二问过 $A$ 作平行平面 $3(x+1)-4y+(z-4)=0$ 交定直线于 $B$，连线 $AB$ 即得（方向亦平行 $\vec{n}\times(\vec{s}\times\overrightarrow{AM_2})$）。</p>
-                <p><span class="step-mark">②</span>锥面：$\frac{(x+y+z)^2}{3(x^2+y^2+z^2)}=\cos^2\frac{\pi}{3}=\frac{1}{4}$；旋转曲面：解出 $y=z+1,\ x=-2z-1$，绕 $z$ 轴得 $x^2+y^2=(-2z-1)^2+(z+1)^2=5z^2+6z+2$。</p>
+                <p><span class="step-mark">②</span>锥面与旋转曲面方程分别为：</p>
+                $$\frac{(x+y+z)^2}{3(x^2+y^2+z^2)} = \cos^2\frac{\pi}{3} = \frac{1}{4},$$
+                $$y = z+1,\ x = -2z-1 \implies x^2+y^2 = (-2z-1)^2+(z+1)^2 = 5z^2+6z+2.$$
               </div>
             </details>
           </li>
@@ -510,30 +597,76 @@
           <li><strong>曲线与曲面切法</strong>：曲线 $(x(t),y(t),z(t))$ 切向量 $\vec{T}=(\dot{x},\dot{y},\dot{z})$（显式取 $(1,y',z')$），切线 $\frac{x-x_0}{\dot{x}}=\frac{y-y_0}{\dot{y}}=\frac{z-z_0}{\dot{z}}$，法平面 $\vec{T}\cdot(\vec{r}-\vec{r}_0)=0$；曲面 $F(x,y,z)=0$ 法向量 $\vec{n}=(F'_x,F'_y,F'_z)$，切平面 $\vec{n}\cdot(\vec{r}-\vec{r}_0)=0$。</li>
           <li><strong>无条件极值</strong>：驻点（$f'_x=f'_y=0$）处记 $A=f''_{xx},\ B=f''_{xy},\ C=f''_{yy}$：<span class="hl">$AC-B^2 &gt; 0$</span> 时 $A &gt; 0$ 极小、$A &lt; 0$ 极大；$AC-B^2 &lt; 0$ 为鞍点；$AC-B^2=0$ 判别法失效。</li>
           <li><strong>最值与 Lagrange 乘数法</strong>：有界闭域最值须比较内部驻点、不可导点与边界。约束 $\varphi(x,y)=0$ 下取极值时，目标等值线 $g(x,y)=c$ 必与约束曲线相切，即两梯度共线 $\nabla g+\lambda\nabla\varphi=0$；由此构造 $L(x,y,\lambda)=g+\lambda\varphi$，解 $L'_x=L'_y=L'_\lambda=0$。</li>
-          <li><span class="tag tag--eg">例 12</span>（期中极限与可微）① 求 $\lim_{(0,0)} x^2 y\ln(x^2+y^2)$ 与 $\lim_{(0,0)}(x^2+y^2)^{xy}$；② 判原点可微性：$f_1=\frac{x+y}{x^2+y^2}\sin(x^2+y^2)$（$f_1(0,0)=0$）、$f_2=\sqrt{|xy|}\sin\ln(x^2+y^2)$ 与 $\sqrt{|xy|}$、$f_3=|x-y|\varphi(x,y)$（$\varphi$ 连续）。
+          <li><span class="tag tag--eg">例 12</span>（期中极限与可微）
+            <ul class="outline">
+              <li><span class="step-mark">①</span>求 $\lim_{(0,0)} x^2 y\ln(x^2+y^2)$ 与 $\lim_{(0,0)}(x^2+y^2)^{xy}$；</li>
+              <li><span class="step-mark">②</span>判原点可微性：$f_1=\frac{x+y}{x^2+y^2}\sin(x^2+y^2)$（$f_1(0,0)=0$）、$f_2=\sqrt{|xy|}\sin\ln(x^2+y^2)$ 与 $\sqrt{|xy|}$、$f_3=|x-y|\varphi(x,y)$（$\varphi$ 连续）。</li>
+            </ul>
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
-                <p><span class="step-mark">①</span>极坐标下 $x^2 y\ln(x^2+y^2)=2\cos^2\theta\sin\theta\cdot r^3\ln r\to 0$（三角因子有界）；$(x^2+y^2)^{xy}=e^{2\sin\theta\cos\theta\cdot r^2\ln r}\to 1$。</p>
-                <p><span class="step-mark">②</span>$f_1$：$f'_{1x}=f'_{1y}=1$，加绝对值夹逼 $\left|\frac{\Delta f_1-\Delta x-\Delta y}{r}\right|=\left|\frac{(\Delta x+\Delta y)(\sin r^2-r^2)}{r^3}\right|\le\frac{2(r^2-\sin r^2)}{r^2}\to 0$，可微；$f_2$ 组偏导均为 $0$，沿路径 $y=x$ 余项比分别为 $\frac{\sin\ln(2x^2)}{\sqrt{2}}$（振荡）与 $\frac{1}{2}\neq 0$，均不可微；$f_3$：由单侧极限知偏导存在及可微的充要条件均为 $\varphi(0,0)=0$。</p>
+                <p><span class="step-mark">①</span>极坐标下（三角因子有界）：</p>
+                $$\begin{aligned}
+                  x^2 y\ln(x^2+y^2) &amp;= 2\cos^2\theta\sin\theta\cdot r^3\ln r \to 0, \\
+                  (x^2+y^2)^{xy} &amp;= e^{2\sin\theta\cos\theta\cdot r^2\ln r} \to 1.
+                \end{aligned}$$
+                <p><span class="step-mark">②</span>逐一检验原点可微性：</p>
+                <ul class="outline">
+                  <li>$f_1$：$f'_{1x}=f'_{1y}=1$，加绝对值夹逼得可微：
+                    $$\left|\frac{\Delta f_1-\Delta x-\Delta y}{r}\right| = \left|\frac{(\Delta x+\Delta y)(\sin r^2-r^2)}{r^3}\right| \le \frac{2(r^2-\sin r^2)}{r^2} \to 0;$$
+                  </li>
+                  <li>$f_2$ 组：偏导均为 $0$，沿路径 $y=x$ 余项比分别为 $\frac{\sin\ln(2x^2)}{\sqrt{2}}$（振荡）与 $\frac{1}{2}\neq 0$，均不可微；</li>
+                  <li>$f_3$：由单侧极限知偏导存在及可微的充要条件均为 $\varphi(0,0)=0$。</li>
+                </ul>
               </div>
             </details>
           </li>
-          <li><span class="tag tag--eg">例 13</span>（期中全微分与算子）① $u=x\arctan\frac{y}{z}$，求 $\left.du\right|_{(1,\sqrt{3},3)}$；② $u=f(r)$（$r=\sqrt{x^2+y^2+z^2}$），求 $\Delta u$。
+          <li><span class="tag tag--eg">例 13</span>（期中全微分与算子）
+            <ul class="outline">
+              <li><span class="step-mark">①</span>$u=x\arctan\frac{y}{z}$，求 $\left.du\right|_{(1,\sqrt{3},3)}$；</li>
+              <li><span class="step-mark">②</span>$u=f(r)$（$r=\sqrt{x^2+y^2+z^2}$），求 $\Delta u$。</li>
+            </ul>
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
                 <p><span class="step-mark">①</span>在 $(1,\sqrt{3},3)$ 处算得 $u_x=\frac{\pi}{6},\ u_y=\frac{1}{4},\ u_z=-\frac{\sqrt{3}}{12}$，故 $du=\frac{\pi}{6}dx+\frac{1}{4}dy-\frac{\sqrt{3}}{12}dz$。</p>
-                <p><span class="step-mark">②</span>由 $\frac{\partial r}{\partial x}=\frac{x}{r}$ 得 $u_x=\frac{x}{r}f'$，再求导得 $u_{xx}=\frac{r^2-x^2}{r^3}f'+\frac{x^2}{r^2}f''$，三坐标轮换相加得 $\Delta u=f''(r)+\dfrac{2}{r}f'(r)$。</p>
+                <p><span class="step-mark">②</span>由 $\frac{\partial r}{\partial x}=\frac{x}{r}$ 求偏导并三坐标轮换相加：</p>
+                $$\begin{aligned}
+                  u_x &amp;= \frac{x}{r}f'(r), \qquad u_{xx} = \frac{r^2-x^2}{r^3}f'(r) + \frac{x^2}{r^2}f''(r), \\
+                  \Delta u &amp;= u_{xx} + u_{yy} + u_{zz} = f''(r) + \frac{2}{r}f'(r).
+                \end{aligned}$$
               </div>
             </details>
           </li>
-          <li><span class="tag tag--eg">例 14</span>（期中复合偏导与换元）① $z=x^2 f\bigl(xy,\frac{y}{x}\bigr)$ 求 $z_x,z_{yy},z_{xy}$；$\left.df\right|_{(1,1)}=3du+4dv$ 求 $y=f(\cos x,1+x^2)$ 的 $y''(0)$；$z=yf(xy,x-y)+g(x+y)$ 求 $z_{xy}$；② 求 $a$ 使 $\xi=x+ay,\ \eta=x-y$ 化 $u_{xx}+4u_{xy}+3u_{yy}=0$ 为 $u_{\xi\eta}=0$。<span class="anno anno--warn">须验 $J\neq 0$</span>
+          <li><span class="tag tag--eg">例 14</span>（期中复合偏导与换元）<span class="anno anno--warn">须验 $J\neq 0$</span>
+            <ul class="outline">
+              <li><span class="step-mark">①</span>分别求：$z=x^2 f\bigl(xy,\frac{y}{x}\bigr)$ 的 $z_x,z_{yy},z_{xy}$；$\left.df\right|_{(1,1)}=3du+4dv$ 时 $y=f(\cos x,1+x^2)$ 的 $y''(0)$；$z=yf(xy,x-y)+g(x+y)$ 的 $z_{xy}$；</li>
+              <li><span class="step-mark">②</span>求 $a$ 使 $\xi=x+ay,\ \eta=x-y$ 化 $u_{xx}+4u_{xy}+3u_{yy}=0$ 为 $u_{\xi\eta}=0$。</li>
+            </ul>
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
-                <p><span class="step-mark">①</span>第一式：$z_x=2xf+x^2 y f'_1-y f'_2$，$z_{yy}=x^4 f''_{11}+2x^2 f''_{12}+f''_{22}$，$z_{xy}=3x^2 f'_1+f'_2+x^3 y f''_{11}-\frac{y}{x}f''_{22}$；第二式：读出 $f'_1(1,1)=3,\ f'_2(1,1)=4$，求导代 $x=0$（$\sin 0=0$ 消去二阶偏导）得 $y''(0)=-f'_1+2f'_2=5$；第三式：$z_x=y^2 f'_1+yf'_2+g'$，$z_{xy}=2y f'_1+f'_2+xy^2 f''_{11}+(xy-y^2)f''_{12}-y f''_{22}+g''$。</p>
-                <p><span class="step-mark">②</span>链式法则得 $u_{xx}=u_{\xi\xi}+2u_{\xi\eta}+u_{\eta\eta}$，$u_{xy}=au_{\xi\xi}+(a-1)u_{\xi\eta}-u_{\eta\eta}$，$u_{yy}=a^2u_{\xi\xi}-2au_{\xi\eta}+u_{\eta\eta}$，代入化为 $(1+a)(1+3a)u_{\xi\xi}-2(1+a)u_{\xi\eta}=0$。$a=-1$ 时 $\xi=\eta$（雅可比 $J=0$ 且 $u_{\xi\eta}$ 系数亦为 $0$，退化舍去），唯一解为 $a=-\frac{1}{3}$。</p>
+                <p><span class="step-mark">①</span>三式依次计算如下：</p>
+                <ul class="outline">
+                  <li>第一式：
+                    $$\begin{aligned}
+                      z_x &amp;= 2xf + x^2 y f'_1 - y f'_2, \\
+                      z_{yy} &amp;= x^4 f''_{11} + 2x^2 f''_{12} + f''_{22}, \\
+                      z_{xy} &amp;= 3x^2 f'_1 + f'_2 + x^3 y f''_{11} - \frac{y}{x}f''_{22};
+                    \end{aligned}$$
+                  </li>
+                  <li>第二式：读出 $f'_1(1,1)=3,\ f'_2(1,1)=4$，求导代 $x=0$（$\sin 0=0$ 消去二阶偏导）得 $y''(0)=-f'_1+2f'_2=5$；</li>
+                  <li>第三式：$z_x=y^2 f'_1+yf'_2+g'$，再对 $y$ 求偏导得：
+                    $$z_{xy} = 2y f'_1 + f'_2 + xy^2 f''_{11} + (xy-y^2)f''_{12} - y f''_{22} + g''.$$
+                  </li>
+                </ul>
+                <p><span class="step-mark">②</span>由链式法则：</p>
+                $$\begin{aligned}
+                  u_{xx} &amp;= u_{\xi\xi} + 2u_{\xi\eta} + u_{\eta\eta}, \\
+                  u_{xy} &amp;= a u_{\xi\xi} + (a-1)u_{\xi\eta} - u_{\eta\eta}, \\
+                  u_{yy} &amp;= a^2 u_{\xi\xi} - 2a u_{\xi\eta} + u_{\eta\eta},
+                \end{aligned}$$
+                <p>代入原方程化为 $(1+a)(1+3a)u_{\xi\xi}-2(1+a)u_{\xi\eta}=0$。$a=-1$ 时 $\xi=\eta$（雅可比 $J=0$ 且 $u_{\xi\eta}$ 系数亦为 $0$，退化舍去），唯一解为 $a=-\frac{1}{3}$。</p>
               </div>
             </details>
           </li>
@@ -549,9 +682,12 @@
           <li><strong>定义与存在性</strong>：曲顶柱体体积与不均匀薄板质量均经「分割 → 近似求和 → 直径 $\lambda\to 0$ 取极限」定义为 $\iint_D f(x,y)\,d\sigma$；有界闭域 $D$ 上有界分片连续函数必可积。</li>
           <li><strong>基本性质</strong>：面积性 $\iint_D d\sigma=|D|$、线性性、区域可加性、单调保号与估值 $\left|\iint_D f\right|\le\iint_D|f|$、中值定理 $\iint_D f=f(\xi,\eta)|D|$（平均值 $\bar{f}=\frac{1}{|D|}\iint_D f\,d\sigma$）。</li>
           <li><strong>直角坐标累次积分</strong>：先定外层常限、再按穿线法定内层变限（<strong>先定范围的变量最后积</strong>，如 $Y$-型域：$\iint_D f\,dx\,dy=\int_c^d dy\int_{\psi(y)}^{\varphi(y)} f(x,y)\,dx$）。</li>
-          <li><strong>坐标变换与极坐标</strong>：$x=x(u,v),\ y=y(u,v)$，雅可比行列式 $J=\dfrac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}x_u &amp; x_v \\ y_u &amp; y_v\end{vmatrix}\neq 0$，其绝对值 $|J|$ 度量微元面积伸缩比，故 <span class="hl">$dx\,dy = |J|\,du\,dv$</span> <span class="anno anno--warn">须取绝对值</span>。
+          <li><strong>坐标变换与极坐标</strong>：$x=x(u,v),\ y=y(u,v)$，雅可比行列式绝对值 $|J|$ 度量微元面积伸缩比，故 <span class="hl">$dx\,dy = |J|\,du\,dv$</span> <span class="anno anno--warn">须取绝对值</span>：
+            $$J = \frac{\partial(x,y)}{\partial(u,v)} = \begin{vmatrix} x_u &amp; x_v \\ y_u &amp; y_v \end{vmatrix} \neq 0.$$
             <ul class="outline">
-              <li>极坐标 $x=r\cos\theta,\ y=r\sin\theta$ 算得 $J=\begin{vmatrix}\cos\theta &amp; -r\sin\theta \\ \sin\theta &amp; r\cos\theta\end{vmatrix}=r$ <span class="step-mark step-mark--arrow">⇒</span> $dx\,dy = r\,dr\,d\theta$。</li>
+              <li>极坐标 $x=r\cos\theta,\ y=r\sin\theta$：
+                $$J = \begin{vmatrix} \cos\theta &amp; -r\sin\theta \\ \sin\theta &amp; r\cos\theta \end{vmatrix} = r \implies dx\,dy = r\,dr\,d\theta.$$
+              </li>
             </ul>
           </li>
         </ul>
@@ -613,7 +749,13 @@
         <section class="knot knot--thm" id="thm-green">
           <p><span class="knot-label">Theorem 2</span><span class="knot-title">（Green 公式与平面单连通路径无关等价定理）</span><span class="knot-dot">.</span> 闭域 $D$ 边界 $\Gamma$ 取<strong>正向</strong>（行走时 $D$ 始终在左侧），$P,Q\in C^1(D)$：</p>
           $$\oint_\Gamma P\,dx+Q\,dy = \iint_D \left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dx\,dy.$$
-          <p>若 $D$ 为平面<strong>单连通区域</strong>（内部无洞），以下四命题等价：① $\dfrac{\partial Q}{\partial x}=\dfrac{\partial P}{\partial y}$；② $\forall$ 闭曲线 $\oint_C P\,dx+Q\,dy=0$；③ 积分与路径无关；④ 存在势函数 $u$ 使 $du=P\,dx+Q\,dy$，且</p>
+          <p>若 $D$ 为平面<strong>单连通区域</strong>（内部无洞），以下四命题等价：</p>
+          <ul class="outline">
+            <li><span class="step-mark">①</span>$\dfrac{\partial Q}{\partial x}=\dfrac{\partial P}{\partial y}$；</li>
+            <li><span class="step-mark">②</span>$\forall$ 闭曲线 $\oint_C P\,dx+Q\,dy=0$；</li>
+            <li><span class="step-mark">③</span>积分与路径无关；</li>
+            <li><span class="step-mark">④</span>存在势函数 $u$ 使 $du=P\,dx+Q\,dy$，且：</li>
+          </ul>
           $$u(x,y)=\int_{x_0}^x P(t,y_0)\,dt+\int_{y_0}^y Q(x,s)\,ds, \qquad \int_{(x_1,y_1)}^{(x_2,y_2)} P\,dx+Q\,dy = u(x_2,y_2)-u(x_1,y_1).$$
         </section>
 

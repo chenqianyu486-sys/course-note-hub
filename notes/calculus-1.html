@@ -80,25 +80,42 @@
         <h2 id="sec-1-1">1.1 特殊函数、单调性与确界</h2>
         <ul class="outline">
           <li><span class="step-mark">1°</span><strong>取整函数</strong>：$y = [x]$ 为不超过 $x$ 的最大整数，恒有 $[x] \le x &lt; [x] + 1$（即 $x - 1 &lt; [x] \le x$，<span class="anno">常用于夹逼放缩</span>）。</li>
-          <li><span class="step-mark">2°</span><strong>符号函数</strong>：$\operatorname{sgn} x = \begin{cases} 1, &amp; x &gt; 0 \\ 0, &amp; x = 0 \\ -1, &amp; x &lt; 0 \end{cases}$，满足 $|x| = x\operatorname{sgn} x$。</li>
-          <li><span class="step-mark">3°</span><strong>Dirichlet 函数</strong>：$D(x) = \begin{cases} 1, &amp; x \in \mathbb{Q} \\ 0, &amp; x \notin \mathbb{Q} \end{cases}$。任意区间均含稠密的有理与无理点，故处处无极限、处处间断、不可积；任意非零有理数均为周期，无最小正周期。</li>
-          <li><span class="step-mark">4°</span><strong>最值、复合与 Kronecker</strong>：$\max/\min\{f,g\} = \frac{f+g\pm|f-g|}{2}$；复合 $(f\circ\varphi)(x)$ 存在须外层定义域与内层值域交非空；$\delta_{ij} = \begin{cases} 1, &amp; i=j \\ 0, &amp; i\neq j \end{cases}$。</li>
+          <li><span class="step-mark">2°</span><strong>符号函数</strong>：满足 $|x| = x\operatorname{sgn} x$，定义为：
+            $$\operatorname{sgn} x = \begin{cases} 1, &amp; x &gt; 0 \\ 0, &amp; x = 0 \\ -1, &amp; x &lt; 0 \end{cases}$$
+          </li>
+          <li><span class="step-mark">3°</span><strong>Dirichlet 函数</strong>：任意区间均含稠密的有理与无理点，故处处无极限、处处间断、不可积；任意非零有理数均为周期，无最小正周期：
+            $$D(x) = \begin{cases} 1, &amp; x \in \mathbb{Q} \\ 0, &amp; x \notin \mathbb{Q} \end{cases}$$
+          </li>
+          <li><span class="step-mark">4°</span><strong>最值、复合与 Kronecker</strong>：
+            <ul class="outline">
+              <li>最值公式：$\max/\min\{f,g\} = \dfrac{f+g\pm|f-g|}{2}$；</li>
+              <li>复合函数 $(f\circ\varphi)(x)$ 存在须外层定义域与内层值域交非空；</li>
+              <li>Kronecker 符号：
+                $$\delta_{ij} = \begin{cases} 1, &amp; i=j \\ 0, &amp; i\neq j \end{cases}$$
+              </li>
+            </ul>
+          </li>
           <li><span class="step-mark">5°</span><strong>反函数与确界原理</strong>：严格单调必一一对应，故存在同单调反函数（原函数连续则反函数连续）；非空有上（下）界的实数集 $A$ 必有唯一上确界 $\sup A$（下确界 $\inf A$），其中 $\sup A$ 是最小上界。</li>
         </ul>
 
         <h2 id="sec-1-2">1.2 三角恒等式与反三角函数</h2>
         <ul class="outline">
           <li><strong>倒数与平方关系</strong>：$\csc x = \frac{1}{\sin x},\ \sec x = \frac{1}{\cos x},\ \cot x = \frac{1}{\tan x}$；
-            <span class="line-break">$\sin^2 x + \cos^2 x = 1,\qquad \tan^2 x + 1 = \sec^2 x,\qquad \cot^2 x + 1 = \csc^2 x$。</span>
+            $$\sin^2 x + \cos^2 x = 1, \qquad \tan^2 x + 1 = \sec^2 x, \qquad \cot^2 x + 1 = \csc^2 x.$$
           </li>
-          <li><strong>和差、倍角与降幂</strong>：$\sin 2x = 2\sin x\cos x$，$\cos 2x = 2\cos^2 x - 1 = 1 - 2\sin^2 x$；
-            <span class="line-break">积分常用降幂式：$\sin^2 x = \dfrac{1-\cos 2x}{2}$，$\cos^2 x = \dfrac{1+\cos 2x}{2}$。</span>
+          <li><strong>和差、倍角与降幂</strong>：
+            $$\sin 2x = 2\sin x\cos x, \qquad \cos 2x = 2\cos^2 x - 1 = 1 - 2\sin^2 x,$$
+            $$\sin^2 x = \frac{1-\cos 2x}{2}, \qquad \cos^2 x = \frac{1+\cos 2x}{2}.$$
           </li>
           <li><strong>和差化积</strong> <span class="anno">（将三角和差化为乘积，便于作等价无穷小替换）</span>：
             $$\sin\alpha - \sin\beta = 2\cos\frac{\alpha+\beta}{2}\sin\frac{\alpha-\beta}{2}, \qquad \cos\alpha - \cos\beta = -2\sin\frac{\alpha+\beta}{2}\sin\frac{\alpha-\beta}{2}.$$
           </li>
-          <li><strong>万能公式</strong>（令 $t = \tan\frac{x}{2}$）：$\sin x = \dfrac{2t}{1+t^2},\quad \cos x = \dfrac{1-t^2}{1+t^2},\quad \tan x = \dfrac{2t}{1-t^2}$，可将任意三角有理式化为 $t$ 的有理分式。</li>
-          <li><strong>互补恒等式</strong>：$\arcsin x + \arccos x = \dfrac{\pi}{2}\ (x\in[-1,1])$，$\arctan x + \operatorname{arccot} x = \dfrac{\pi}{2}\ (x\in\mathbb{R})$。由 $\operatorname{arccot} x = \frac{\pi}{2}-\arctan x$ 立知 $\operatorname{arccot} x$ 严格递减。</li>
+          <li><strong>万能公式</strong>（令 $t = \tan\frac{x}{2}$，可将任意三角有理式化为 $t$ 的有理分式）：
+            $$\sin x = \frac{2t}{1+t^2}, \qquad \cos x = \frac{1-t^2}{1+t^2}, \qquad \tan x = \frac{2t}{1-t^2}.$$
+          </li>
+          <li><strong>互补恒等式</strong>（由 $\operatorname{arccot} x = \frac{\pi}{2}-\arctan x$ 立知 $\operatorname{arccot} x$ 严格递减）：
+            $$\arcsin x + \arccos x = \frac{\pi}{2}\quad (x\in[-1,1]), \qquad \arctan x + \operatorname{arccot} x = \frac{\pi}{2}\quad (x\in\mathbb{R}).$$
+          </li>
         </ul>
 
         <div class="table-wrap">
@@ -123,7 +140,9 @@
 
         <h2 id="sec-2-1">2.1 数列极限定义与性质</h2>
         <ul class="outline">
-          <li><strong>$\varepsilon\text{-}N$ 定义</strong>：$\lim_{n\to\infty} a_n = a \iff \forall \varepsilon &gt; 0,\ \exists N \in \mathbb{N}_+,\ \forall n &gt; N,\ |a_n - a| &lt; \varepsilon$ <span class="anno">（任意邻域外至多有限项，改有限项不改敛散）</span>。</li>
+          <li><strong>$\varepsilon\text{-}N$ 定义</strong> <span class="anno">（任意邻域外至多有限项，改有限项不改敛散）</span>：
+            $$\lim_{n\to\infty} a_n = a \iff \forall \varepsilon &gt; 0,\ \exists N \in \mathbb{N}_+,\ \forall n &gt; N,\ |a_n - a| &lt; \varepsilon.$$
+          </li>
           <li><strong>基本性质</strong>：
             <ul class="outline">
               <li><strong>唯一性与有界性</strong>：极限唯一；收敛必有界，反之否 <span class="anno">（如 $(-1)^n$ 有界发散）</span>；</li>
@@ -134,7 +153,9 @@
           <li><strong>多项分式极限</strong>（$a_0, b_0 \neq 0$，分子分母同除以最高次幂 $n^{\max(m,k)}$ 即可看出）：
             $$\lim_{n\to\infty}\frac{a_0 n^m + \cdots + a_m}{b_0 n^k + \cdots + b_k} = \begin{cases} \dfrac{a_0}{b_0}, &amp; m = k \\ 0, &amp; m &lt; k \\ \operatorname{sgn}\!\left(\dfrac{a_0}{b_0}\right)\cdot\infty, &amp; m &gt; k \end{cases}$$
           </li>
-          <li><strong>常用极限与求和公式</strong>：$\lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n = e$；$\sum_{k=1}^n k = \dfrac{n(n+1)}{2}$，$\sum_{k=1}^n k^2 = \dfrac{n(n+1)(2n+1)}{6}$。</li>
+          <li><strong>常用极限与求和公式</strong>：
+            $$\lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n = e, \qquad \sum_{k=1}^n k = \frac{n(n+1)}{2}, \qquad \sum_{k=1}^n k^2 = \frac{n(n+1)(2n+1)}{6}.$$
+          </li>
         </ul>
 
         <h2 id="sec-2-2">2.2 求数列极限的六大准则与方法</h2>
@@ -153,7 +174,8 @@
 
         <h2 id="sec-2-3">2.3 函数极限与归结原理</h2>
         <ul class="outline">
-          <li><strong>$\varepsilon\text{-}\delta$ 定义</strong>：$\lim_{x\to x_0} f(x) = A \iff \forall\varepsilon&gt;0,\ \exists\delta&gt;0,\ 0 &lt; |x-x_0| &lt; \delta \Rightarrow |f(x)-A|&lt;\varepsilon$。
+          <li><strong>$\varepsilon\text{-}\delta$ 定义</strong>：
+            $$\lim_{x\to x_0} f(x) = A \iff \forall\varepsilon&gt;0,\ \exists\delta&gt;0,\ 0 &lt; |x-x_0| &lt; \delta \implies |f(x)-A|&lt;\varepsilon.$$
             <span class="anno anno--block"><span class="warn">去心邻域 $0 &lt; |x-x_0| &lt; \delta$ 排除了 $x_0$ 本身</span>：极限只反映趋近趋势，与 $f(x_0)$ 有无定义或取值无关。同样具唯一性、局部有界、局部保号与四则法则。</span>
           </li>
           <li><strong>复合函数极限</strong>：$\lim_{x\to x_0}\varphi(x)=u_0,\ \lim_{u\to u_0}f(u)=A$，若 $\mathring{U}(x_0,\delta)$ 内 $\varphi(x)\neq u_0$（或 $f$ 在 $u_0$ 连续），则 $\lim_{x\to x_0}f(\varphi(x))=A$。
@@ -164,14 +186,27 @@
           </li>
           <li><strong>归结原理（Heine 定理）</strong>：$\lim_{x\to x_0}f(x)=A \iff \forall x_n\to x_0\ (x_n\neq x_0),\ \lim f(x_n)=A$ <span class="anno">（构造两组异极限点列证函数极限不存在，如 $\sin\frac{1}{x}$）</span>。</li>
           <li>
-            <span class="tag tag--eg">2021–2022 T4</span>(1) 证明当 $x&gt;0$ 时 $x-\dfrac{x^2}{2} &lt; \ln(1+x) &lt; x$；(2) 求 $\displaystyle\lim_{n\to\infty}\prod_{k=1}^n\left(1+\frac{k}{n^2}\right)$。
+            <span class="tag tag--eg">2021–2022 T4</span>
+            <ul class="outline">
+              <li><strong>(1)</strong> 证明当 $x&gt;0$ 时 $x-\dfrac{x^2}{2} &lt; \ln(1+x) &lt; x$；</li>
+              <li><strong>(2)</strong> 求极限：
+                $$\lim_{n\to\infty}\prod_{k=1}^n\left(1+\frac{k}{n^2}\right).$$
+              </li>
+            </ul>
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
-                <p><strong>(1) 构造单调函数</strong>：令 $f(x)=\ln(1+x)-x+\frac{x^2}{2}$，则 $f(0)=0$ 且 $x&gt;0$ 时 $f'(x)=\frac{1}{1+x}-1+x=\frac{x^2}{1+x}&gt;0$，故 $f(x)&gt;0$；再令 $g(x)=\ln(1+x)-x$，则 $g(0)=0$ 且 $g'(x)=\frac{-x}{1+x}&lt;0$，故 $g(x)&lt;0$，不等式得证。</p>
+                <p><strong>(1) 构造单调函数</strong>：令 $f(x)=\ln(1+x)-x+\frac{x^2}{2}$ 与 $g(x)=\ln(1+x)-x$，则 $f(0)=g(0)=0$，且 $x&gt;0$ 时：</p>
+                $$\begin{aligned}
+                  f'(x) &amp;= \frac{1}{1+x}-1+x = \frac{x^2}{1+x} &gt; 0 \implies f(x) &gt; 0, \\
+                  g'(x) &amp;= \frac{1}{1+x}-1 = \frac{-x}{1+x} &lt; 0 \implies g(x) &lt; 0,
+                \end{aligned}$$
+                <p>不等式得证。</p>
                 <p><strong>(2) 取对数化连乘为求和并夹逼</strong>：记乘积为 $P_n$，则 $\ln P_n = \sum_{k=1}^n \ln\!\left(1+\frac{k}{n^2}\right)$。由 (1) 对每项放缩：</p>
                 $$\sum_{k=1}^n\frac{k}{n^2} - \frac{1}{2}\sum_{k=1}^n\frac{k^2}{n^4} &lt; \ln P_n &lt; \sum_{k=1}^n\frac{k}{n^2}.$$
-                <p>代入求和公式：$\sum_{k=1}^n\frac{k}{n^2}=\frac{n(n+1)}{2n^2}\to\frac{1}{2}$，而 $\frac{1}{2}\sum_{k=1}^n\frac{k^2}{n^4}=\frac{n(n+1)(2n+1)}{12n^4}\to 0$。由夹逼准则得 $\lim_{n\to\infty}\ln P_n = \frac{1}{2}$，故 $\lim_{n\to\infty} P_n = \sqrt{e}$。</p>
+                <p>代入求和公式：</p>
+                $$\sum_{k=1}^n\frac{k}{n^2} = \frac{n(n+1)}{2n^2} \to \frac{1}{2}, \qquad \frac{1}{2}\sum_{k=1}^n\frac{k^2}{n^4} = \frac{n(n+1)(2n+1)}{12n^4} \to 0.$$
+                <p>由夹逼准则得 $\lim_{n\to\infty}\ln P_n = \frac{1}{2}$，故 $\lim_{n\to\infty} P_n = \sqrt{e}$。</p>
               </div>
             </details>
           </li>
@@ -188,7 +223,8 @@
           <li><strong>阶数比较与 $o$ 记号运算</strong>：$\lim\frac{\beta}{\alpha}=0 \Rightarrow \beta=o(\alpha)$（高阶）；$=C\neq 0$ 为同阶；$=1$ 为等价（$\beta\sim\alpha$）；$\lim\frac{\beta}{\alpha^k}=A\neq 0$ 为 $k$ 阶无穷小。
             <span class="line-break">当 $x\to 0$ 时，$o(x^m)+o(x^n)=o(x^m)\ (m\le n)$（低阶吸收高阶），$o(x^m)\cdot o(x^n)=o(x^{m+n})$，$C\cdot o(x^m)=o(x^m)$。</span>
           </li>
-          <li><strong>等价无穷小替换定理</strong>：$\alpha\sim\tilde\alpha,\ \beta\sim\tilde\beta \Rightarrow \lim\frac{\beta}{\alpha}=\lim\frac{\beta}{\tilde\beta}\cdot\frac{\tilde\beta}{\tilde\alpha}\cdot\frac{\tilde\alpha}{\alpha}=\lim\frac{\tilde\beta}{\tilde\alpha}$。
+          <li><strong>等价无穷小替换定理</strong>：若 $\alpha\sim\tilde\alpha,\ \beta\sim\tilde\beta$，则
+            $$\lim\frac{\beta}{\alpha} = \lim\frac{\beta}{\tilde\beta}\cdot\frac{\tilde\beta}{\tilde\alpha}\cdot\frac{\tilde\alpha}{\alpha} = \lim\frac{\tilde\beta}{\tilde\alpha}.$$
             <span class="anno anno--block"><span class="warn">仅乘除因子可直接替换</span>；加减项替换若主项抵消（如 $\frac{\tan x-\sin x}{x^3}$ 中 $\tan x,\sin x\sim x$ 相减归零），会丢失高阶主部，须先因式分解/有理化/和差化积，或改用 Taylor 展开。</span>
           </li>
           <li><strong>重要极限与幂指函数</strong>：$\lim_{x\to 0}(1+x)^{1/x}=e$（变式 $\lim_{x\to\infty}(1+\frac{1}{x})^x=e$）。对 $u^v$ 型恒改写为 $e^{v\ln u}$；当 $u\to 1,\ v\to\infty$（$1^\infty$ 型）时，利用 $\ln u = \ln[1+(u-1)] \sim u-1$，立即化归为 $e^{\lim v(u-1)}$。</li>
@@ -225,7 +261,14 @@
 
         <h2 id="sec-3-2">3.2 函数连续与闭区间性质</h2>
         <ul class="outline">
-          <li><strong>连续三条件</strong>：$f$ 在 $x_0$ 连续 $\iff$ ① $f(x_0)$ 有定义；② $\lim_{x\to x_0}f(x)$ 存在；③ $\lim_{x\to x_0}f(x)=f(x_0)$（分段点须验左右极限相等且等于函数值）。连续函数的四则运算与复合仍连续；若外函数在 $u_0$ 连续且 $\lim\varphi(x)=u_0$，则极限号可穿入函数：$\lim f(\varphi(x)) = f(\lim\varphi(x))$。</li>
+          <li><strong>连续三条件</strong>：$f$ 在 $x_0$ 连续等价于同时满足（分段点须验左右极限相等且等于函数值）：
+            <ul class="outline">
+              <li><span class="step-mark">①</span>$f(x_0)$ 有定义；</li>
+              <li><span class="step-mark">②</span>$\lim_{x\to x_0}f(x)$ 存在；</li>
+              <li><span class="step-mark">③</span>$\lim_{x\to x_0}f(x)=f(x_0)$。</li>
+            </ul>
+            <span class="line-break">连续函数的四则运算与复合仍连续；若外函数在 $u_0$ 连续且 $\lim\varphi(x)=u_0$，则极限号可穿入函数：$\lim f(\varphi(x)) = f(\lim\varphi(x))$。</span>
+          </li>
           <li><strong>间断点分类</strong>：
             <ul class="outline">
               <li><span class="tag">第一类</span>左右极限均存在：<strong>可去间断点</strong>（左极限 $=$ 右极限，补充或改定义即可连续）、<strong>跳跃间断点</strong>（左极限 $\neq$ 右极限，跳跃度为两者之差的绝对值）；</li>
@@ -295,12 +338,17 @@
             <span class="line-break"><strong>线性近似与误差限</strong>：$f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x$（$|x|$ 很小时 $\sin x,\tan x,\ln(1+x)\approx x$，$e^x\approx 1+x$，$(1+x)^n\approx 1+nx$）；绝对误差 $\delta_y\approx |f'(x)|\delta_x$，相对误差 $\frac{\delta_y}{|y|}\approx\left|\frac{f'(x)}{f(x)}\right|\delta_x$。</span>
           </li>
           <li>
-            <span class="tag tag--eg">2022–2023 T3</span>设 $f(x)=\begin{cases}\frac{x}{\pi}+x^2\sin\frac{1}{x}, &amp; x\neq 0 \\ 0, &amp; x=0\end{cases}$，求 $f'(0)$，并判断是否存在原点的某邻域使 $f$ 在其上严格单调递增。
+            <span class="tag tag--eg">2022–2023 T3</span>设
+            $$f(x) = \begin{cases} \dfrac{x}{\pi}+x^2\sin\dfrac{1}{x}, &amp; x\neq 0 \\[6pt] 0, &amp; x=0 \end{cases}$$
+            求 $f'(0)$，并判断是否存在原点的某邻域使 $f$ 在其上严格单调递增。
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
-                <p><strong>(1) 按定义求分段点导数</strong>：$f'(0)=\lim_{x\to 0}\frac{f(x)-f(0)}{x}=\lim_{x\to 0}\left(\frac{1}{\pi}+x\sin\frac{1}{x}\right)=\frac{1}{\pi}&gt;0$。</p>
-                <p><strong>(2) 邻域单调性判断</strong>：当 $x\neq 0$ 时，$f'(x)=\frac{1}{\pi}+2x\sin\frac{1}{x}-\cos\frac{1}{x}$。取点列 $a_n=\frac{1}{2n\pi}\to 0$，有 $f'(a_n)=\frac{1}{\pi}-1&lt;0$；取 $b_n=\frac{1}{(2n+1)\pi}\to 0$，有 $f'(b_n)=\frac{1}{\pi}+1&gt;0$。故原点任意邻域内导数均正负交替，<strong>不存在</strong>这样的单调邻域（单点 $f'(0)&gt;0$ 仅反映割线局部上升，不能推邻域单调）。</p>
+                <p><strong>(1) 按定义求分段点导数</strong>：</p>
+                $$f'(0) = \lim_{x\to 0}\frac{f(x)-f(0)}{x} = \lim_{x\to 0}\left(\frac{1}{\pi}+x\sin\frac{1}{x}\right) = \frac{1}{\pi} &gt; 0.$$
+                <p><strong>(2) 邻域单调性判断</strong>：当 $x\neq 0$ 时，</p>
+                $$f'(x) = \frac{1}{\pi} + 2x\sin\frac{1}{x} - \cos\frac{1}{x}.$$
+                <p>取点列 $a_n=\frac{1}{2n\pi}\to 0$，有 $f'(a_n)=\frac{1}{\pi}-1&lt;0$；取 $b_n=\frac{1}{(2n+1)\pi}\to 0$，有 $f'(b_n)=\frac{1}{\pi}+1&gt;0$。故原点任意邻域内导数均正负交替，<strong>不存在</strong>这样的单调邻域（单点 $f'(0)&gt;0$ 仅反映割线局部上升，不能推邻域单调）。</p>
               </div>
             </details>
           </li>
@@ -351,7 +399,11 @@
           </li>
           <li><strong>三类无穷大增速对比</strong>（$x\to+\infty,\ \alpha,\beta&gt;0$）：由 $\lim_{x\to+\infty}\frac{\ln x}{x^\alpha}=\lim_{x\to+\infty}\frac{1}{\alpha x^\alpha}=0$ 知 $\ln x = o(x^\alpha)$；同理 $x^\alpha = o(e^{\beta x})$（对数慢于幂，幂慢于指数）。</li>
           <li><strong>其余五类未定式化归</strong> <span class="anno">（先等价替换、提非零因子化简，再用 L'Hôpital）</span>：
-            <span class="line-break">$0\cdot\infty \to \frac{\alpha}{1/\beta}$；$\infty-\infty \to$ 通分或 $\frac{\frac{1}{\beta}-\frac{1}{\alpha}}{\frac{1}{\alpha\beta}}$；$1^\infty,\ 0^0,\ \infty^0 \to e^{\lim\beta\ln\alpha}$。</span>
+            <ul class="outline">
+              <li>$0\cdot\infty \to \dfrac{\alpha}{1/\beta}$；</li>
+              <li>$\infty-\infty \to$ 通分或 $\dfrac{\frac{1}{\beta}-\frac{1}{\alpha}}{\frac{1}{\alpha\beta}}$；</li>
+              <li>$1^\infty,\ 0^0,\ \infty^0 \to e^{\lim\beta\ln\alpha}$。</li>
+            </ul>
           </li>
         </ul>
 
@@ -388,7 +440,9 @@
                 <p><strong>法一（中点 Taylor 展开 + Darboux 介值性）</strong>：在 $c$ 处对 $f(a)=f(c-h)$ 与 $f(b)=f(c+h)$ 作带 Lagrange 余项的二阶展开并相加，一次项恰抵消：</p>
                 $$f(a)+f(b)-2f(c) = \frac{h^2}{2}\bigl[f''(\eta_1)+f''(\eta_2)\bigr] = h^2\cdot\frac{f''(\eta_1)+f''(\eta_2)}{2},\quad \eta_1\in(a,c),\ \eta_2\in(c,b).$$
                 <p>因题设未要求 $f''$ 连续，由导函数普遍具有的 Darboux 介值性，必存在 $\xi\in(\eta_1,\eta_2)$ 使 $f''(\xi)=\frac{f''(\eta_1)+f''(\eta_2)}{2}$，回代 $h=\frac{b-a}{2}$ 即证。</p>
-                <p><strong>法二（对称构造 + Cauchy 定理）</strong>：令 $F(t)=f(c+t)+f(c-t)-2f(c),\ G(t)=t^2$。在 $[0,h]$ 上用 Cauchy 定理得 $\frac{F(h)}{h^2}=\frac{f'(c+t_1)-f'(c-t_1)}{2t_1}\ (t_1\in(0,h))$，再在 $[c-t_1,c+t_1]$ 上对 $f'$ 用 Lagrange 定理即得 $f''(\xi)$。</p>
+                <p><strong>法二（对称构造 + Cauchy 定理）</strong>：令 $F(t)=f(c+t)+f(c-t)-2f(c),\ G(t)=t^2$。在 $[0,h]$ 上用 Cauchy 定理得（$t_1\in(0,h)$）：</p>
+                $$\frac{F(h)}{h^2} = \frac{f'(c+t_1)-f'(c-t_1)}{2t_1},$$
+                <p>再在 $[c-t_1,c+t_1]$ 上对 $f'$ 用 Lagrange 定理即得 $f''(\xi)$。</p>
               </div>
             </details>
           </li>
@@ -421,8 +475,15 @@
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
-                <p><strong>(1) 斜渐近线</strong>：当 $x\to\infty$ 时，$a=\lim_{x\to\infty}\frac{xe^{1/x}}{x}=\lim_{x\to\infty}e^{1/x}=1$；再求截距 $b=\lim_{x\to\infty}(xe^{1/x}-x)=\lim_{x\to\infty}\frac{e^{1/x}-1}{1/x}=1$，故斜渐近线为 $y=x+1$。</p>
-                <p><strong>(2) 垂直渐近线</strong>：考察间断点 $x=0$：$\lim_{x\to 0^+}xe^{1/x}=\lim_{t\to+\infty}\frac{e^t}{t}=+\infty$（而 $\lim_{x\to 0^-}xe^{1/x}=0$），一侧趋于无穷即得垂直渐近线 $x=0$。</p>
+                <p><strong>(1) 斜渐近线</strong>：当 $x\to\infty$ 时，</p>
+                $$\begin{aligned}
+                  a &amp;= \lim_{x\to\infty}\frac{xe^{1/x}}{x} = \lim_{x\to\infty}e^{1/x} = 1, \\
+                  b &amp;= \lim_{x\to\infty}(xe^{1/x}-x) = \lim_{x\to\infty}\frac{e^{1/x}-1}{1/x} = 1,
+                \end{aligned}$$
+                <p>故斜渐近线为 $y=x+1$。</p>
+                <p><strong>(2) 垂直渐近线</strong>：考察间断点 $x=0$：</p>
+                $$\lim_{x\to 0^+}xe^{1/x} = \lim_{t\to+\infty}\frac{e^t}{t} = +\infty \qquad \left(\lim_{x\to 0^-}xe^{1/x}=0\right),$$
+                <p>一侧趋于无穷即得垂直渐近线 $x=0$。</p>
               </div>
             </details>
           </li>
@@ -488,7 +549,8 @@
             </ul>
           </li>
           <li><strong>有理与分段函数</strong>：假分式先综合除法降次（如 $\frac{2x^3-4x^2+x+3}{x+1}=2x^2-6x+7-\frac{4}{x+1}$），真分式按一次与无实根二次因式待定系数拆部分分式（如 $\frac{1}{x(x-1)^2}=\frac{A}{x}+\frac{B}{x-1}+\frac{C}{(x-1)^2}$）；分段函数各段积分后由分段点连续性定常数差，合并为单一 $C$。</li>
-          <li><strong>示范 · 根式代换</strong>（2016–2017 二-2）：求 $\displaystyle I = \int\frac{x^5}{\sqrt[4]{x^3+1}}\,dx$。
+          <li><strong>示范 · 根式代换</strong>（2016–2017 二-2）：求不定积分：
+            $$I = \int\frac{x^5}{\sqrt[4]{x^3+1}}\,dx.$$
             <ul class="outline">
               <li><span class="step-mark step-mark--def">1'</span> 令 $t = \sqrt[4]{x^3+1}$，则 $x^3 = t^4 - 1$，两边微分得 $3x^2\,dx = 4t^3\,dt$，即 $x^2\,dx = \frac{4}{3}t^3\,dt$；</li>
               <li><span class="step-mark step-mark--def">2'</span> 将被积分子拆为 $x^5\,dx = x^3\cdot(x^2\,dx)$，代入消去分母 $t$：
@@ -503,16 +565,27 @@
 
         <ul class="outline">
           <li>
-            <span class="tag tag--eg">练习 &amp; 2019–2020 T10</span>计算 (1) $\displaystyle\int\frac{dx}{x\sqrt{x^4-2x^2-1}}\ (x&gt;0)$；(2) $\displaystyle\int\left(\frac{\arctan x}{x^2(1+x^2)}+\frac{\ln x}{x}\right)dx$。
+            <span class="tag tag--eg">练习 &amp; 2019–2020 T10</span>计算下列不定积分：
+            <ul class="outline">
+              <li><strong>(1)</strong>
+                $$\int\frac{dx}{x\sqrt{x^4-2x^2-1}} \quad (x &gt; 0);$$
+              </li>
+              <li><strong>(2)</strong>
+                $$\int\left(\frac{\arctan x}{x^2(1+x^2)}+\frac{\ln x}{x}\right)dx.$$
+              </li>
+            </ul>
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
                 <p><strong>(1) 倒代换</strong>：因 $x&gt;0$，令 $t=1/x&gt;0$，则 $dx=-t^{-2}\,dt$，根号内提 $t^{-4}$ 出根号为 $t^{-2}$：</p>
                 $$I = -\int\frac{t\,dt}{\sqrt{1-2t^2-t^4}} = -\frac{1}{2}\int\frac{d(t^2+1)}{\sqrt{2-(t^2+1)^2}} = -\frac{1}{2}\arcsin\frac{t^2+1}{\sqrt{2}} + C = -\frac{1}{2}\arcsin\frac{1+x^2}{\sqrt{2}x^2} + C.$$
                 <p><strong>(2) 裂项 + 分部积分</strong>：拆 $\frac{1}{x^2(1+x^2)}=\frac{1}{x^2}-\frac{1}{1+x^2}$，后两项直接凑 $d\arctan x$ 与 $d\ln x$，第一项分部：</p>
-                $$I = -\int\arctan x\,d\!\left(\frac{1}{x}\right) - \int\arctan x\,d\arctan x + \int\ln x\,d\ln x$$
-                $$= -\frac{\arctan x}{x} + \int\frac{dx}{x(1+x^2)} - \frac{1}{2}(\arctan x)^2 + \frac{1}{2}(\ln x)^2.$$
-                <p>再裂项 $\frac{1}{x(1+x^2)}=\frac{1}{x}-\frac{x}{1+x^2}$ 积分，得 $-\frac{\arctan x}{x}-\frac{1}{2}(\arctan x)^2+\frac{1}{2}(\ln x)^2+\ln|x|-\frac{1}{2}\ln(1+x^2)+C$。</p>
+                $$\begin{aligned}
+                  I &amp;= -\int\arctan x\,d\!\left(\frac{1}{x}\right) - \int\arctan x\,d\arctan x + \int\ln x\,d\ln x \\
+                    &amp;= -\frac{\arctan x}{x} + \int\frac{dx}{x(1+x^2)} - \frac{1}{2}(\arctan x)^2 + \frac{1}{2}(\ln x)^2.
+                \end{aligned}$$
+                <p>再裂项 $\frac{1}{x(1+x^2)}=\frac{1}{x}-\frac{x}{1+x^2}$ 积分，得：</p>
+                $$I = -\frac{\arctan x}{x} - \frac{1}{2}(\arctan x)^2 + \frac{1}{2}(\ln x)^2 + \ln|x| - \frac{1}{2}\ln(1+x^2) + C.$$
               </div>
             </details>
           </li>
@@ -558,7 +631,12 @@
           </div>
           <div class="split-note-side">
             <p><strong class="accent">分部递推 1 步来源</strong></p>
-            <p>$I_n = -\int_0^{\pi/2}\sin^{n-1}x\,d\cos x = (n-1)\int_0^{\pi/2}\sin^{n-2}x(1-\sin^2 x)\,dx = (n-1)I_{n-2}-(n-1)I_n$，移项得 $I_n=\frac{n-1}{n}I_{n-2}$，配初值 $I_0=\frac{\pi}{2},\ I_1=1$ 逐次降阶。</p>
+            $$\begin{aligned}
+              I_n &amp;= -\int_0^{\pi/2}\sin^{n-1}x\,d\cos x \\
+                  &amp;= (n-1)\int_0^{\pi/2}\sin^{n-2}x(1-\sin^2 x)\,dx \\
+                  &amp;= (n-1)I_{n-2}-(n-1)I_n,
+            \end{aligned}$$
+            <p>移项得 $I_n=\frac{n-1}{n}I_{n-2}$，配初值 $I_0=\frac{\pi}{2},\ I_1=1$ 逐次降阶。</p>
           </div>
         </div>
 
@@ -584,22 +662,32 @@
           <li><strong>示范 · 星形线弧长</strong>（$x=\cos^3 t,\ y=\sin^3 t,\ t\in[0,2\pi]$）：
             <ul class="outline">
               <li><span class="step-mark step-mark--def">1'</span> 算导数 $x'=-3\cos^2 t\sin t,\ y'=3\sin^2 t\cos t$，得弧微分 $ds=3|\sin t\cos t|\,dt = \frac{3}{2}|\sin 2t|\,dt$；</li>
-              <li><span class="step-mark step-mark--def">2'</span> 由四象限对称性化为单瓣：$s = 4\cdot\frac{3}{2}\int_0^{\pi/2}\sin 2t\,dt = 6\int_0^{\pi/2}\sin u\,du = 6$。</li>
+              <li><span class="step-mark step-mark--def">2'</span> 由四象限对称性化为单瓣：
+                $$s = 4\cdot\frac{3}{2}\int_0^{\pi/2}\sin 2t\,dt = 6\int_0^{\pi/2}\sin u\,du = 6.$$
+              </li>
             </ul>
           </li>
           <li>
-            <span class="tag tag--eg">练习 · 2024–2025 &amp; 26数学二4</span>(1) 求 $y=1-x^2$ 与 $x$ 轴围成区域绕 $y$ 轴旋转的体积，及极坐标 $r=\sin 3\theta\ (0\le\theta\le\frac{\pi}{3})$ 围成面积；(2) 线密度为 $1$ 的均匀细棒端点在 $(-1,0), (1,0)$，求其对 $(0,1)$ 处质量为 $m$ 的质点的万有引力。
+            <span class="tag tag--eg">练习 · 2024–2025 &amp; 26数学二4</span>
+            <ul class="outline">
+              <li><strong>(1)</strong> 求 $y=1-x^2$ 与 $x$ 轴围成区域绕 $y$ 轴旋转的体积，及极坐标 $r=\sin 3\theta\ (0\le\theta\le\frac{\pi}{3})$ 围成面积；</li>
+              <li><strong>(2)</strong> 线密度为 $1$ 的均匀细棒端点在 $(-1,0), (1,0)$，求其对 $(0,1)$ 处质量为 $m$ 的质点的万有引力。</li>
+            </ul>
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
-                <p><strong>(1) 体积与极坐标面积</strong>：因区域关于 $y$ 轴对称，只取右半 $x\in[0,1]$ 用套筒法得 $V=\int_0^1 2\pi x(1-x^2)\,dx = 2\pi\left[\frac{x^2}{2}-\frac{x^4}{4}\right]_0^1=\frac{\pi}{2}$。极坐标单瓣面积令 $u=3\theta$ 并套 Wallis 公式：$S=\frac{1}{2}\int_0^{\pi/3}\sin^2 3\theta\,d\theta = \frac{1}{6}\int_0^\pi\sin^2 u\,du = \frac{1}{3}\int_0^{\pi/2}\sin^2 u\,du = \frac{\pi}{12}$。</p>
+                <p><strong>(1) 体积与极坐标面积</strong>：因区域关于 $y$ 轴对称，只取右半 $x\in[0,1]$ 用套筒法得：</p>
+                $$V = \int_0^1 2\pi x(1-x^2)\,dx = 2\pi\left[\frac{x^2}{2}-\frac{x^4}{4}\right]_0^1 = \frac{\pi}{2}.$$
+                <p>极坐标单瓣面积令 $u=3\theta$ 并套 Wallis 公式：</p>
+                $$S = \frac{1}{2}\int_0^{\pi/3}\sin^2 3\theta\,d\theta = \frac{1}{6}\int_0^\pi\sin^2 u\,du = \frac{1}{3}\int_0^{\pi/2}\sin^2 u\,du = \frac{\pi}{12}.$$
                 <p><strong>(2) 万有引力元素法</strong>：在 $x$ 处取微元 $dm=1\cdot dx$，距质点距离 $r=\sqrt{1+x^2}$。由对称性水平分力抵消，竖直分力微元 $dF_y = G\frac{m\,dx}{1+x^2}\cdot\frac{1}{\sqrt{1+x^2}} = \frac{Gm\,dx}{(1+x^2)^{3/2}}$。积分并令 $x=\tan t$：</p>
                 $$F = 2Gm\int_0^1\frac{dx}{(1+x^2)^{3/2}} = 2Gm\int_0^{\pi/4}\cos t\,dt = \sqrt{2}Gm\quad\text{（方向沿 }y\text{ 轴负向）}.$$
               </div>
             </details>
           </li>
           <li>
-            <span class="tag tag--eg">2019–2020 T12</span>计算定积分 $\displaystyle I=\int_0^1\frac{\ln(1+2x+x^2)}{1+x^2}\,dx$。
+            <span class="tag tag--eg">2019–2020 T12</span>计算定积分：
+            $$I = \int_0^1\frac{\ln(1+2x+x^2)}{1+x^2}\,dx.$$
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
@@ -654,13 +742,18 @@
           </div>
           <div class="split-note-side">
             <p><strong class="accent">分部递推与特值</strong></p>
-            <p>分部积分：$\Gamma(s+1) = -\int_0^{+\infty}x^s\,de^{-x} = \bigl[-x^s e^{-x}\bigr]_0^{+\infty} + s\int_0^{+\infty}x^{s-1}e^{-x}\,dx = s\Gamma(s)$。<br>由 $\Gamma(1)=\int_0^{+\infty}e^{-x}\,dx=1$ 逐次递推得 $\Gamma(n+1)=n!\ (n\in\mathbb{N}_+)$。</p>
+            $$\begin{aligned}
+              \Gamma(s+1) &amp;= -\int_0^{+\infty}x^s\,de^{-x} \\
+                          &amp;= \bigl[-x^s e^{-x}\bigr]_0^{+\infty} + s\int_0^{+\infty}x^{s-1}e^{-x}\,dx = s\Gamma(s).
+            \end{aligned}$$
+            <p>由 $\Gamma(1)=\int_0^{+\infty}e^{-x}\,dx=1$ 逐次递推得 $\Gamma(n+1)=n!\ (n\in\mathbb{N}_+)$。</p>
           </div>
         </div>
 
         <ul class="outline">
           <li>
-            <span class="tag tag--eg">2018–2019 T9</span>已知 Dirichlet 积分 $\displaystyle\int_0^{+\infty}\frac{\sin x}{x}\,dx=\frac{\pi}{2}$，求 $\displaystyle I=\int_0^{+\infty}\frac{\sin^2 x}{x^2}\,dx$。
+            <span class="tag tag--eg">2018–2019 T9</span>已知 Dirichlet 积分 $\int_0^{+\infty}\frac{\sin x}{x}\,dx=\frac{\pi}{2}$，求反常积分：
+            $$I = \int_0^{+\infty}\frac{\sin^2 x}{x^2}\,dx.$$
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
@@ -670,7 +763,8 @@
             </details>
           </li>
           <li>
-            <span class="tag tag--eg">2019–2020 T9</span>计算反常积分 $\displaystyle I = \int_1^{+\infty}\frac{dx}{x\sqrt{1+x^4}}$。
+            <span class="tag tag--eg">2019–2020 T9</span>计算反常积分：
+            $$I = \int_1^{+\infty}\frac{dx}{x\sqrt{1+x^4}}.$$
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
@@ -680,7 +774,8 @@
             </details>
           </li>
           <li>
-            <span class="tag tag--eg">2016–2017 二-3</span>计算反常积分 $\displaystyle I = \int_0^{+\infty}\frac{dx}{1+x^4}$。
+            <span class="tag tag--eg">2016–2017 二-3</span>计算反常积分：
+            $$I = \int_0^{+\infty}\frac{dx}{1+x^4}.$$
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">

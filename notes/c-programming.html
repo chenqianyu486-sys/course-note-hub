@@ -131,7 +131,10 @@
         </section>
 
         <ul class="outline">
-          <li><strong>为何负数多 1 个</strong>：补码用全 <code>0</code> 唯一表示 <code>0</code>，原码的 <code>-0</code> 位模式（如 <code>1000 0000</code>）转而表示最小负数 $-2^{8n-1}$。量级速查：$2^8=256$，$2^{16}=65536$，$2^{32}\approx 4.29\times 10^9$，$2^{64}\approx 1.84\times 10^{19}$。</li>
+          <li><strong>为何负数多 1 个</strong>：补码用全 <code>0</code> 唯一表示 <code>0</code>，原码的 <code>-0</code> 位模式（如 <code>1000 0000</code>）转而表示最小负数 $-2^{8n-1}$。
+            <span class="line-break"><strong>量级速查</strong>：</span>
+            $$2^8=256,\qquad 2^{16}=65536,\qquad 2^{32}\approx 4.29\times 10^9,\qquad 2^{64}\approx 1.84\times 10^{19}.$$
+          </li>
           <li><strong>循环溢出与位模式不变</strong>：无符号数按模 $2^{8n}$ 从 <code>0</code>（而非 <code>1</code>）回绕：<code>unsigned short</code> 赋 <code>65535</code> 正常，<code>65536→0</code>，<code>65537→1</code>；<code>0 - 1</code> 或 <code>(unsigned)-1</code> 得全 <code>1</code> 最大值。<span class="warn">同宽有/无符号强转不改底层位串</span>，输出形态由格式符决定：
             <pre><code>int x = -1; // 0xFFFFFFFF
 printf("%d %u\n", (unsigned int)x, (unsigned int)x); // 输出：-1 4294967295</code></pre>
@@ -330,7 +333,13 @@ void modifyPointer(int **ptr) { *ptr = NULL; /* 修改调用者指针本身 */ }
 
         <h2 id="sec-4-3">4.3 <code>typedef</code> 复杂声明四步法</h2>
         <section class="knot knot--def" id="def-typedef">
-          <p><span class="knot-label">Definition 2</span><span class="knot-title">（复杂指针 <code>typedef</code> 四步法）</span><span class="knot-dot">.</span> ① 写目标对象普通声明；② 标识符换为 <code>(*p)</code>；③ 句首加 <code>typedef</code>；④ 将 <code>p</code> 换为类型别名。</p>
+          <p><span class="knot-label">Definition 2</span><span class="knot-title">（复杂指针 <code>typedef</code> 四步法）</span><span class="knot-dot">.</span></p>
+          <ul class="outline">
+            <li>① 写目标对象普通声明；</li>
+            <li>② 标识符换为 <code>(*p)</code>；</li>
+            <li>③ 句首加 <code>typedef</code>；</li>
+            <li>④ 将 <code>p</code> 换为类型别名。</li>
+          </ul>
         </section>
         <pre><code>/* 函数指针：接收 int、返回 char * */
 char *f(int x);                  // ① 普通声明
@@ -627,8 +636,24 @@ if (scanf("%49s", str) == 1) {
         <h2 id="sec-7-3">7.3 课堂调试原题：倒置求和、对称数位与走迷宫</h2>
         <ul class="outline">
           <li><span class="step-mark">1°</span><strong>区间倒置求和</strong>：单趟 <code>res = res * 10 + num % 10; num /= 10;</code> 直接倒置（无需先数位数），结果与区间和均用 <code>long long</code> 防溢出。</li>
-          <li><span class="step-mark">2°</span><strong>八/十六进制对称数位填空</strong>：给定 <code>c = a * b</code>，使 <code>f(a)</code> 与 <code>g(c)</code> 同时为真。<code>g(c)</code> 中 <code>b</code> 初值 <code>0xB</code>，每轮剥离十六进制首尾并要求二者均等于 <code>b + 1</code> 后自增，4 轮恰好归零，故四对首尾依次为 <code>C/D/E/F</code>，唯一得 $c = \text{0xCDEFFEDC} = 3\,455\,057\,628$；<code>f(a)</code> 剥离 2 轮八进制首尾要求两数和为 8，在 $c$ 的因数中筛选得唯一 4 位八进制解 $a = (3715)_8 = 1997$、$b = c / a = 1\,730\,124$。<span class="anno">（整型拆位忌用浮点 <code>pow/log</code> 以防舍入误差；且原题 <code>f(x)</code> 仅判 <code>count == 2</code> 未判 <code>x == 0</code>，5 位八进制因数 <code>027316</code> 即 <code>a = 11982, b = 288354</code> 提前 <code>break</code> 也能输出 <code>Yes</code>）</span></li>
-          <li><span class="step-mark">3°</span><strong>8×8 走迷宫</strong>：<code>0</code> 为通路、<code>1</code> 为墙，从 <code>(0,0)</code> 走到右边界 <code>col == 7</code>，记录上一步 <code>former</code> 防折返，每 8 个坐标换行输出。<strong>原稿出错原因与修复</strong>：原代码将上、下、左、右四个 <code>if</code> 并列写在同一轮循环内，只要前面某方向成功移动并改写了 <code>now</code>，后面的 <code>if</code> 会继续拿新坐标连走多步，且向右试探前未判断 <code>now.col != 7</code> 极易越界读 <code>mg[r][8]</code>；改用方向数组统一做 <code>0 &lt;= nr, nc &lt; 8</code> 边界检查，走一步后立即 <code>break</code>，四方向无路时退出防死循环。若迷宫存在岔路或死胡同，仅记 <code>former</code> 不够，须配合 <code>vis[8][8]</code> 改用 DFS 回溯或 BFS。</li>
+          <li><span class="step-mark">2°</span><strong>八/十六进制对称数位填空</strong>：给定 <code>c = a * b</code>，使 <code>f(a)</code> 与 <code>g(c)</code> 同时为真：
+            <ul class="outline">
+              <li><strong>推导 $c$</strong>：<code>g(c)</code> 中 <code>b</code> 初值 <code>0xB</code>，每轮剥离十六进制首尾并要求二者均等于 <code>b + 1</code> 后自增，4 轮恰好归零，故四对首尾依次为 <code>C/D/E/F</code>，唯一得
+                $$c = \text{0xCDEFFEDC} = 3\,455\,057\,628.$$
+              </li>
+              <li><strong>推导 $a, b$</strong>：<code>f(a)</code> 剥离 2 轮八进制首尾要求两数和为 8，在 $c$ 的因数中筛选得唯一 4 位八进制解：
+                $$a = (3715)_8 = 1997,\qquad b = \frac{c}{a} = 1\,730\,124.$$
+              </li>
+            </ul>
+            <span class="anno anno--block">整型拆位忌用浮点 <code>pow/log</code> 以防舍入误差；且原题 <code>f(x)</code> 仅判 <code>count == 2</code> 未判 <code>x == 0</code>，5 位八进制因数 <code>027316</code> 即 <code>a = 11982, b = 288354</code> 提前 <code>break</code> 也能输出 <code>Yes</code>。</span>
+          </li>
+          <li><span class="step-mark">3°</span><strong>8×8 走迷宫</strong>：<code>0</code> 为通路、<code>1</code> 为墙，从 <code>(0,0)</code> 走到右边界 <code>col == 7</code>，记录上一步 <code>former</code> 防折返，每 8 个坐标换行输出。
+            <ul class="outline">
+              <li><strong>原稿出错原因</strong>：原代码将上、下、左、右四个 <code>if</code> 并列写在同一轮循环内，只要前面某方向成功移动并改写了 <code>now</code>，后面的 <code>if</code> 会继续拿新坐标连走多步，且向右试探前未判断 <code>now.col != 7</code> 极易越界读 <code>mg[r][8]</code>；</li>
+              <li><strong>修复方案</strong>：改用方向数组统一做 <code>0 &lt;= nr, nc &lt; 8</code> 边界检查，走一步后立即 <code>break</code>，四方向无路时退出防死循环；</li>
+              <li><strong>岔路拓展</strong>：若迷宫存在岔路或死胡同，仅记 <code>former</code> 不够，须配合 <code>vis[8][8]</code> 改用 DFS 回溯或 BFS。</li>
+            </ul>
+          </li>
         </ul>
         <details class="answer">
           <summary>完整代码与要点（倒置求和 &amp; 8×8 走迷宫修正版）</summary>

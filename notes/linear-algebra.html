@@ -132,7 +132,8 @@
           <li><strong>基本运算</strong>：加法满足交换律与结合律；乘法 $A_{m\times n}B_{n\times t}$（左列数 $=$ 右行数）满足结合律与分配律，但<span class="warn">不交换、无消去律</span>（非零 $AB=O$ 称左、右零因子）；对角阵 $\operatorname{diag}(\lambda_1,\dots,\lambda_n)$、单位阵 $E_n$、方阵幂 $A^k$（$A^0=E$）</li>
           <li><strong>转置与对称</strong>：$(A_1\cdots A_k)^T = A_k^T\cdots A_1^T$（逆序），$r(A^T)=r(A)$，$|A^T|=|A|$；对<span class="warn">方阵</span> $A\in\mathbb{P}^{n\times n}$，$A^T=A$ 称对称阵，$A^T=-A$ 称反对称阵（主对角元必全为 $0$）</li>
           <li><strong>乘积行列式</strong>：$|AB| = |A||B|$
-            <span class="anno anno--block">分块简证：$|A||B| = \begin{vmatrix} A &amp; O \\ -E &amp; B \end{vmatrix} \xrightarrow{C_2 + C_1 B} \begin{vmatrix} A &amp; AB \\ -E &amp; O \end{vmatrix} = (-1)^n \begin{vmatrix} -E &amp; O \\ A &amp; AB \end{vmatrix} = |AB|$。</span>
+            <span class="anno anno--block">分块简证：</span>
+            $$|A||B| = \begin{vmatrix} A &amp; O \\ -E &amp; B \end{vmatrix} \xrightarrow{C_2 + C_1 B} \begin{vmatrix} A &amp; AB \\ -E &amp; O \end{vmatrix} = (-1)^n \begin{vmatrix} -E &amp; O \\ A &amp; AB \end{vmatrix} = |AB|.$$
           </li>
         </ul>
 
@@ -180,10 +181,20 @@
           <li><strong>分块运算</strong>：可加需分块一致；可乘需左列分块 $=$ 右行分块；分块转置须<strong>既换块位又各块转置</strong>；准对角阵 $\operatorname{diag}(A_1,\dots,A_k)$ 按块相乘，行列式 $\prod |A_i|$，逆阵 $\operatorname{diag}(A_1^{-1},\dots,A_k^{-1})$</li>
           <li><strong>初等阵与“左行右列”</strong>：逆矩阵即把该变换还原的同类型初等阵——$E_{st}^{-1}=E_{st}$，$E_s(k)^{-1}=E_s(\tfrac{1}{k})$，$E_{st}(k)^{-1}=E_{st}(-k)$
             <ul class="outline">
-              <li><span class="hl">左乘行变换，右乘列变换</span>：$E_{st}(k)$ 左乘把第 $t$ 行乘 $k$ 加至第 $s$ 行，右乘把第 $s$ 列乘 $k$ 加至第 $t$ 列；分块初等变换（如左乘 $\begin{pmatrix}E&amp;P\\O&amp;E\end{pmatrix}$ 或 $\begin{pmatrix}P&amp;O\\O&amp;E\end{pmatrix}$，注意块尺寸兼容）本质仍是乘可逆阵，不改变秩</li>
+              <li><span class="hl">左乘行变换，右乘列变换</span>：$E_{st}(k)$ 左乘把第 $t$ 行乘 $k$ 加至第 $s$ 行，右乘把第 $s$ 列乘 $k$ 加至第 $t$ 列</li>
+              <li><strong>分块初等变换</strong>（注意块尺寸兼容）本质仍是乘可逆阵，不改变秩，例如左乘：
+                $$\begin{pmatrix} E &amp; P \\ O &amp; E \end{pmatrix} \qquad \text{或} \qquad \begin{pmatrix} P &amp; O \\ O &amp; E \end{pmatrix}.$$
+              </li>
             </ul>
           </li>
-          <li><strong>秩与相抵标准形</strong>：$r(A)$ 为最高阶非零子式阶数（阶梯形中即阶梯头数）；$r(A)=r \iff \exists$ 可逆阵 $P,Q$ 使 $PAQ = \begin{pmatrix} E_r &amp; O \\ O &amp; O \end{pmatrix}$（唯一）；同型阵相抵 $A \stackrel{R}{\sim} B \iff r(A)=r(B)$</li>
+          <li><strong>秩与相抵标准形</strong>：
+            <ul class="outline">
+              <li>$r(A)$ 为最高阶非零子式阶数（阶梯形中即阶梯头数）；同型阵相抵 $A \stackrel{R}{\sim} B \iff r(A)=r(B)$</li>
+              <li>$r(A)=r \iff \exists$ 可逆阵 $P,Q$ 使（相抵标准形唯一）：
+                $$PAQ = \begin{pmatrix} E_r &amp; O \\ O &amp; O \end{pmatrix}.$$
+              </li>
+            </ul>
+          </li>
           <li><strong>拼块求逆与解方程</strong>：
             <span class="sidenote-wrap">
               <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">!</button>
@@ -198,24 +209,33 @@
         <section class="knot knot--thm" id="thm-rank-ineq">
           <p><span class="knot-label">Theorem 1</span><span class="knot-title">（矩阵秩核心不等式组）</span><span class="knot-dot">.</span></p>
           <ul class="outline">
-            <li><span class="step-mark">1°</span><strong>保秩与分块引理</strong>：$P,Q$ 可逆 $\implies r(PAQ)=r(A)$；$r\begin{pmatrix} A &amp; O \\ O &amp; B \end{pmatrix} = r(A) + r(B)$</li>
-            <li><span class="step-mark">2°</span><strong>次可加性</strong>：$r(A+B) \le r(A)+r(B)$ <span class="anno">（构造 $\begin{pmatrix} A &amp; O \\ A+B &amp; B \end{pmatrix}$ 消元）</span></li>
+            <li><span class="step-mark">1°</span><strong>保秩与分块引理</strong>：$P,Q$ 可逆 $\implies r(PAQ)=r(A)$，且
+              $$r\begin{pmatrix} A &amp; O \\ O &amp; B \end{pmatrix} = r(A) + r(B).$$
+            </li>
+            <li><span class="step-mark">2°</span><strong>次可加性</strong>：$r(A+B) \le r(A)+r(B)$ <span class="anno">（构造分块阵消元，见下证）</span></li>
             <li><span class="step-mark">3°</span><strong>乘积上界</strong>：$r(AB) \le \min\{r(A),\, r(B)\}$</li>
-            <li><span class="step-mark">4°</span><strong>Frobenius 不等式</strong>：$r(ABC) \ge r(AB)+r(BC)-r(B)$ <span class="anno">（构造 $\begin{pmatrix} B &amp; BC \\ AB &amp; O \end{pmatrix}$）</span></li>
+            <li><span class="step-mark">4°</span><strong>Frobenius 不等式</strong>：$r(ABC) \ge r(AB)+r(BC)-r(B)$ <span class="anno">（构造分块阵消元，见下证）</span></li>
             <li><span class="step-mark">5°</span><strong>Sylvester 不等式</strong>：$A_{m\times n},B_{n\times p} \implies r(AB) \ge r(A)+r(B)-n$ <span class="anno">（取中间阵 $E_n$）</span></li>
           </ul>
         </section>
         <ul class="outline">
           <li><strong>直观理解</strong>：$AB$ 每列都是 $A$ 列的线性组合（$r(AB)\le r(A)$），每行都是 $B$ 行的线性组合（$r(AB)\le r(B)$）；Sylvester 下界说明将 $B$ 的 $r(B)$ 维列空间经 $A$ 映射，至多被 $A$ 的零空间压缩掉 $n-r(A)$ 维，故 $r(AB)\ge r(B)-(n-r(A))$</li>
           <li><strong>实阵秩恒等式</strong>：$A \in \mathbb{R}^{m\times n} \implies r(A) = r(A^T) = r(A^TA) = r(AA^T)$
-            <span class="anno anno--block">推导：若 $A^TAX=O$，左乘 $X^T$ 得 $\|AX\|^2=X^TA^TAX=0 \implies AX=O$，两齐次方程组同解故秩相等；换 $A$ 为 $A^T$ 即得 $r(AA^T)=r(A)$。</span>
+            <span class="anno anno--block">推导：若 $A^TAX=O$，左乘 $X^T$ 得</span>
+            $$\|AX\|^2 = X^TA^TAX = 0 \implies AX = O,$$
+            <span class="anno anno--block">故两齐次方程组同解、秩相等；换 $A$ 为 $A^T$ 即得 $r(AA^T)=r(A)$。</span>
           </li>
           <li><strong>迹的循环不变性</strong>：只要乘积有意义，恒有 $\operatorname{tr}(A_1A_2\cdots A_m) = \operatorname{tr}(A_mA_1\cdots A_{m-1})$</li>
         </ul>
         <details class="answer"><summary>Theorem 1 证明骨架（分块初等变换）</summary><div class="answer-body">
           <p><strong>分块引理</strong>：将 $A,B$ 分别化相抵标准形，再把零行零列移至末尾即化为 $\operatorname{diag}(E_{r(A)+r(B)},O)$。</p>
-          <p><strong>次可加性</strong>：$r(A+B) \le r\begin{pmatrix} A &amp; O \\ A+B &amp; B \end{pmatrix} \xrightarrow{R_2-R_1} r\begin{pmatrix} A &amp; O \\ B &amp; B \end{pmatrix} \xrightarrow{C_1-C_2} r\begin{pmatrix} A &amp; O \\ O &amp; B \end{pmatrix} = r(A)+r(B)$。</p>
-          <p><strong>Frobenius 与 Sylvester</strong>：对 $M=\begin{pmatrix} B &amp; BC \\ AB &amp; O \end{pmatrix}$ 先作行变换 $R_2-AR_1$ 再作列变换 $C_2-C_1C$，化为 $\begin{pmatrix} B &amp; O \\ O &amp; -ABC \end{pmatrix}$，得 $r(M)=r(B)+r(ABC)$；另将 $BC,AB$ 分别化相抵标准形可取出 $r(BC)+r(AB)$ 阶非零子式 $\begin{vmatrix}\tilde{B}_{11} &amp; E_{r(BC)} \\ E_{r(AB)} &amp; O\end{vmatrix}=\pm 1$，故 $r(B)+r(ABC)\ge r(AB)+r(BC)$。取中间阵为 $E_n$ 即得 Sylvester 不等式。</p>
+          <p><strong>次可加性</strong>：</p>
+          $$r(A+B) \le r\begin{pmatrix} A &amp; O \\ A+B &amp; B \end{pmatrix} \xrightarrow{R_2-R_1} r\begin{pmatrix} A &amp; O \\ B &amp; B \end{pmatrix} \xrightarrow{C_1-C_2} r\begin{pmatrix} A &amp; O \\ O &amp; B \end{pmatrix} = r(A)+r(B).$$
+          <p><strong>Frobenius 与 Sylvester</strong>：对分块阵 $M$ 先作行变换 $R_2-AR_1$ 再作列变换 $C_2-C_1C$：</p>
+          $$M = \begin{pmatrix} B &amp; BC \\ AB &amp; O \end{pmatrix} \xrightarrow{\substack{R_2-AR_1 \\ C_2-C_1C}} \begin{pmatrix} B &amp; O \\ O &amp; -ABC \end{pmatrix} \implies r(M) = r(B) + r(ABC).$$
+          <p>另将 $BC,AB$ 分别化相抵标准形，可取出 $r(BC)+r(AB)$ 阶非零子式：</p>
+          $$\begin{vmatrix} \tilde{B}_{11} &amp; E_{r(BC)} \\ E_{r(AB)} &amp; O \end{vmatrix} = \pm 1 \implies r(B) + r(ABC) \ge r(AB) + r(BC).$$
+          <p>取中间阵 $B=E_n$ 即得 Sylvester 不等式。</p>
         </div></details>
       </section>
 
@@ -226,13 +246,26 @@
         <h2 id="sec-3-1">3.1 线性空间与子空间</h2>
         <ul class="outline">
           <li><strong>线性空间</strong>：数域 $\mathbb{P}$ 上非空集合 $V$ 对加法、数乘封闭且满足 8 条公理（加法交换、结合、零元 $\theta$、负元；数乘 $1\cdot\alpha=\alpha$、结合律及关于数与向量的两分配律）</li>
-          <li><strong>子空间判定</strong>：$W \subseteq V$ 须满足 <span class="step-mark">1°</span> 非空（常验 $\theta \in W$）、<span class="step-mark">2°</span> 加法封闭、<span class="step-mark">3°</span> 数乘封闭</li>
+          <li><strong>子空间判定</strong>：$W \subseteq V$ 须满足：
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>非空（常验 $\theta \in W$）</li>
+              <li><span class="step-mark">2°</span>加法封闭</li>
+              <li><span class="step-mark">3°</span>数乘封闭</li>
+            </ul>
+          </li>
           <li><strong>张成子空间</strong>：$L(\alpha_1,\dots,\alpha_s) = \operatorname{span}(\alpha_1,\dots,\alpha_s) = \left\{\sum_{i=1}^s c_i\alpha_i \;\middle|\; c_i\in\mathbb{P}\right\}$</li>
         </ul>
 
         <h2 id="sec-3-2">3.2 向量组的线性关系</h2>
         <ul class="outline">
-          <li><strong>线性表示与线性相关</strong>：$\beta=\sum_{i=1}^s c_i\alpha_i \iff (\alpha_1,\dots,\alpha_s)X=\beta$ 有解；$\alpha_1,\dots,\alpha_s$ <span class="mark-key">线性相关</span> $\iff \exists$ 不全为零的 $c_i$ 使 $\sum c_i\alpha_i=\theta \iff (\alpha_1,\dots,\alpha_s)X=O$ 有非零解 $\iff r(\alpha_1,\dots,\alpha_s) &lt; s$</li>
+          <li><strong>线性表示与线性相关</strong>：
+            <ul class="outline">
+              <li><strong>线性表示</strong>：$\beta=\sum_{i=1}^s c_i\alpha_i \iff (\alpha_1,\dots,\alpha_s)X=\beta$ 有解</li>
+              <li><strong>线性相关</strong>：$\alpha_1,\dots,\alpha_s$ <span class="mark-key">线性相关</span>等价于：
+                $$\exists\text{ 不全为零的 }c_i\text{ 使 }\sum_{i=1}^s c_i\alpha_i=\theta \iff (\alpha_1,\dots,\alpha_s)X=O\text{ 有非零解} \iff r(\alpha_1,\dots,\alpha_s) &lt; s.$$
+              </li>
+            </ul>
+          </li>
           <li><strong>核心定理</strong>：
             <ul class="outline">
               <li><span class="step-mark">1°</span>单向量相关 $\iff$ 为 $\theta$；含 $\theta$ 必相关；$s\ge 2$ 时相关 $\iff \exists\alpha_i$ 可由其余 $s-1$ 个向量线性表示 <span class="anno">（几何意义：$\mathbb{R}^2$ 共线、$\mathbb{R}^3$ 共面）</span></li>
@@ -278,7 +311,10 @@
                 </span>
                 $$(\beta_1,\dots,\beta_n) = (\alpha_1,\dots,\alpha_n)M$$
               </li>
-              <li><strong>坐标变换推导</strong>：同一向量在两基下相等：$v = (\alpha_1,\dots,\alpha_n)x = (\beta_1,\dots,\beta_n)y = (\alpha_1,\dots,\alpha_n)My$，由坐标唯一性立得 $x=My \iff y=M^{-1}x$</li>
+              <li><strong>坐标变换推导</strong>：同一向量在两基下相等：
+                $$v = (\alpha_1,\dots,\alpha_n)x = (\beta_1,\dots,\beta_n)y = (\alpha_1,\dots,\alpha_n)My,$$
+                由坐标唯一性立得 $x=My \iff y=M^{-1}x$
+              </li>
             </ul>
           </div>
           <div class="split-note-side">
@@ -308,7 +344,13 @@
 
         <h2 id="sec-4-2">4.2 方程组解空间结构</h2>
         <ul class="outline">
-          <li><strong>非齐次 $AX=b$（$A_{m\times n}$）判定</strong>：有解 $\iff r(A)=r(A\mid b)$；无解 $\iff r(A)&lt;r(A\mid b)$；唯一解 $\iff r(A)=r(A\mid b)=n$ <span class="anno">（$n$ 阶方阵只需 $r(A)=n$）</span>；无穷多解 $\iff r(A)=r(A\mid b)&lt;n$</li>
+          <li><strong>非齐次 $AX=b$（$A_{m\times n}$）判定</strong>：
+            <ul class="outline">
+              <li>有解 $\iff r(A)=r(A\mid b)$；无解 $\iff r(A)&lt;r(A\mid b)$</li>
+              <li>唯一解 $\iff r(A)=r(A\mid b)=n$ <span class="anno">（$n$ 阶方阵只需 $r(A)=n$）</span></li>
+              <li>无穷多解 $\iff r(A)=r(A\mid b)&lt;n$</li>
+            </ul>
+          </li>
           <li><strong>齐次 $AX=O$</strong>：解集 $W$ 是 $\mathbb{P}^n$ 的子空间，$\dim W = n-r(A)$（自由未知量个数），其基称<span class="mark-key">基础解系</span>（同解方程组解空间维数相等）</li>
           <li><strong>非齐次 $AX=b$</strong>：解集是导出组解空间 $W$ 沿特解 $\varepsilon_0$ 的平移（$b\neq O$ 时不含零元，非子空间）：
             $$S = \{\varepsilon_0 + \varepsilon \mid A\varepsilon = O\} = \varepsilon_0 + W.$$
@@ -325,8 +367,19 @@
 
         <h2 id="sec-4-3">4.3 公共解与同解判定</h2>
         <ul class="outline">
-          <li><strong>公共解</strong>：联立方程组 $\begin{pmatrix} A \\ B \end{pmatrix} X = O$，解空间维数 $n - r\begin{pmatrix} A \\ B \end{pmatrix}$</li>
-          <li><strong>包含与同解</strong>：包含 $S_A \subseteq S_B \iff r(A) = r\begin{pmatrix} A \\ B \end{pmatrix}$；同解 $S_A = S_B \iff r(A) = r(B) = r\begin{pmatrix} A \\ B \end{pmatrix}$ <span class="anno">（两阵行向量组等价，张成同一行空间）</span></li>
+          <li><strong>公共解</strong>：联立方程组，其解空间维数为：
+            $$\begin{pmatrix} A \\ B \end{pmatrix} X = O, \qquad \dim S = n - r\begin{pmatrix} A \\ B \end{pmatrix}.$$
+          </li>
+          <li><strong>包含与同解</strong> <span class="anno">（同解即两阵行向量组等价，张成同一行空间）</span>：
+            <ul class="outline">
+              <li>包含：
+                $$S_A \subseteq S_B \iff r(A) = r\begin{pmatrix} A \\ B \end{pmatrix};$$
+              </li>
+              <li>同解：
+                $$S_A = S_B \iff r(A) = r(B) = r\begin{pmatrix} A \\ B \end{pmatrix}.$$
+              </li>
+            </ul>
+          </li>
         </ul>
       </section>
 
@@ -348,7 +401,13 @@
               <li><strong>三角不等式</strong>：$|\alpha+\beta| \le |\alpha|+|\beta|$（<span class="warn">取等 $\iff$ 同向线性相关</span>，即其一为另一的非负倍）</li>
             </ul>
             <details class="answer"><summary>二次式判别式证明</summary><div class="answer-body">
-              <p>若 $\alpha,\beta$ 无关，则 $\forall t\in\mathbb{R},\, |\alpha+t\beta|^2 = |\beta|^2 t^2 + 2(\alpha,\beta)t + |\alpha|^2 &gt; 0$，判别式 $\Delta = 4(\alpha,\beta)^2 - 4|\alpha|^2|\beta|^2 &lt; 0 \implies |(\alpha,\beta)| &lt; |\alpha||\beta|$。再由 $|\alpha+\beta|^2 = |\alpha|^2+|\beta|^2+2(\alpha,\beta) \le (|\alpha|+|\beta|)^2$ 开方得三角不等式，取等要求 $(\alpha,\beta)=|\alpha||\beta|$（同向线性相关）。</p>
+              <p>若 $\alpha,\beta$ 线性无关，则 $\forall t\in\mathbb{R}$，</p>
+              $$|\alpha+t\beta|^2 = |\beta|^2 t^2 + 2(\alpha,\beta)t + |\alpha|^2 &gt; 0,$$
+              <p>判别式满足：</p>
+              $$\Delta = 4(\alpha,\beta)^2 - 4|\alpha|^2|\beta|^2 &lt; 0 \implies |(\alpha,\beta)| &lt; |\alpha||\beta|.$$
+              <p>再由</p>
+              $$|\alpha+\beta|^2 = |\alpha|^2 + |\beta|^2 + 2(\alpha,\beta) \le (|\alpha|+|\beta|)^2$$
+              <p>开方得三角不等式，取等要求 $(\alpha,\beta)=|\alpha||\beta|$（同向线性相关）。</p>
             </div></details>
           </li>
           <li><strong>度量矩阵</strong>：基 $\{\varepsilon_i\}$ 下 $A=((\varepsilon_i,\varepsilon_j))$ 对称，$(\alpha,\beta)=X^TAY$</li>
@@ -367,7 +426,15 @@
         <h2 id="sec-5-3">5.3 正交矩阵</h2>
         <ul class="outline">
           <li><strong>定义</strong>：$A^TA = E \iff A^T = A^{-1} \iff$ 列（行）向量构成 $\mathbb{R}^n$ 标准正交基</li>
-          <li><strong>性质</strong>：对乘、转置、逆封闭；$|A|=\pm 1$ <span class="anno">（二维旋转阵 $\begin{pmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{pmatrix}$ 行列式 $+1$）</span>；保内积保距 $(Au,Av)=u^TA^TAv=(u,v)$；两组标准正交基过渡阵 $M$ 必正交 <span class="anno">（因 $\delta_{ij}=(\beta_i,\beta_j)=(M^TM)_{ij}$）</span></li>
+          <li><strong>性质</strong>：
+            <ul class="outline">
+              <li>对乘、转置、逆封闭；$|A|=\pm 1$（二维旋转阵行列式为 $+1$）：
+                $$\begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{pmatrix}$$
+              </li>
+              <li>保内积保距：$(Au,Av)=u^TA^TAv=(u,v)$</li>
+              <li>两组标准正交基的过渡阵 $M$ 必正交 <span class="anno">（因 $\delta_{ij}=(\beta_i,\beta_j)=(M^TM)_{ij}$）</span></li>
+            </ul>
+          </li>
         </ul>
       </section>
 
@@ -383,7 +450,13 @@
               <li>$\sum_{i=1}^n \lambda_i = \operatorname{tr}(A)$，$\prod_{i=1}^n \lambda_i = |A|$；$g(A)\xi=g(\lambda_0)\xi$；<strong>Cayley–Hamilton</strong>：$f_A(A)=O$；$A$ 可逆 $\iff 0$ 非特征值，$A^{-1}\xi=\lambda_0^{-1}\xi$</li>
             </ul>
           </li>
-          <li><strong>三类特殊阵</strong>：幂等阵（$A^2=A$）特征值只能为 $0,1$；幂零阵（$A^k=O$）特征值全 $0$ 且由 $f_A(A)=O$ 必有 $A^n=O,\,r(A^n)=0$；实正交阵实特征值 $\pm 1$（复 $|\lambda|=1$）</li>
+          <li><strong>三类特殊阵</strong>：
+            <ul class="outline">
+              <li><strong>幂等阵</strong>（$A^2=A$）：特征值只能为 $0,1$</li>
+              <li><strong>幂零阵</strong>（$A^k=O$）：特征值全 $0$，且由 $f_A(A)=O$ 必有 $A^n=O,\,r(A^n)=0$</li>
+              <li><strong>实正交阵</strong>：实特征值 $\pm 1$（复特征值 $|\lambda|=1$）</li>
+            </ul>
+          </li>
         </ul>
 
         <h2 id="sec-6-2">6.2 相似对角化</h2>
@@ -400,15 +473,26 @@
         <section class="knot knot--thm" id="thm-sym-diag">
           <p><span class="knot-label">Theorem 3</span><span class="knot-title">（实对称阵正交相似对角化）</span><span class="knot-dot">.</span> 设 $A\in\mathbb{R}^{n\times n}$ 且 $A^T=A$，则：</p>
           <ul class="outline">
-            <li><span class="step-mark">1°</span>由代数基本定理存在复特征值，且特征值必全为<strong>实数</strong>；<span class="step-mark">2°</span>不同特征值子空间两两<strong>正交</strong>（$W_\lambda\perp W_\mu$）；<span class="step-mark">3°</span>存在正交阵 $U$ 使 $U^TAU = U^{-1}AU = \Lambda$</li>
+            <li><span class="step-mark">1°</span>由代数基本定理存在复特征值，且特征值必全为<strong>实数</strong></li>
+            <li><span class="step-mark">2°</span>不同特征值子空间两两<strong>正交</strong>（$W_\lambda\perp W_\mu$）</li>
+            <li><span class="step-mark">3°</span>存在正交阵 $U$ 使 $U^TAU = U^{-1}AU = \Lambda$</li>
           </ul>
         </section>
         <details class="answer"><summary>性质 1°–2° 证明</summary><div class="answer-body">
-          <p><strong>1°</strong>：设 $A\xi=\lambda\xi$（$\xi\neq\theta$），左乘 $\bar{\xi}^T$ 得 $\bar{\xi}^TA\xi=\lambda|\xi|^2$；另由实对称 $\bar{A}^T=A$ 得 $\bar{\xi}^TA\xi=(\overline{A\xi})^T\xi=\bar{\lambda}|\xi|^2$，两式相减得 $(\lambda-\bar{\lambda})|\xi|^2=0 \implies \lambda\in\mathbb{R}$。</p>
-          <p><strong>2°</strong>：$\alpha\in W_\lambda,\beta\in W_\mu$（$\lambda\neq\mu$），则 $\lambda(\alpha,\beta)=(A\alpha,\beta)=\alpha^TA^T\beta=\alpha^TA\beta=\mu(\alpha,\beta) \implies (\alpha,\beta)=0$。</p>
+          <p><strong>1°</strong>：设 $A\xi=\lambda\xi$（$\xi\neq\theta$），左乘 $\bar{\xi}^T$ 得 $\bar{\xi}^TA\xi=\lambda|\xi|^2$；另由实对称 $\bar{A}^T=A$ 得：</p>
+          $$\bar{\xi}^TA\xi = (\overline{A\xi})^T\xi = \bar{\lambda}|\xi|^2 \implies (\lambda-\bar{\lambda})|\xi|^2 = 0 \implies \lambda\in\mathbb{R}.$$
+          <p><strong>2°</strong>：设 $\alpha\in W_\lambda,\ \beta\in W_\mu$（$\lambda\neq\mu$），则：</p>
+          $$\lambda(\alpha,\beta) = (A\alpha,\beta) = \alpha^TA^T\beta = \alpha^TA\beta = \mu(\alpha,\beta) \implies (\alpha,\beta) = 0.$$
         </div></details>
         <ul class="outline">
-          <li><strong>四步流程</strong>：<span class="step-mark">1°</span> 求互异特征值 $\lambda_1,\dots,\lambda_s$ <span class="step-mark step-mark--arrow">⇒</span> <span class="step-mark">2°</span> 解 $(\lambda_i E-A)X=O$ 求基础解系 <span class="step-mark step-mark--arrow">⇒</span> <span class="step-mark">3°</span> 仅需对<strong>重特征值</strong>内部作 Schmidt 正交化，再全部单位化 <span class="anno">（不同特征值间已自动正交）</span> <span class="step-mark step-mark--arrow">⇒</span> <span class="step-mark">4°</span> 按与 $\Lambda$ 对应的列序拼出 $U$</li>
+          <li><strong>四步流程</strong>：
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>求互异特征值 $\lambda_1,\dots,\lambda_s$</li>
+              <li><span class="step-mark">2°</span>解 $(\lambda_i E-A)X=O$ 求各特征子空间的基础解系</li>
+              <li><span class="step-mark">3°</span>仅需对<strong>重特征值</strong>内部作 Schmidt 正交化，再全部单位化 <span class="anno">（不同特征值间已自动正交）</span></li>
+              <li><span class="step-mark">4°</span>按与 $\Lambda$ 对应的列序拼出正交阵 $U$</li>
+            </ul>
+          </li>
         </ul>
       </section>
 
@@ -511,26 +595,39 @@
             </div></details>
           </li>
 
-          <li><strong>题 2（19–20 秋冬 · 两组基与过渡阵）</strong>：$\alpha_1=(1,2,1,0)^T,\,\alpha_2=(1,1,1,2)^T,\,\alpha_3=(3,4,3,4)^T,\,\alpha_4=(1,1,2,1)^T,\,\alpha_5=(4,5,6,4)^T$，$L=\operatorname{span}(\alpha_1,\dots,\alpha_5)$。证 $\beta_1=\{\alpha_1,\alpha_2,\alpha_4\}$ 与 $\beta_2=\{\alpha_2,\alpha_3,\alpha_5\}$ 为 $L$ 的基，并求 $\beta_1\to\beta_2$ 过渡阵。
+          <li><strong>题 2（19–20 秋冬 · 两组基与过渡阵）</strong>：设向量组
+            $$\alpha_1=(1,2,1,0)^T,\quad \alpha_2=(1,1,1,2)^T,\quad \alpha_3=(3,4,3,4)^T,\quad \alpha_4=(1,1,2,1)^T,\quad \alpha_5=(4,5,6,4)^T,$$
+            $L=\operatorname{span}(\alpha_1,\dots,\alpha_5)$。证 $\beta_1=\{\alpha_1,\alpha_2,\alpha_4\}$ 与 $\beta_2=\{\alpha_2,\alpha_3,\alpha_5\}$ 为 $L$ 的基，并求 $\beta_1\to\beta_2$ 过渡阵。
             <details class="answer"><summary>解答</summary><div class="answer-body">
               <p><strong>1° 行最简形求极大无关组</strong>：对 $A=(\alpha_1,\dots,\alpha_5)$ 仅作初等行变换：</p>
               $$\begin{pmatrix} 1 &amp; 1 &amp; 3 &amp; 1 &amp; 4 \\ 2 &amp; 1 &amp; 4 &amp; 1 &amp; 5 \\ 1 &amp; 1 &amp; 3 &amp; 2 &amp; 6 \\ 0 &amp; 2 &amp; 4 &amp; 1 &amp; 4 \end{pmatrix} \longrightarrow \begin{pmatrix} 1 &amp; 0 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 2 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{pmatrix}.$$
               <p>主元在 $1,2,4$ 列，故 $\dim L=3$，$\beta_1$ 为基，且直接读出 $\alpha_3=\alpha_1+2\alpha_2,\,\alpha_5=\alpha_1+\alpha_2+2\alpha_4$。</p>
-              <p><strong>2° 过渡矩阵</strong>：将 $\beta_2$ 在 $\beta_1$ 下的坐标按列排成 $M=\begin{pmatrix}0&amp;1&amp;1\\1&amp;2&amp;1\\0&amp;0&amp;2\end{pmatrix}$，满足 $\beta_2=\beta_1 M$。因 $|M|=-2\neq 0$，$M$ 可逆，故 $\beta_2$ 亦为基且过渡阵为 $M$。</p>
+              <p><strong>2° 过渡矩阵</strong>：将 $\beta_2$ 在 $\beta_1$ 下的坐标按列排成 $M$，满足 $\beta_2=\beta_1 M$：</p>
+              $$M = \begin{pmatrix} 0 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 1 \\ 0 &amp; 0 &amp; 2 \end{pmatrix}.$$
+              <p>因 $|M|=-2\neq 0$，$M$ 可逆，故 $\beta_2$ 亦为基且过渡阵为 $M$。</p>
             </div></details>
           </li>
 
-          <li><strong>题 3（24–25 秋冬 · 含参对称向量组）</strong>：求 $S=\{(a,a,a,b)^T,(a,a,b,a)^T,(a,b,a,a)^T,(b,a,a,a)^T\}$（$a,b$ 不全为 $0$）张成空间的维数与基。
+          <li><strong>题 3（24–25 秋冬 · 含参对称向量组）</strong>：求向量组
+            $$S=\bigl\{(a,a,a,b)^T,\;(a,a,b,a)^T,\;(a,b,a,a)^T,\;(b,a,a,a)^T\bigr\}$$
+            （$a,b$ 不全为 $0$）张成空间的维数与基。
             <details class="answer"><summary>解答</summary><div class="answer-body">
               <p><strong>1° 算行列式</strong>：拼成方阵 $M$，后三行加到首行提 $(3a+b)$，其余行减 $a$ 倍首行得 $|M|=(3a+b)(b-a)^3$。</p>
-              <p><strong>2° 分类讨论</strong>：$b\neq a$ 且 $b\neq -3a$ 时 $|M|\neq 0$，$\dim=4$，全 $4$ 向量成基；$b=a\neq 0$ 时四向量相同，$\dim=1$，基取 $\{(1,1,1,1)^T\}$；$b=-3a\neq 0$ 时四向量之和为零，而前 $3$ 列三阶子式为 $-16a^3\neq 0$，故 $\dim=3$，任取 $3$ 个向量成基。</p>
+              <p><strong>2° 分类讨论</strong>：</p>
+              <ul class="outline">
+                <li>$b\neq a$ 且 $b\neq -3a$ 时 $|M|\neq 0$，$\dim=4$，全 $4$ 向量成基；</li>
+                <li>$b=a\neq 0$ 时四向量相同，$\dim=1$，基取 $\{(1,1,1,1)^T\}$；</li>
+                <li>$b=-3a\neq 0$ 时四向量之和为零，而前 $3$ 列三阶子式为 $-16a^3\neq 0$，故 $\dim=3$，任取 $3$ 个向量成基。</li>
+              </ul>
             </div></details>
           </li>
 
           <li><strong>题 4（19–20 春夏 · 两基同坐标子空间）</strong>：$V$ 有两组基 $\varepsilon,\eta$，证同坐标集 $W$ 为子空间；若 $r(\varepsilon_1-\eta_1,\dots,\varepsilon_n-\eta_n)=r$，求 $\dim W$。
             <details class="answer"><summary>解答</summary><div class="answer-body">
               <p><strong>(a)</strong> $\theta$ 在两基下坐标均为 $O$；若 $\alpha,\beta\in W$ 同坐标为 $x,y$，则 $\alpha+\beta,\,k\alpha$ 在两基下分别同坐标 $x+y,\,kx$，封闭。</p>
-              <p><strong>(b)</strong> 设过渡阵 $\eta=\varepsilon M$，则 $\alpha\in W \iff \sum x_i(\varepsilon_i-\eta_i)=\theta \iff (E-M)x=O$。因 $\varepsilon_i-\eta_i$ 坐标阵恰为 $E-M$，故 $r(E-M)=r$，由坐标同构得 $\dim W = n-r$。</p>
+              <p><strong>(b)</strong> 设过渡阵 $\eta=\varepsilon M$，则</p>
+              $$\alpha\in W \iff \sum_{i=1}^n x_i(\varepsilon_i-\eta_i)=\theta \iff (E-M)x=O.$$
+              <p>因 $\varepsilon_i-\eta_i$ 坐标阵恰为 $E-M$，故 $r(E-M)=r$，由坐标同构得 $\dim W = n-r$。</p>
             </div></details>
           </li>
 
@@ -541,31 +638,66 @@
             </div></details>
           </li>
 
-          <li><strong>题 6（23–24 春夏 · 二阶矩阵交换子空间）</strong>：证 $W=\{X\in\mathbb{R}^{2\times 2}\mid XA=AX\}$ 为子空间，分别对 $A=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}$ 与一般对称阵 $\begin{pmatrix}a&amp;c\\c&amp;b\end{pmatrix}$ 求 $\dim W$ 及基。
+          <li><strong>题 6（23–24 春夏 · 二阶矩阵交换子空间）</strong>：证 $W=\{X\in\mathbb{R}^{2\times 2}\mid XA=AX\}$ 为子空间，分别对以下两矩阵求 $\dim W$ 及基：
+            $$A = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}, \qquad A_{\text{sym}} = \begin{pmatrix} a &amp; c \\ c &amp; b \end{pmatrix}.$$
             <details class="answer"><summary>解答</summary><div class="answer-body">
               <p><strong>(a)</strong> $OA=AO$，且 $(X_1+X_2)A=A(X_1+X_2)$、$(kX_1)A=A(kX_1)$，故为子空间。</p>
-              <p><strong>(b)</strong> 设 $X=\begin{pmatrix}x_1&amp;x_2\\x_3&amp;x_4\end{pmatrix}$。对 $A=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}$，比较 $AX=XA$ 得 $x_3=0,\,x_1=x_4$，基 $\left\{\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix},\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\right\}$，$\dim=2$。对一般对称阵得方程 $c(x_3-x_2)=0,\,c(x_1-x_4)+(b-a)x_2=0,\,c(x_1-x_4)+(b-a)x_3=0$：$a=b$ 且 $c=0$（$A=aE$）时 $\dim=4$；$c=0,a\neq b$ 时 $x_2=x_3=0$，$\dim=2$（基 $\{E_{11},E_{22}\}$）；$c\neq 0$ 时 $x_2=x_3,\,x_1=x_4+\frac{a-b}{c}x_2$，$\dim=2$（基 $\{E,A\}$）。</p>
+              <p><strong>(b)</strong> 设未知矩阵</p>
+              $$X = \begin{pmatrix} x_1 &amp; x_2 \\ x_3 &amp; x_4 \end{pmatrix}.$$
+              <ul class="outline">
+                <li>对 $A$，比较 $AX=XA$ 得 $x_3=0,\,x_1=x_4$，$\dim W = 2$，基为：
+                  $$\left\{\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix},\; \begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}\right\}.$$
+                </li>
+                <li>对一般对称阵，由 $AX=XA$ 得方程组：
+                  $$c(x_3-x_2)=0, \qquad c(x_1-x_4)+(b-a)x_2=0, \qquad c(x_1-x_4)+(b-a)x_3=0.$$
+                  <ul class="outline">
+                    <li>$a=b$ 且 $c=0$（$A=aE$）：$\dim W=4$；</li>
+                    <li>$c=0,\, a\neq b$：$x_2=x_3=0$，$\dim W=2$，基 $\{E_{11},E_{22}\}$；</li>
+                    <li>$c\neq 0$：$x_2=x_3,\, x_1=x_4+\frac{a-b}{c}x_2$，$\dim W=2$，基 $\{E,A\}$。</li>
+                  </ul>
+                </li>
+              </ul>
             </div></details>
           </li>
 
-          <li><strong>题 7（23–24 秋冬 · 三阶幂零阵交换子空间）</strong>：$A=\begin{pmatrix}0&amp;0&amp;0\\1&amp;0&amp;0\\0&amp;1&amp;0\end{pmatrix}$，$W=\{X\in\mathbb{R}^{3\times 3}\mid AX=XA\}$。证 $W$ 为子空间、$B\in W\implies B=b_{11}E+b_{21}A+b_{31}A^2$，求 $\dim W$。
+          <li><strong>题 7（23–24 秋冬 · 三阶幂零阵交换子空间）</strong>：设 $W=\{X\in\mathbb{R}^{3\times 3}\mid AX=XA\}$，其中
+            $$A = \begin{pmatrix} 0 &amp; 0 &amp; 0 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}.$$
+            证 $W$ 为子空间、$B\in W\implies B=b_{11}E+b_{21}A+b_{31}A^2$，求 $\dim W$。
             <details class="answer"><summary>解答</summary><div class="answer-body">
-              <p><strong>1° 展开比较</strong>：$BA=\begin{pmatrix}b_{12}&amp;b_{13}&amp;0\\b_{22}&amp;b_{23}&amp;0\\b_{32}&amp;b_{33}&amp;0\end{pmatrix}$ 与 $AB=\begin{pmatrix}0&amp;0&amp;0\\b_{11}&amp;b_{12}&amp;b_{13}\\b_{21}&amp;b_{22}&amp;b_{23}\end{pmatrix}$ 逐元相等，解得 $b_{12}=b_{13}=b_{23}=0$，$b_{11}=b_{22}=b_{33}$，$b_{21}=b_{32}$，即 $B=b_{11}E+b_{21}A+b_{31}A^2$。</p>
+              <p><strong>1° 展开比较</strong>：计算 $BA$ 与 $AB$ 并逐元相等：</p>
+              $$BA = \begin{pmatrix} b_{12} &amp; b_{13} &amp; 0 \\ b_{22} &amp; b_{23} &amp; 0 \\ b_{32} &amp; b_{33} &amp; 0 \end{pmatrix} = AB = \begin{pmatrix} 0 &amp; 0 &amp; 0 \\ b_{11} &amp; b_{12} &amp; b_{13} \\ b_{21} &amp; b_{22} &amp; b_{23} \end{pmatrix}.$$
+              <p>解得 $b_{12}=b_{13}=b_{23}=0$，$b_{11}=b_{22}=b_{33}$，$b_{21}=b_{32}$，即 $B=b_{11}E+b_{21}A+b_{31}A^2$。</p>
               <p><strong>2° 求维数</strong>：$E,A,A^2$ 非零斜线互不重叠，显然线性无关且张成 $W$，故基为 $\{E,A,A^2\}$，$\dim W=3$。</p>
             </div></details>
           </li>
 
-          <li><strong>题 8（22–23 秋冬 &amp; 24–25 春夏 · 矩阵子空间基与过渡阵）</strong>：(1) 证 $W=\left\{\begin{pmatrix}a&amp;c\\-c&amp;b\end{pmatrix}\right\}$ 为子空间且 $\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix},\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix},\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}$ 为基；(2) $A_1=\begin{pmatrix}2&amp;0\\2&amp;2\end{pmatrix},A_2=\begin{pmatrix}1&amp;1\\1&amp;3\end{pmatrix},A_3=\begin{pmatrix}5&amp;1\\5&amp;7\end{pmatrix},A_4=\begin{pmatrix}0&amp;2\\0&amp;4\end{pmatrix}$，求 $\{A_1,A_2\}\to\{A_3,A_4\}$ 过渡阵及 $\dim\operatorname{span}(A_1,2A_3,3A_3-A_4)$。
+          <li><strong>题 8（22–23 秋冬 &amp; 24–25 春夏 · 矩阵子空间基与过渡阵）</strong>：
+            <ul class="outline">
+              <li><strong>(1)</strong> 证 $W$ 为子空间且以下三阵构成其一组基：
+                $$W = \left\{\begin{pmatrix} a &amp; c \\ -c &amp; b \end{pmatrix}\right\}, \qquad \alpha_1 = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{pmatrix},\; \alpha_2 = \begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{pmatrix},\; \alpha_3 = \begin{pmatrix} 0 &amp; 1 \\ -1 &amp; 0 \end{pmatrix}.$$
+              </li>
+              <li><strong>(2)</strong> 给定下列四阵，求 $\{A_1,A_2\}\to\{A_3,A_4\}$ 的过渡阵及 $\dim\operatorname{span}(A_1,2A_3,3A_3-A_4)$：
+                $$A_1 = \begin{pmatrix} 2 &amp; 0 \\ 2 &amp; 2 \end{pmatrix},\; A_2 = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 3 \end{pmatrix},\; A_3 = \begin{pmatrix} 5 &amp; 1 \\ 5 &amp; 7 \end{pmatrix},\; A_4 = \begin{pmatrix} 0 &amp; 2 \\ 0 &amp; 4 \end{pmatrix}.$$
+              </li>
+            </ul>
             <details class="answer"><summary>解答</summary><div class="answer-body">
               <p><strong>(1)</strong> 取 $a=b=c=0$ 得 $O\in W$，加法、数乘均保持副对角元互为相反数；任一 $X=a\alpha_1+b\alpha_2+c\alpha_3$ 表法唯一且 $X=O \iff a=b=c=0$，故构成基，$\dim W=3$。</p>
-              <p><strong>(2)</strong> 解线性表出得 $A_3=2A_1+A_2,\,A_4=-A_1+2A_2$，按列排成过渡阵 $M=\begin{pmatrix}2&amp;-1\\1&amp;2\end{pmatrix}$。三个矩阵均落在二维空间 $\operatorname{span}(A_1,A_2)$ 中，且 $A_1$ 与 $2A_3=4A_1+2A_2$ 不成比例（无关），故维数为 $2$。</p>
+              <p><strong>(2)</strong> 解线性表出得 $A_3=2A_1+A_2,\, A_4=-A_1+2A_2$，按列排成过渡阵：</p>
+              $$M = \begin{pmatrix} 2 &amp; -1 \\ 1 &amp; 2 \end{pmatrix}.$$
+              <p>三个矩阵均落在二维空间 $\operatorname{span}(A_1,A_2)$ 中，且 $A_1$ 与 $2A_3=4A_1+2A_2$ 不成比例（线性无关），故维数为 $2$。</p>
             </div></details>
           </li>
 
           <li><strong>题 9（21–22 秋冬 · 函数空间与 Schmidt 正交化）</strong>：$(0,1)$ 上内积 $(f,g)=\int_0^1 f(x)g(x)\,\mathrm{d}x$。证 $W=\{ax+be^x\}$ 为子空间、$f=x,\,g=x+e^x$ 无关，并化为标准正交基。
             <details class="answer"><summary>解答</summary><div class="answer-body">
               <p><strong>(a–b)</strong> $W=\operatorname{span}(x,e^x)$ 显然为子空间；对 $(c_1+c_2)x+c_2e^x\equiv 0$ 两边求二阶导得 $c_2e^x\equiv 0 \implies c_2=0$，代回得 $c_1=0$，线性无关。</p>
-              <p><strong>(c)</strong> 取 $\beta_1=x$：$(\beta_1,\beta_1)=\frac{1}{3}$，$(g,\beta_1)=\int_0^1(x^2+xe^x)\,\mathrm{d}x=\frac{1}{3}+[xe^x-e^x]_0^1=\frac{4}{3}$，减投影得 $\beta_2=(x+e^x)-4x=e^x-3x$。算模方 $|\beta_2|^2=\int_0^1(e^{2x}-6xe^x+9x^2)\,\mathrm{d}x=\frac{e^2-7}{2}$，单位化得</p>
+              <p><strong>(c)</strong> 取 $\beta_1=x$，算得 $(\beta_1,\beta_1)=\frac{1}{3}$，并计算内积与模方：</p>
+              $$\begin{aligned}
+                (g,\beta_1) &amp;= \int_0^1(x^2+xe^x)\,\mathrm{d}x = \frac{1}{3}+[xe^x-e^x]_0^1 = \frac{4}{3}, \\
+                \beta_2 &amp;= (x+e^x) - \frac{4/3}{1/3}x = e^x - 3x, \\
+                |\beta_2|^2 &amp;= \int_0^1(e^{2x}-6xe^x+9x^2)\,\mathrm{d}x = \frac{e^2-7}{2}.
+              \end{aligned}$$
+              <p>单位化得：</p>
               $$\eta_1(x)=\sqrt{3}\,x, \qquad \eta_2(x)=\sqrt{\frac{2}{e^2-7}}\,(e^x-3x).$$
             </div></details>
           </li>
@@ -577,17 +709,31 @@
             </div></details>
           </li>
 
-          <li><strong>题 11（19–25 · 相似对角化三题）</strong>：(1) $A=\begin{pmatrix}0&amp;0&amp;1\\a&amp;1&amp;b\\1&amp;0&amp;0\end{pmatrix}$ 何时可对角化并求 $P$；(2) $\alpha=(1,2,1)^T,\,A=E-\alpha\alpha^T$ 对角化；(3) $A=\begin{pmatrix}25&amp;0&amp;t\\0&amp;1&amp;0\\0&amp;0&amp;6\end{pmatrix}$ 可对角化条件与标准形。
+          <li><strong>题 11（19–25 · 相似对角化三题）</strong>：
+            <ul class="outline">
+              <li><strong>(1)</strong> 求 $A$ 何时可对角化并求 $P$：
+                $$A = \begin{pmatrix} 0 &amp; 0 &amp; 1 \\ a &amp; 1 &amp; b \\ 1 &amp; 0 &amp; 0 \end{pmatrix}.$$
+              </li>
+              <li><strong>(2)</strong> $\alpha=(1,2,1)^T,\, A=E-\alpha\alpha^T$，将其相似对角化。</li>
+              <li><strong>(3)</strong> 求下列上三角阵可对角化条件与标准形：
+                $$A = \begin{pmatrix} 25 &amp; 0 &amp; t \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 6 \end{pmatrix}.$$
+              </li>
+            </ul>
             <details class="answer"><summary>解答</summary><div class="answer-body">
-              <p><strong>(1)</strong> $|\lambda E-A|=(\lambda-1)^2(\lambda+1)$；可对角化 $\iff \dim W_1=2 \iff r(E-A)=1 \iff a+b=0$。求基础解系得 $\lambda=1$ 对应 $(1,0,1)^T,(0,1,0)^T$，$\lambda=-1$ 对应 $(1,-a,-1)^T$，拼阵 $P=\begin{pmatrix}1&amp;0&amp;1\\0&amp;1&amp;-a\\1&amp;0&amp;-1\end{pmatrix}$，得 $\Lambda=\operatorname{diag}(1,1,-1)$。</p>
-              <p><strong>(2)</strong> $r(\alpha\alpha^T)=1$，故 $\alpha\alpha^T$ 特征值为 $\operatorname{tr}(\alpha\alpha^T)=\alpha^T\alpha=6$（特征向量 $\alpha$）与二重 $0$（由 $\alpha^Tx=0$ 得基础解系 $\xi_1=(-2,1,0)^T,\xi_2=(-1,0,1)^T$）。从而 $A=E-\alpha\alpha^T$ 特征值为 $1,1,-5$，$P=(\xi_1,\xi_2,\alpha)$。</p>
+              <p><strong>(1)</strong> $|\lambda E-A|=(\lambda-1)^2(\lambda+1)$；可对角化 $\iff \dim W_1=2 \iff r(E-A)=1 \iff a+b=0$。求基础解系得 $\lambda=1$ 对应 $(1,0,1)^T,(0,1,0)^T$，$\lambda=-1$ 对应 $(1,-a,-1)^T$，拼阵得：</p>
+              $$P = \begin{pmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; -a \\ 1 &amp; 0 &amp; -1 \end{pmatrix}, \qquad \Lambda = \operatorname{diag}(1,1,-1).$$
+              <p><strong>(2)</strong> $r(\alpha\alpha^T)=1$，故 $\alpha\alpha^T$ 特征值为 $\operatorname{tr}(\alpha\alpha^T)=\alpha^T\alpha=6$（特征向量 $\alpha$）与二重 $0$（由 $\alpha^Tx=0$ 得基础解系 $\xi_1=(-2,1,0)^T,\ \xi_2=(-1,0,1)^T$）。从而 $A=E-\alpha\alpha^T$ 特征值为 $1,1,-5$，$P=(\xi_1,\xi_2,\alpha)$。</p>
               <p><strong>(3)</strong> 上三角阵三特征值 $25,1,6$ 互异，对任意 $t\in\mathbb{R}$ 均可相似对角化，标准形为 $\operatorname{diag}(25,1,6)$。</p>
             </div></details>
           </li>
 
-          <li><strong>题 12（24–25 秋冬 · 参数正定范围）</strong>：$A=\begin{pmatrix}25&amp;0&amp;t\\0&amp;1&amp;0\\0&amp;0&amp;6\end{pmatrix}$，求使 $A+A^T$ 正定的 $t$ 范围。
+          <li><strong>题 12（24–25 秋冬 · 参数正定范围）</strong>：求使 $A+A^T$ 正定的 $t$ 范围，其中
+            $$A = \begin{pmatrix} 25 &amp; 0 &amp; t \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 6 \end{pmatrix}.$$
             <details class="answer"><summary>解答</summary><div class="answer-body">
-              <p>对称阵 $A+A^T=\begin{pmatrix}50&amp;0&amp;t\\0&amp;2&amp;0\\t&amp;0&amp;12\end{pmatrix}$，由顺序主子式全正：$\Delta_1=50&gt;0$，$\Delta_2=100&gt;0$，$\Delta_3=50\cdot 24-2t^2=1200-2t^2&gt;0$，解得 $|t| &lt; 10\sqrt{6}$。</p>
+              <p>构造对称阵并检验全部顺序主子式为正：</p>
+              $$A+A^T = \begin{pmatrix} 50 &amp; 0 &amp; t \\ 0 &amp; 2 &amp; 0 \\ t &amp; 0 &amp; 12 \end{pmatrix},$$
+              $$\Delta_1 = 50 &gt; 0, \qquad \Delta_2 = 100 &gt; 0, \qquad \Delta_3 = 50\cdot 24 - 2t^2 = 1200 - 2t^2 &gt; 0.$$
+              <p>解得 $|t| &lt; 10\sqrt{6}$。</p>
             </div></details>
           </li>
         </ul>

@@ -801,7 +801,14 @@
       padding: 0.24rem 0;
       text-wrap: pretty;
     }
-    .outline > li > .katex-display { margin: 0.65em 0 !important; }
+    .outline > li > .katex-display,
+    .outline li .katex-display,
+    .answer-body .katex-display,
+    .split-note .katex-display,
+    .knot .katex-display {
+      margin: 0.7em 0 !important;
+      padding: 4px 4px 8px;
+    }
     .outline .outline {
       margin: 0.22rem 0 0.28rem 0.45rem;
       padding-left: 1.15rem;
@@ -897,6 +904,9 @@
       align-items: start;
       margin: 0.55rem 0 0.9rem;
     }
+    .split-note > * {
+      min-width: 0;
+    }
     .split-note-side {
       padding: 6px 10px 6px 13px;
       border-left: 1.5px solid var(--hairline);
@@ -910,6 +920,16 @@
     }
     .split-note-side p { margin: 0 0 0.4em; text-indent: 0; }
     .split-note-side p:last-child { margin-bottom: 0; }
+    @media (min-width: 960px) {
+      .split-note.is-wide {
+        margin-inline-end: calc(-1 * (var(--col-gap) + var(--sidenote-width)));
+        grid-template-columns: minmax(0, 1fr) minmax(240px, calc(var(--sidenote-width) + 72px));
+        column-gap: var(--col-gap);
+      }
+      .split-note.is-wide .split-note-side {
+        padding: 8px 12px 8px 14px;
+      }
+    }
 
     /* Inline SVG figures */
     .svg-figure {
@@ -1164,6 +1184,11 @@
       .page-shell { display: block; max-width: none; padding: 0; }
       h1, h2, h3 { break-after: avoid; }
       .knot, .timeline-item, .selftest, .svg-figure, .split-note, .note, .star-note, pre { break-inside: avoid; }
+      .split-note.is-wide {
+        margin-inline-end: 0 !important;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 10px 22px;
+      }
       .katex-display, .table-wrap, pre { mask: none !important; overflow: visible; }
       .sidenote { position: static; display: block; width: auto; margin: 0.4em 0; padding: 0 0 0 10pt; border: none; border-left: 1pt solid var(--hairline); background: none; }
     }
