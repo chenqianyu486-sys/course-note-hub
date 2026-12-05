@@ -13,7 +13,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/lecture.css">
 </head>
-<body>
+<body data-note-id="pde-quiz-review" data-root-prefix="../">
   <a class="skip-link" href="#lectureMain">跳至正文</a>
   <div class="read-progress" aria-hidden="true"></div>
   <div class="mobile-bar">
@@ -27,9 +27,17 @@
     </button>
   </div>
   <aside class="toc-rail" id="tocRail" aria-label="文档目录">
-    <div class="toc-home-wrap"><a class="toc-home-link" href="../index.html">← 返回课程主页</a></div>
+    <div class="toc-nav-hub">
+      <a class="toc-home-link" href="../index.html">← 返回课程主页</a>
+      <details class="toc-course-switcher">
+        <summary>切换课程</summary>
+        <ul class="toc-course-list" id="tocCourseList">
+          <li><a href="../notes/pde-quiz-review.html" aria-current="page">PDE 小测复习手册<span class="toc-course-meta">偏微分方程 · 2026-12-05</span></a></li>
+        </ul>
+      </details>
+    </div>
     <div class="toc-header">
-      <div class="toc-heading">目录</div>
+      <div class="toc-heading">本页目录</div>
       <button class="toc-collapse-btn" type="button" id="tocCollapseBtn" aria-label="收起目录" title="收起目录" aria-expanded="true" aria-controls="tocRail">
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="2" y="2.5" width="12" height="11" rx="1.8"/>
@@ -49,6 +57,13 @@
 
   <div class="page-shell">
     <main class="lecture-main" id="lectureMain" tabindex="-1">
+      <nav class="site-breadcrumb" aria-label="位置导航">
+        <a href="../index.html">课程主页</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span>偏微分方程</span>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-current">小测复习手册</span>
+      </nav>
       <header class="doc-cover">
         <div class="cover-kicker">PDE QUIZ REVIEW HANDBOOK</div>
         <h1 class="cover-title">偏微分方程（PDE）小测复习手册</h1>
@@ -735,9 +750,14 @@
           </div>
         </details>
       </section>
+      <nav class="note-bottom-nav" aria-label="页面底部导航">
+        <a class="note-bottom-link" href="../index.html">← 返回课程主页</a>
+        <a class="note-bottom-link" id="noteBottomTop" href="#lectureMain">↑ 回到顶部</a>
+      </nav>
     </main>
   </div>
 
+  <script defer src="../assets/courses.js"></script>
   <script defer src="../assets/lecture.js"></script>
 </body>
 </html>

@@ -12,27 +12,31 @@
 </head>
 <body>
   <a class="skip-link" href="#hubMain">跳至课程列表</a>
+
+  <header class="hub-topbar">
+    <div class="hub-topbar-inner">
+      <a class="hub-brand" href="index.html">Course Note Hub</a>
+      <nav class="hub-top-links" aria-label="站点导航">
+        <a href="#sec-courses">课程目录</a>
+        <a href="https://github.com/chenqianyu486-sys/course-note-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
   <div class="hub-shell">
     <main id="hubMain" tabindex="-1">
-      <header class="doc-cover">
-        <div class="cover-kicker">COURSE NOTE HUB</div>
-        <h1 class="cover-title">课程复习笔记汇总</h1>
-        <div class="cover-rule" aria-hidden="true"></div>
-        <p class="cover-subtitle">个人课程讲义整理与考前复习手册归档</p>
-        <div class="cover-meta-footer">
-          <span class="cover-author">chenqianyu486-sys</span>
-          <span class="cover-date">持续更新中</span>
-        </div>
-      </header>
-
-      <blockquote class="quoted">
-        <p><strong>免责声明</strong>：本站所有课程笔记均由本人使用 AI 总结个人课堂笔记整理生成，推导或细节可能存在错误与疏漏，仅供学习复习参考。</p>
-        <p><strong>模板致谢</strong>：全站淡彩极简 + Tufte 边注排版规范与视觉模板致谢 <a href="https://github.com/chenqianyu486-sys/Lecture-note-html-skill" target="_blank" rel="noopener noreferrer">chenqianyu486-sys/Lecture-note-html-skill</a>。</p>
-      </blockquote>
+      <section class="hub-header">
+        <h1 class="hub-title">课程复习笔记</h1>
+        <p class="hub-subtitle">个人课程讲义整理与考前复习手册归档，持续收录各门课程笔记。</p>
+      </section>
 
       <section aria-labelledby="sec-courses">
-        <h2 class="hub-section-title" id="sec-courses">课程目录</h2>
-        <ul class="course-list">
+        <div class="hub-section-head">
+          <h2 class="hub-section-title" id="sec-courses">课程目录</h2>
+          <span class="hub-count" id="hubCount">共 1 篇</span>
+        </div>
+        <div class="hub-filter-bar" id="hubFilterBar" aria-label="按课程筛选" hidden></div>
+        <ul class="course-list" id="hubCourseList">
           <li>
             <a class="course-card" href="notes/pde-quiz-review.html">
               <div class="course-card-head">
@@ -41,9 +45,12 @@
               </div>
               <p class="course-card-desc">覆盖莱布尼茨公式、二阶线性 PDE 化标准型、行波法与延拓法、分离变量与共振、ODE 级数解、Bessel 鼓膜振动与 Legendre 球内热传导，附作业原题拆解与 5 道交互式自测题。</p>
               <div class="course-card-meta">
-                <span class="tag tag--thm">偏微分方程</span>
-                <span class="tag">6 大模块</span>
-                <span class="tag tag--eg">含自测题</span>
+                <div class="course-card-tags">
+                  <span class="tag tag--thm">偏微分方程</span>
+                  <span class="tag">6 大模块</span>
+                  <span class="tag tag--eg">含自测题</span>
+                </div>
+                <span class="course-card-enter">开始阅读 →</span>
               </div>
             </a>
           </li>
@@ -51,10 +58,13 @@
       </section>
 
       <footer class="hub-footer">
-        <p><strong>仓库地址</strong>：<a href="https://github.com/chenqianyu486-sys/course-note-hub" target="_blank" rel="noopener noreferrer">chenqianyu486-sys/course-note-hub</a></p>
-        <p>后续新增课程笔记将统一归档于 <code>notes/</code> 目录并在此主页索引，共享 <code>assets/lecture.css</code> 与 <code>assets/lecture.js</code> 样式与交互。</p>
+        <p>本站笔记由本人使用 AI 总结个人课程笔记整理生成，可能存在错误，仅供复习参考。</p>
+        <p>模板使用 <a href="https://github.com/chenqianyu486-sys/Lecture-note-html-skill" target="_blank" rel="noopener noreferrer">chenqianyu486-sys/Lecture-note-html-skill</a>。</p>
       </footer>
     </main>
   </div>
+
+  <script defer src="assets/courses.js"></script>
+  <script defer src="assets/lecture.js"></script>
 </body>
 </html>
