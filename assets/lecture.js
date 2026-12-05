@@ -18,7 +18,6 @@ document.addEventListener("DOMContentLoaded", function () {
   var hubCourseList = document.getElementById("hubCourseList");
   var hubFilterBar = document.getElementById("hubFilterBar");
   var hubSearchInput = document.getElementById("hubSearchInput");
-  var hubStat = document.getElementById("hubStat");
   var hubEmpty = document.getElementById("hubEmpty");
   var hubResetBtn = document.getElementById("hubResetBtn");
   if (hubCourseList && catalog.length) {
@@ -26,9 +25,6 @@ document.addEventListener("DOMContentLoaded", function () {
     catalog.forEach(function (item) {
       if (item.course && courses.indexOf(item.course) === -1) courses.push(item.course);
     });
-    if (hubStat) {
-      hubStat.textContent = courses.length + " 门课程 · " + catalog.length + " 篇";
-    }
     var activeCourse = "ALL";
     var query = "";
     var lastVisit = readLastVisit();
