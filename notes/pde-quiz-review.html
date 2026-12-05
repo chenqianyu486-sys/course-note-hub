@@ -134,7 +134,7 @@
               <span class="timeline-time">[模块 1]</span>
               <span class="timeline-title">莱布尼茨公式</span>
             </div>
-            <p class="timeline-body">含参变限积分求偏导口诀「上导代上 − 下导代下 + 里面求偏导」，支撑齐次化原理证明。</p>
+            <p class="timeline-body">含参变限积分求偏导法则（上导代上 − 下导代下 + 积分内求偏导），用于证明齐次化原理。</p>
           </li>
           <li class="timeline-item">
             <div class="timeline-head">
@@ -148,7 +148,7 @@
               <span class="timeline-time">[模块 3]</span>
               <span class="timeline-title">行波法（无界与半无界）</span>
             </div>
-            <p class="timeline-body">依赖区间、影响区域与决定区域；d'Alembert 与 Duhamel 公式、凑特解降维及半无界奇偶延拓。</p>
+            <p class="timeline-body">依赖区间、影响区域与决定区域；d'Alembert 与 Duhamel 公式、特解化归及半无界奇偶延拓。</p>
           </li>
           <li class="timeline-item">
             <div class="timeline-head">
@@ -169,7 +169,7 @@
               <span class="timeline-time">[模块 6]</span>
               <span class="timeline-title">Bessel 与 Legendre 方程</span>
             </div>
-            <p class="timeline-body">圆形鼓膜自由振动与 Bessel-Fourier 级数；球内轴对称稳态热传导与 Legendre 多项式反解秒杀。</p>
+            <p class="timeline-body">圆形鼓膜自由振动与 Bessel-Fourier 级数；球内轴对称稳态热传导与 Legendre 多项式展开。</p>
           </li>
         </ol>
       </section>
@@ -185,11 +185,11 @@
         </section>
 
         <div class="note">
-          <div class="note-lead">一句话口诀：上导代上 − 下导代下 + 里面求偏导</div>
+          <div class="note-lead">记忆规则：上导代上 − 下导代下 + 积分内求偏导</div>
           <ul class="outline">
             <li><span class="step-mark">1°</span><strong>上导代上</strong>：上限 $\beta(t)$ 对 $t$ 求导，乘以把积分变量 $s$ 换成 $\beta(t)$ 后的被积函数；</li>
             <li><span class="step-mark">2°</span><strong>下导代下</strong>：减去下限 $\alpha(t)$ 对 $t$ 求导，乘以把积分变量 $s$ 换成 $\alpha(t)$ 后的被积函数；</li>
-            <li><span class="step-mark">3°</span><strong>里面求偏导</strong>：积分号不变，把被积函数 $w(x,s,t)$ 对 $t$ 求偏导（此时把 $s$ 看作常数）。</li>
+            <li><span class="step-mark">3°</span><strong>积分内求偏导</strong>：积分号不变，把被积函数 $w(x,s,t)$ 对 $t$ 求偏导（此时将 $s$ 视作常数）。</li>
           </ul>
         </div>
 
@@ -230,7 +230,7 @@
       <section class="lecture-section">
         <h1 id="sec-2"><span class="sec-num">2</span>叠加原理与二阶线性 PDE 化标准型</h1>
 
-        <h2 id="sec-2-1">2.1 线性叠加原理（拆题神器）</h2>
+        <h2 id="sec-2-1">2.1 线性叠加原理</h2>
         <p>形如 $Lu = a u_{xx} + 2b u_{xy} + c u_{yy} + d u_x + e u_y + f u = g$ 的方程称为<span class="mark-key">二阶线性 PDE</span>（未知函数 $u$ 及各阶偏导数均为一次，不含 $u^2$ 或 $u\cdot u_x$）。若 $Lu_1 = g_1$ 且 $Lu_2 = g_2$，则对任意常数 $c_1,c_2$ 有 $L(c_1 u_1 + c_2 u_2) = c_1 g_1 + c_2 g_2$。</p>
         <p>
           考题（如第一次作业第 12 题）常将「边界非齐次 + 初值非齐次」拆为两个子问题：$u_1$ 保留非齐次边界而初值清零，$u_2$ 边界清零而保留非齐次初值，要求证明 $u = u_1 + u_2$ 是原问题的解。
@@ -247,7 +247,7 @@
           <p>按 $\Delta$ 符号分为三类：$\Delta &gt; 0$ 为<span class="mark-key">双曲型</span>（类波动方程）；$\Delta = 0$ 为<span class="mark-key">抛物型</span>（类热传导方程）；$\Delta &lt; 0$ 为<span class="mark-key">椭圆型</span>（类拉普拉斯方程）。</p>
         </section>
 
-        <p><span class="warn">新手第一大坑：$u_{xy}$ 前面的系数是 $2b$，不是 $b$！</span> 例如 $u_{xx}+4u_{xy}+5u_{yy}=0$ 中，$a=1$、$b=4/2=2$、$c=5$。</p>
+        <p><span class="warn">注意：$u_{xy}$ 前的系数为 $2b$，而非 $b$。</span> 例如 $u_{xx}+4u_{xy}+5u_{yy}=0$ 中，$a=1$、$b=4/2=2$、$c=5$。</p>
 
         <ul class="outline">
           <li><span class="step-mark">1°</span><strong>解特征方程求特征函数</strong>：若 $a\neq 0$，两边同除 $(dx)^2$ 解关于 $\frac{dy}{dx}$ 的一元二次方程
@@ -292,7 +292,7 @@
           <li><span class="step-mark">1°</span><strong>化第一标准型并两次积分</strong>：特征方程 $(dy-3\,dx)(dy+dx)=0$，令 $\xi=y-3x,\ \eta=y+x$，代入化简得 $-16u_{\xi\eta}=0 \implies u_{\xi\eta}=0$。先对 $\eta$ 积分再对 $\xi$ 积分得通解
             $$u(x,y) = f(y-3x) + g(y+x).$$
           </li>
-          <li><span class="step-mark">2°</span><strong>代入初值联立消元</strong>：令 $y=0$ 得 $f(-3x)+g(x)=\sin x$ ①；对 $y$ 求偏导后再令 $y=0$ 得 $f'(-3x)+g'(x)=x$ ②。将 ① 两边对 $x$ 求导（<span class="warn">链式法则莫漏乘 $-3$</span>）：
+          <li><span class="step-mark">2°</span><strong>代入初值联立消元</strong>：令 $y=0$ 得 $f(-3x)+g(x)=\sin x$ ①；对 $y$ 求偏导后再令 $y=0$ 得 $f'(-3x)+g'(x)=x$ ②。将 ① 两边对 $x$ 求导（<span class="warn">链式法则需乘 $-3$</span>）：
             $$-3f'(-3x) + g'(x) = \cos x \quad \text{③}.$$
             取 $3\times \text{②}+\text{③}$ 得 $4g'(x)=3x+\cos x \implies g(x)=\frac{3}{8}x^2+\frac{1}{4}\sin x+C_1$；回代 ① 得 $f(-3x)=-\frac{3}{8}x^2+\frac{3}{4}\sin x-C_1$。
           </li>
@@ -331,7 +331,7 @@
 
             <!-- Right panel: Range of influence & Domain of determinacy -->
             <g transform="translate(335, 10)">
-              <text x="140" y="14" text-anchor="middle" class="svg-label svg-label--def">影响区域（大喇叭）与决定区域（小三角）</text>
+              <text x="140" y="14" text-anchor="middle" class="svg-label svg-label--def">影响区域与决定区域</text>
               <line x1="10" y1="168" x2="275" y2="168" class="svg-axis"/>
               <line x1="22" y1="180" x2="22" y2="28" class="svg-axis"/>
               <text x="281" y="172" class="svg-label-math">x</text>
@@ -368,10 +368,10 @@
 
         <p>计算含外力 $f(x,t)$ 的强迫项时有两条路径：</p>
         <ul class="outline">
-          <li><span class="step-mark">1°</span><strong>直接套二重积分</strong>（如第二次作业第 6(1) 题 $f(x,t)=-\sin x$）：先固定 $\tau$ 对 $s$ 积分得 $\cos(x+at-a\tau)-\cos(x-at+a\tau)$，再对 $\tau\in[0,t]$ 积分（<span class="warn">盯紧 $\tau$ 前面的系数 $\pm a$</span>），整理得
+          <li><span class="step-mark">1°</span><strong>直接套二重积分</strong>（如第二次作业第 6(1) 题 $f(x,t)=-\sin x$）：先固定 $\tau$ 对 $s$ 积分得 $\cos(x+at-a\tau)-\cos(x-at+a\tau)$，再对 $\tau\in[0,t]$ 积分（<span class="warn">注意 $\tau$ 前系数 $\pm a$</span>），整理得
             $$u_2 = -\frac{1}{a^2}\sin x + \frac{1}{2a^2}\sin(x+at) + \frac{1}{2a^2}\sin(x-at).$$
           </li>
-          <li><span class="step-mark">2°</span><strong>凑特解降维（推荐）</strong>：若 $f$ 仅含 $x$ 或仅含 $t$，先猜特解 $U$ 满足 $U_{tt}-a^2 U_{xx}=f$（如 $f=e^x, a=1$ 取 $U=-e^x$；$f=-\sin x$ 取 $U=-\frac{1}{a^2}\sin x$），再令 $v = u - U$。<span class="warn">务必同步改写初值</span> $v|_{t=0}=\varphi-U|_{t=0}$、$v_t|_{t=0}=\psi-U_t|_{t=0}$，对 $v$ 套最简 d'Alembert 公式后还原 $u=v+U$。</li>
+          <li><span class="step-mark">2°</span><strong>构造特解降维</strong>：若 $f$ 仅含 $x$ 或仅含 $t$，先求特解 $U$ 满足 $U_{tt}-a^2 U_{xx}=f$（如 $f=e^x, a=1$ 取 $U=-e^x$；$f=-\sin x$ 取 $U=-\frac{1}{a^2}\sin x$），再令 $v = u - U$。<span class="warn">需同步改写初值</span> $v|_{t=0}=\varphi-U|_{t=0}$、$v_t|_{t=0}=\psi-U_t|_{t=0}$，对 $v$ 套齐次 d'Alembert 公式后还原 $u=v+U$。</li>
         </ul>
 
         <h2 id="sec-3-3">3.3 半无界弦初边值问题（延拓法）</h2>
@@ -404,9 +404,9 @@
 
       <!-- ==================== 模块四 ==================== -->
       <section class="lecture-section">
-        <h1 id="sec-4"><span class="sec-num">4</span>分离变量法（有界区域核心）</h1>
+        <h1 id="sec-4"><span class="sec-num">4</span>分离变量法（有界区域）</h1>
 
-        <h2 id="sec-4-1">4.1 核心 5 步与 S-L 固有值对照表</h2>
+        <h2 id="sec-4-1">4.1 基本步骤与 S-L 固有值对照表</h2>
         <p>面对有界区域（如 $0 &lt; x &lt; l$）上的齐次线性方程与齐次边界，分离变量法按固定五步执行：<span class="accent">设 $u=X(x)T(t)$ → 分离变量并令公共常数为 $-\lambda$ → 解空间 S-L 固有值问题 → 解时间 ODE 并级数叠加 → 代入初值定系数。</span></p>
 
         <div class="table-wrap">
@@ -460,14 +460,14 @@
         </div>
 
         <div class="note">
-          <div class="note-lead">S-L 边界速记口诀</div>
+          <div class="note-lead">S-L 边界记忆规则</div>
           <p><strong>选 $\sin$ 还是 $\cos$ 看左端</strong>（左固定选 $\sin$，左自由选 $\cos$）；<strong>系数整数还是半奇数看右端</strong>（两端同类用 $\frac{n\pi}{l}$，两端不同用 $\frac{(2n+1)\pi}{2l}$）；<strong>只有固-固从 $n=1$ 起，其余全从 $n=0$ 起</strong>。</p>
         </div>
 
-        <p>代入初值定系数 $\sum c_n X_n(x) = \varphi(x)$ 时，先观察能否使用「瞪眼法」直接对比系数（例如 $\sum_{n=1}^\infty A_n\sin\frac{n\pi x}{l}=\sin\frac{3\pi x}{l}$ 直接读出 $A_3=1$，其余为 $0$；$A_0+\sum_{n=1}^\infty A_n\cos\frac{n\pi x}{l}=1+\cos\frac{3\pi x}{l}$ 直接读出 $A_0=1,\ A_3=1$）。若不能直接对比，则套正交积分公式：</p>
+        <p>代入初值定系数 $\sum c_n X_n(x) = \varphi(x)$ 时，若 $\varphi(x)$ 本身是 $X_n(x)$ 的有限线性组合，直接对比系数即可（例如 $\sum_{n=1}^\infty A_n\sin\frac{n\pi x}{l}=\sin\frac{3\pi x}{l}$ 直接得 $A_3=1$，其余为 $0$；$A_0+\sum_{n=1}^\infty A_n\cos\frac{n\pi x}{l}=1+\cos\frac{3\pi x}{l}$ 直接得 $A_0=1,\ A_3=1$）。一般情形按正交积分公式计算：</p>
         $$c_n = \frac{\int_0^l \varphi(x) X_n(x)\,dx}{\int_0^l X_n^2(x)\,dx}.$$
         <p>
-          分母模长记忆极简：$X_0=1$ 时分母为 $l$；任意 $\sin$ 或 $\cos$（无论是否半奇数）分母恒为 $l/2$。<span class="warn">波动方程求 $B_n$ 时，由 $u_t|_{t=0}=\sum (B_n\omega_n)X_n(x)=\psi(x)$ 算出的积分是 $B_n\omega_n$，切记最后除以 $\omega_n = a\sqrt{\lambda_n}$。</span>
+          分母模长：$X_0=1$ 时为 $l$；任意 $\sin$ 或 $\cos$（无论是否半奇数）均为 $l/2$。<span class="warn">波动方程求 $B_n$ 时，由 $u_t|_{t=0}=\sum (B_n\omega_n)X_n(x)=\psi(x)$ 算出的积分是 $B_n\omega_n$，最后需除以 $\omega_n = a\sqrt{\lambda_n}$。</span>
         </p>
 
         <h2 id="sec-4-2">4.2 三大经典变体</h2>
@@ -476,7 +476,7 @@
           时间方程为一阶 ODE：$T_n' + a^2\lambda_n T_n = 0$，解为 $T_n(t) = A_n e^{-\lambda_n a^2 t}$，仅需一个初始条件 $u|_{t=0}=\varphi(x)$ 即可唯一确定 $A_n$。
           <span class="sidenote-wrap">
             <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">!</button>
-            <span class="sidenote"><span class="sidenote-symbol">!</span> 原笔记在热方程指数处漏写了 $\lambda_n$ 的下标 $n$，考场作答务必保留下标 $n$。</span>
+            <span class="sidenote"><span class="sidenote-symbol">!</span> 原笔记在热方程指数处漏写了 $\lambda_n$ 的下标 $n$，书写时应保留下标 $n$。</span>
           </span>
         </p>
 
@@ -502,7 +502,7 @@
         <p><strong>情形二（方程非齐次、边界齐次）</strong>：先求对应齐次问题的特征基 $X_n(x)$ 与 $\lambda_n$，将 $u$ 与外力 $f$ 同时按 $X_n(x)$ 展开，利用 $X_n''=-\lambda_n X_n$ 把 PDE 化为一串关于 $T_n(t)$ 的非齐次二阶 ODE。</p>
 
         <section class="knot knot--eg" id="eg-resonance">
-          <p><span class="knot-label">Example 5</span><span class="knot-title">（第三次作业第 10 题 · 强迫振动与共振压轴题）</span><span class="knot-dot">.</span> 求解 $u_{tt} = a^2 u_{xx} + A\sin\omega t$，固-固边界 $u|_{x=0}=u|_{x=l}=0$，零初值 $u|_{t=0}=u_t|_{t=0}=0$。</p>
+          <p><span class="knot-label">Example 5</span><span class="knot-title">（第三次作业第 10 题 · 强迫振动与共振）</span><span class="knot-dot">.</span> 求解 $u_{tt} = a^2 u_{xx} + A\sin\omega t$，固-固边界 $u|_{x=0}=u|_{x=l}=0$，零初值 $u|_{t=0}=u_t|_{t=0}=0$。</p>
         </section>
         <ul class="outline">
           <li><span class="step-mark">1°</span><strong>齐次特征基</strong>：$\lambda_n=(n\pi/l)^2$，$X_n(x)=\sin\frac{n\pi x}{l}$（$n=1,2,\dots$），固有频率 $\omega_n = \frac{n\pi a}{l}$。</li>
@@ -545,7 +545,7 @@
         <h2 id="sec-5-2">5.2 普通点幂级数与移指标对齐</h2>
         <p>在普通点 $x=0$ 设 $y = \sum_{n=0}^\infty c_n x^n$，则 $y' = \sum_{n=1}^\infty n c_n x^{n-1}$、$y'' = \sum_{n=2}^\infty n(n-1)c_n x^{n-2}$。</p>
         <div class="note">
-          <div class="note-lead">移指标对齐铁律</div>
+          <div class="note-lead">移指标对齐方法</div>
           <p>想把 $x^{n-2}$ 改成 $x^k$，就令 $k = n-2 \implies n = k+2$，把求和下限与通项中<strong>所有的 $n$ 全部替换为 $k+2$</strong>。例如 $\sum_{n=2}^\infty n(n-1)c_n x^{n-2} = \sum_{k=0}^\infty (k+2)(k+1)c_{k+2}x^k$。全部对齐 $x^k$ 后，将低起点多出的首项单独拎出令其为 $0$，其余合并得递推关系，保留 $c_0,c_1$ 为两个任意常数。</p>
         </div>
 
@@ -623,7 +623,7 @@
             $$J_\nu(x) = \sum_{m=0}^\infty \frac{(-1)^m}{m!\,\Gamma(m+\nu+1)}\left(\frac{x}{2}\right)^{2m+\nu}.$$
             <span class="sidenote-wrap">
               <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button>
-              <span class="sidenote"><span class="sidenote-symbol">?</span> <strong>必背图像与零点</strong>：$J_0$ 偶函数且 $J_0(0)=1$；$J_n(0)=0$（$n\ge 1$）；$J_n(x)$ 在 $(0,+\infty)$ 有无穷多单重正零点 $0 &lt; \mu_{n1} &lt; \mu_{n2} &lt; \cdots$，对应鼓膜同心节点圆，$k\to\infty$ 时相邻零点差趋近 $\pi$。</span>
+              <span class="sidenote"><span class="sidenote-symbol">?</span> <strong>基本性质与零点</strong>：$J_0$ 偶函数且 $J_0(0)=1$；$J_n(0)=0$（$n\ge 1$）；$J_n(x)$ 在 $(0,+\infty)$ 有无穷多单重正零点 $0 &lt; \mu_{n1} &lt; \mu_{n2} &lt; \cdots$，对应鼓膜同心节点圆，$k\to\infty$ 时相邻零点差趋近 $\pi$。</span>
             </span>
           </li>
           <li><span class="step-mark">4°</span><strong>通解分类</strong>：$\nu\notin\mathbb{Z}$ 时通解为 $C_1 J_\nu + C_2 J_{-\nu}$（半奇数阶 $\nu=n+\frac{1}{2}$ 属幸运整数差，可化初等函数）；$\nu=n\in\mathbb{N}$ 属例外整数差，$J_{-n}=(-1)^n J_n$ 线性相关，引入第二类 Bessel 函数 $Y_n(x) = \lim_{\nu\to n}\frac{J_\nu\cos(\nu\pi)-J_{-\nu}}{\sin(\nu\pi)}$，通解为 $C_1 J_n + C_2 Y_n$。因 $Y_n(x)$ 含 $J_n(x)\ln x$ 在 $x\to 0^+$ 发散，鼓心有界强制 $C_2=0$。</li>
@@ -641,7 +641,7 @@
         $$B_{nk} = \frac{2}{\pi R^2 [J_n'(\mu_{nk})]^2}\int_0^{2\pi}\int_0^R \varphi(r,\theta)\,J_n\!\left(\frac{\mu_{nk}}{R}r\right)\sin(n\theta)\,r\,dr\,d\theta.$$
         <p>而对 $n=0$（角向模长 $2\pi$），系数分子为 $1$ 而非 $2$：</p>
         $$A_{0k} = \frac{1}{\pi R^2 [J_0'(\mu_{0k})]^2}\int_0^{2\pi}\int_0^R \varphi(r,\theta)\,J_0\!\left(\frac{\mu_{0k}}{R}r\right) r\,dr\,d\theta, \qquad B_{0k} = 0.$$
-        <p>速度系数 $C_{nk}, D_{nk}$ 只需将上述公式中的 $\varphi$ 换为 $\psi$，并在分母多乘一个 $\omega_{nk}$。<span class="warn">双雷区警示：① 分母中必须是带导数撇号的 $[J_n'(\mu_{nk})]^2$，绝不能漏撇号写成 $[J_n(\mu_{nk})]^2 = 0$；② $n=0$ 时系数前置因子是 $\frac{1}{\pi R^2[J_0'(\mu_{0k})]^2}$，不要误套 $n\ge 1$ 的 $2$。</span></p>
+        <p>速度系数 $C_{nk}, D_{nk}$ 只需将上述公式中的 $\varphi$ 换为 $\psi$，并在分母多乘一个 $\omega_{nk}$。<span class="warn">易错点：① 分母中必须保留导数记号 $[J_n'(\mu_{nk})]^2$，漏写导数会使 $J_n(\mu_{nk}) = 0$；② $n=0$ 时前置系数为 $\frac{1}{\pi R^2[J_0'(\mu_{0k})]^2}$，不可套用 $n\ge 1$ 的分子 $2$。</span></p>
 
         <h2 id="sec-6-2">6.2 球内轴对称稳态热传导与 Legendre 方程</h2>
         <p>球内 $r &lt; R$ 满足轴对称 Laplace 方程（$\frac{\partial u}{\partial\varphi}=0$），边界 $u|_{r=R}=f(\theta)$，自然有界 $|u(0,\theta)| &lt; \infty$ 且 $|u(r,0)|, |u(r,\pi)| &lt; \infty$：</p>
@@ -668,7 +668,7 @@
         </section>
 
         <div class="note">
-          <div class="note-lead">考场秒杀技巧：反解配凑法（遇到 $\cos\theta$ 低次多项式切勿硬算积分）</div>
+          <div class="note-lead">多项式反解配凑法（$\cos\theta$ 低次多项式免积分）</div>
           <p>将 $x=\cos\theta$ 的幂次直接反写为 $P_l(x)$ 的线性组合：</p>
           $$1 = P_0(x), \qquad x = P_1(x), \qquad x^2 = \frac{2}{3}P_2(x)+\frac{1}{3}P_0(x), \qquad x^3 = \frac{2}{5}P_3(x)+\frac{3}{5}P_1(x).$$
           <p><strong>示范</strong>：若 $u|_{r=R}=\cos^2\theta = x^2 = \frac{1}{3}P_0(\cos\theta)+\frac{2}{3}P_2(\cos\theta)$，直接读出 $A_0=\frac{1}{3},\ A_2=\frac{2}{3}$（其余为 $0$），一步写出答案：$u(r,\theta) = \frac{1}{3} + \frac{2}{3}\left(\frac{r}{R}\right)^2\cdot\frac{3\cos^2\theta-1}{2}$。</p>
@@ -679,14 +679,14 @@
       <section class="lecture-section">
         <h1 id="sec-7"><span class="sec-num">7</span>考前自检清单与主动回忆自测</h1>
 
-        <h2 id="sec-7-1">7.1 六句话考前兜底清单</h2>
+        <h2 id="sec-7-1">7.1 六项要点核对</h2>
         <ul class="outline">
           <li><span class="step-mark">1°</span><strong>化标准型</strong>：$u_{xy}$ 前是 $2b$；椭圆取实虚部不带 $i$；化简完必查 $u_{\xi\eta}$ 系数是否为 $0$。</li>
-          <li><span class="step-mark">2°</span><strong>行波法</strong>：能凑特解先凑特解；半无界 Dirichlet 先平移再奇延拓（$v_t$ 减 $g'(0)$），Neumann 先平移再偶延拓；按 $x\ge at$ 与 $0\le x &lt; at$ 分段。</li>
+          <li><span class="step-mark">2°</span><strong>行波法</strong>：可先构造特解降维；半无界 Dirichlet 先平移再奇延拓（$v_t$ 减 $g'(0)$），Neumann 先平移再偶延拓；按 $x\ge at$ 与 $0\le x &lt; at$ 分段。</li>
           <li><span class="step-mark">3°</span><strong>分离变量</strong>：左端定 $\sin/\cos$，右端定 $\frac{n\pi}{l}$ 或 $\frac{(2n+1)\pi}{2l}$；仅固-固从 $n=1$ 起；自由-自由别漏 $n=0$ 的 $A_0+B_0 t$；外力遇 $\sin\omega t$ 必分共振与非共振。</li>
           <li><span class="step-mark">4°</span><strong>ODE 级数解</strong>：先首一再判奇点；正则奇点指标方程 $r(r-1)+p_0 r+q_0=0$；分清非整数、幸运整数与例外整数三种根差。</li>
           <li><span class="step-mark">5°</span><strong>Bessel 鼓膜</strong>：$Y_n$ 在原点发散必舍去；$J_n(\sqrt{\lambda}R)=0 \Rightarrow \sqrt{\lambda_{nk}}=\mu_{nk}/R$；系数分母必带导数撇号 $[J_n'(\mu_{nk})]^2$；$n=0$ 分子为 $1$ 非 $2$。</li>
-          <li><span class="step-mark">6°</span><strong>Legendre 球内</strong>：$x=\cos\theta$；截断条件 $\lambda=l(l+1)$；熟背 $P_0\sim P_3$ 及反解公式；球内取 $r^l$，球外取 $r^{-(l+1)}$。</li>
+          <li><span class="step-mark">6°</span><strong>Legendre 球内</strong>：$x=\cos\theta$；截断条件 $\lambda=l(l+1)$；记牢 $P_0\sim P_3$ 及反解关系；球内取 $r^l$，球外取 $r^{-(l+1)}$。</li>
         </ul>
 
         <h2 id="sec-7-2">7.2 主动回忆自测题</h2>
