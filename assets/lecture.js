@@ -65,9 +65,6 @@ document.addEventListener("DOMContentLoaded", function () {
         num.setAttribute("aria-hidden", "true");
         num.textContent = (idx + 1 < 10 ? "0" : "") + (idx + 1);
 
-        var body = document.createElement("div");
-        body.className = "course-body";
-
         var row = document.createElement("div");
         row.className = "course-item-row";
         var title = document.createElement("span");
@@ -94,59 +91,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         row.appendChild(title);
         row.appendChild(right);
-        body.appendChild(row);
-
-        var desc = document.createElement("p");
-        desc.className = "course-item-desc";
-        if (item.course) {
-          var subj = document.createElement("span");
-          subj.className = "course-subject";
-          subj.textContent = item.course;
-          desc.appendChild(subj);
-          if (item.summary) {
-            var sep = document.createElement("span");
-            sep.className = "course-sep";
-            sep.setAttribute("aria-hidden", "true");
-            sep.textContent = "·";
-            desc.appendChild(sep);
-          }
-        }
-        if (item.summary) desc.appendChild(document.createTextNode(item.summary));
-        body.appendChild(desc);
 
         a.appendChild(num);
-        a.appendChild(body);
+        a.appendChild(row);
         li.appendChild(a);
-
-        if (Array.isArray(item.sections) && item.sections.length) {
-          var details = document.createElement("details");
-          details.className = "course-chapters";
-          var hasSectionMatch = q && item.sections.some(function (s) {
-            return s.label.toLowerCase().indexOf(q) !== -1;
-          });
-          if (hasSectionMatch) details.open = true;
-
-          var summary = document.createElement("summary");
-          summary.textContent = "章节直达（" + item.sections.length + "）";
-          details.appendChild(summary);
-
-          var chList = document.createElement("ul");
-          chList.className = "course-chapter-list";
-          item.sections.forEach(function (sec) {
-            var chLi = document.createElement("li");
-            var chA = document.createElement("a");
-            chA.href = item.path + sec.hash;
-            chA.textContent = sec.label;
-            if (q && sec.label.toLowerCase().indexOf(q) !== -1) {
-              chA.className = "is-match";
-            }
-            chLi.appendChild(chA);
-            chList.appendChild(chLi);
-          });
-          details.appendChild(chList);
-          li.appendChild(details);
-        }
-
         hubCourseList.appendChild(li);
       });
     }

@@ -1341,14 +1341,13 @@
     }
     .course-entry {
       border-bottom: 1px solid var(--hairline);
-      padding: 6px 0 10px;
     }
     .course-item {
       display: grid;
       grid-template-columns: 28px minmax(0, 1fr);
       column-gap: 12px;
       align-items: baseline;
-      padding: 11px 12px 9px 10px;
+      padding: 15px 12px 15px 10px;
       margin: 0 -12px;
       border-left: 2px solid transparent;
       border-radius: 0 5px 5px 0;
@@ -1371,20 +1370,17 @@
     .course-item:hover .course-index {
       color: var(--thm);
     }
-    .course-body {
-      min-width: 0;
-    }
     .course-item-row {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
       gap: 4px 14px;
-      margin-bottom: 4px;
+      min-width: 0;
     }
     .course-item-title {
       font-family: var(--font-heading);
-      font-size: 1.07rem;
+      font-size: 1.06rem;
       font-weight: 700;
       color: var(--ink);
       transition: color 0.16s ease;
@@ -1414,21 +1410,6 @@
       color: var(--thm);
       transform: translateX(3px);
     }
-    .course-item-desc {
-      margin: 0;
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-      line-height: 1.58;
-      color: var(--muted);
-    }
-    .course-subject {
-      color: var(--def);
-      font-weight: 600;
-    }
-    .course-sep {
-      margin: 0 0.45em;
-      color: var(--timeline-axis);
-    }
     .course-resume-badge {
       display: inline-flex;
       align-items: center;
@@ -1446,68 +1427,6 @@
       height: 6px;
       border-radius: 50%;
       background: var(--def);
-    }
-
-    /* Inline chapter quick-jump drawer */
-    .course-chapters {
-      margin: 2px 0 4px 40px;
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-    }
-    .course-chapters summary {
-      list-style: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 2px 7px;
-      margin-left: -7px;
-      border-radius: 4px;
-      user-select: none;
-      transition: color 0.15s ease, background-color 0.15s ease;
-    }
-    .course-chapters summary::-webkit-details-marker { display: none; }
-    .course-chapters summary::before {
-      content: "▸";
-      font-size: 0.7rem;
-      transition: transform 0.16s ease;
-    }
-    .course-chapters[open] summary::before {
-      transform: rotate(90deg);
-    }
-    .course-chapters summary:hover,
-    .course-chapters[open] summary {
-      color: var(--thm);
-      background: var(--hover-tint);
-    }
-    .course-chapter-list {
-      list-style: none;
-      margin: 6px 0 4px;
-      padding: 2px 0 2px 10px;
-      border-left: 1px solid var(--hairline);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px 14px;
-    }
-    .course-chapter-list a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.79rem;
-      line-height: 1.55;
-      padding: 1px 4px;
-      margin-left: -4px;
-      border-radius: 4px;
-      transition: color 0.14s ease, background-color 0.14s ease;
-    }
-    .course-chapter-list a:hover {
-      color: var(--thm);
-      background: var(--hover-tint);
-    }
-    .course-chapter-list a.is-match {
-      color: var(--thm);
-      background: var(--thm-tint);
-      font-weight: 600;
     }
 
     /* Empty search state */
@@ -1553,10 +1472,8 @@
     @media (max-width: 599px) {
       .hub-shell { padding: 34px 18px 64px; }
       .course-item { grid-template-columns: 22px minmax(0, 1fr); column-gap: 8px; }
-      .course-chapters { margin-left: 30px; }
       .hub-search-kbd { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .course-item-arrow,
-      .course-chapters summary::before { transition: none; }
+      .course-item-arrow { transition: none; }
     }
