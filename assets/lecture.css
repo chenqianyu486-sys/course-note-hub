@@ -45,6 +45,15 @@
       --sidenote-width: 235px;
       --col-gap: 36px;
       --scroll-offset: 28px;
+
+      /* Inline SVG figure sizing bounds */
+      --svg-max-width: 560px;
+      --svg-max-height: 220px;
+      --svg-compact-max-width: 420px;
+      --svg-margin-max-width: 240px;
+      --svg-margin-max-height: 160px;
+      --svg-side-max-width: 260px;
+      --svg-side-max-height: 155px;
     }
 
     @property --fade-start {
@@ -965,64 +974,81 @@
       pointer-events: none;
     }
     .svg-figure {
-      margin: 1rem 0 1.25rem;
+      --svg-fig-max-h: var(--svg-max-height);
+      max-inline-size: min(100%, var(--svg-max-width));
+      margin: 0.9rem auto 1.15rem;
       text-align: center;
     }
+    .svg-figure--compact {
+      max-inline-size: min(100%, var(--svg-compact-max-width));
+    }
+    .svg-figure--wide {
+      max-inline-size: 100%;
+    }
     .svg-figure--framed {
-      padding: 15px 17px 11px;
+      padding: 12px 14px 10px;
       background: var(--surface-raised);
       border: 1px solid var(--hairline);
       border-radius: 6px;
     }
+    .svg-figure figcaption {
+      margin-top: 0.45rem;
+      font-size: 0.82rem;
+      line-height: 1.48;
+    }
     .svg-figure--margin {
-      margin: 0.9rem auto 1.15rem;
-      max-width: 360px;
+      --svg-fig-max-h: var(--svg-margin-max-height);
+      max-inline-size: min(100%, var(--svg-margin-max-width));
+      margin: 0.8rem auto 1rem;
+    }
+    .svg-figure--margin.svg-figure--framed {
+      padding: 8px 10px 7px;
     }
     .svg-figure--margin figcaption {
-      font-size: 0.78rem;
-      line-height: 1.48;
-      margin-top: 0.42rem;
+      font-size: 0.77rem;
+      line-height: 1.44;
+      margin-top: 0.36rem;
     }
     .split-note-side .svg-figure {
-      margin: 0.35rem 0 0;
+      --svg-fig-max-h: var(--svg-side-max-height);
+      max-inline-size: min(100%, var(--svg-side-max-width));
+      margin: 0.35rem auto 0;
     }
     .split-note-side .svg-figure--framed {
-      padding: 10px 11px 8px;
+      padding: 8px 10px 7px;
     }
     .split-note-side .svg-figure figcaption {
-      font-size: 0.78rem;
-      line-height: 1.48;
-      margin-top: 0.38rem;
+      font-size: 0.77rem;
+      line-height: 1.44;
+      margin-top: 0.36rem;
     }
     @media (min-width: 960px) {
       .svg-figure--margin {
         position: absolute;
         left: calc(100% + var(--col-gap));
-        width: var(--sidenote-width);
-        max-width: none;
+        inline-size: var(--sidenote-width);
+        max-inline-size: none;
         margin: 0;
       }
       .lecture-section .svg-figure--margin {
         left: auto;
         right: 0;
       }
-      .svg-figure--margin.svg-figure--framed {
-        padding: 10px 11px 8px;
-      }
       :is(details, .knot, .yourturn, .selftest, .note, .quoted, table, .split-note) .svg-figure--margin {
         position: static;
         left: auto;
         right: auto;
-        width: auto;
-        max-width: 380px;
-        margin: 0.85rem auto 1rem;
+        inline-size: auto;
+        max-inline-size: min(100%, var(--svg-margin-max-width));
+        margin: 0.8rem auto 1rem;
       }
     }
     .svg-figure svg {
       display: block;
-      max-width: 100%;
-      height: auto;
-      margin: 0 auto;
+      max-inline-size: 100%;
+      max-block-size: var(--svg-fig-max-h);
+      block-size: auto;
+      margin-inline: auto;
       overflow: visible;
     }
     .svg-axis { stroke: var(--muted); stroke-width: 1.25; fill: none; }
@@ -1275,7 +1301,7 @@
       }
       .katex-display, .table-wrap, pre { mask: none !important; overflow: visible; }
       .sidenote { position: static; display: block; width: auto; margin: 0.4em 0; padding: 0 0 0 10pt; border: none; border-left: 1pt solid var(--hairline); background: none; }
-      .svg-figure--margin { position: static !important; left: auto !important; right: auto !important; top: auto !important; width: auto !important; max-width: 280pt; margin: 0.65em auto !important; }
+      .svg-figure--margin { position: static !important; left: auto !important; right: auto !important; top: auto !important; inline-size: auto !important; max-inline-size: min(100%, var(--svg-margin-max-width)) !important; margin: 0.65em auto !important; }
     }
     /* Multi-course hub & cross-page navigation */
     .toc-nav-hub {

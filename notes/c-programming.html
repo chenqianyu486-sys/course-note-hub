@@ -163,7 +163,7 @@ unsigned char u = 254; // 1111 1110
 short z = u;           // 0000 0000 1111 1110 (+254)</code></pre>
             <p><code>short n = 123456789;</code><br><code>0x075BCD15</code> 留低 16 位 <code>0xCD15</code>，减 1 取反得 <code>-13035</code>。</p>
             <figure class="svg-figure svg-figure--framed">
-              <svg viewBox="0 0 236 106" role="img" aria-label="0x1234 高 8 位丢弃与低 8 位保留截断位布局">
+              <svg viewBox="0 0 236 106" width="236" height="106" role="img" aria-label="0x1234 高 8 位丢弃与低 8 位保留截断位布局">
                 <defs>
                   <marker id="cp-fig2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                     <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--warn)"/>
@@ -191,7 +191,7 @@ short z = u;           // 0000 0000 1111 1110 (+254)</code></pre>
         </div>
 
         <figure class="svg-figure svg-figure--framed">
-          <svg viewBox="0 0 620 228" role="img" aria-label="0x7F 加 1 在 8 位 char 下溢出与 32 位 int 整型提升下不溢出位级加法对比">
+          <svg viewBox="0 0 620 228" width="620" height="228" role="img" aria-label="0x7F 加 1 在 8 位 char 下溢出与 32 位 int 整型提升下不溢出位级加法对比">
             <!-- Top section: 8-bit overflow -->
             <text x="18" y="22" class="svg-label svg-label--warn">① 8 位 char 视角（写回截断后溢出）</text>
             <text x="36" y="46" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">c = a + b;</text>
@@ -388,7 +388,7 @@ int m[][3] = {{1, 2, 3}, (4, 5, 6)}; // (4,5,6) 为逗号表达式值 6，等价
           </li>
           <li><span class="step-mark">3°</span><strong>二维数组布局与传参</strong>：<code>int a[3][4]</code> 在内存中按<span class="mark-key">行主序</span>连续平铺（第 0 行 4 个元素紧接第 1 行）。元素指针 <code>&amp;a[0][0]</code>（<code>int *</code>，<code>+1</code> 跨 1 项）与行指针 <code>a</code>（<code>int (*)[4]</code>，<code>+1</code> 跨 1 整行指向第 1 行）类型不同，不可互换。<span class="warn">传参退化为数组指针 <code>int (*x)[4]</code> 而非二级指针 <code>int **</code></span>，故形参 <code>int x[][4]</code> 列数必须与实参完全一致，行数可省可填。<span class="anno">（按行连续排布下 <code>a[0][4]</code> 与 <code>a[1][0]</code>、<code>a[1][-1]</code> 与 <code>a[0][3]</code> 地址重合，但越界下标访问属未定义行为）</span>
             <figure class="svg-figure svg-figure--framed">
-              <svg viewBox="0 0 620 184" role="img" aria-label="二维数组 int a[3][4] 行主序内存布局与越界下标重合示意图">
+              <svg viewBox="0 0 620 184" width="620" height="184" role="img" aria-label="二维数组 int a[3][4] 行主序内存布局与越界下标重合示意图">
                 <defs>
                   <marker id="cp-fig3-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                     <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
@@ -669,7 +669,7 @@ void freeList(struct Node **head) {
           <li><span class="step-mark">4°</span><strong>二分查找</strong> $O(\log n)$：前提<span class="mark-key">已有序</span>；闭区间 <code>left &lt;= right</code>，中点取 <code>left + (right - left) / 2</code> 防溢出；<span class="warn">判等写 <code>==</code>/<code>!=</code> 勿误写 <code>=</code></span>。</li>
         </ul>
         <figure class="svg-figure svg-figure--framed">
-          <svg viewBox="0 0 620 206" role="img" aria-label="冒泡排序与选择排序对 33 55 44 11 22 逐轮追踪对比示意图">
+          <svg viewBox="0 0 620 206" width="620" height="206" role="img" aria-label="冒泡排序与选择排序对 33 55 44 11 22 逐轮追踪对比示意图">
             <defs>
               <marker id="cp-fig4-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                 <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>

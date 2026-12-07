@@ -97,7 +97,7 @@
           </li>
           <li>
             <figure class="svg-figure svg-figure--margin svg-figure--framed">
-              <svg viewBox="0 0 230 192" role="img" aria-label="复球面与球极投影示意图">
+              <svg viewBox="0 0 230 192" width="230" height="192" role="img" aria-label="复球面与球极投影示意图">
                 <defs>
                   <marker id="ca-fig1-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                     <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
@@ -131,7 +131,7 @@
           </li>
           <li>
             <figure class="svg-figure svg-figure--margin svg-figure--framed">
-              <svg viewBox="0 0 230 228" role="img" aria-label="复平面上的圆周与椭圆示意图">
+              <svg viewBox="0 0 230 228" width="230" height="228" role="img" aria-label="复平面上的圆周与椭圆示意图">
                 <defs>
                   <marker id="ca-fig2-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                     <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
@@ -570,7 +570,7 @@
         </ul>
 
         <figure class="svg-figure svg-figure--margin svg-figure--framed">
-          <svg viewBox="0 0 225 162" role="img" aria-label="两内切圆所夹月牙形区域示意图">
+          <svg viewBox="0 0 225 162" width="225" height="162" role="img" aria-label="两内切圆所夹月牙形区域示意图">
             <defs>
               <marker id="ca-fig3-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                 <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
@@ -598,7 +598,7 @@
         </ul>
 
         <figure class="svg-figure svg-figure--margin svg-figure--framed">
-          <svg viewBox="0 0 225 148" role="img" aria-label="右半带形区域 Re z 大于 0 且 0 小于 Im z 小于 pi">
+          <svg viewBox="0 0 225 148" width="225" height="148" role="img" aria-label="右半带形区域 Re z 大于 0 且 0 小于 Im z 小于 pi">
             <defs>
               <marker id="ca-fig4-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                 <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
@@ -853,8 +853,8 @@
                   <li>$1 - z$ 落在以 $1$ 为圆心、半径为 $1$ 的开圆盘内（右半平面），故 $-\dfrac{\pi}{2} &lt; \arg(1 - z) &lt; \dfrac{\pi}{2}$；</li>
                   <li>$2 - z$ 落在以 $2$ 为圆心、半径为 $1$ 的开圆盘内，原点向圆周所作切线倾角满足 $\sin\theta = \dfrac{1}{2}$，故 $-\dfrac{\pi}{6} &lt; \arg(2 - z) &lt; \dfrac{\pi}{6}$。</li>
                 </ul>
-                <figure class="svg-figure svg-figure--framed">
-                  <svg viewBox="0 0 420 192" role="img" aria-label="圆盘 |w-2|<1 与原点切线辐角范围示意图">
+                <figure class="svg-figure svg-figure--compact svg-figure--framed">
+                  <svg viewBox="0 0 420 192" width="420" height="192" role="img" aria-label="圆盘 |w-2|<1 与原点切线辐角范围示意图">
                     <defs>
                       <marker id="ca-fig5-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                         <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
@@ -907,8 +907,8 @@
           <div class="answer-body">
             <ul class="outline">
               <li><span class="step-mark">1°</span>补下半单位圆弧 $C_R : z = e^{i\theta}$（$\theta$ 从 $0$ 顺时针变至 $-\pi$），则 $C + C_R$ 构成顺时针闭曲线，包围原点 $z = 0$。
-                <figure class="svg-figure svg-figure--framed">
-                  <svg viewBox="0 0 360 206" role="img" aria-label="折线 C 与顺时针补圆弧 C_R 闭围道示意图">
+                <figure class="svg-figure svg-figure--compact svg-figure--framed">
+                  <svg viewBox="0 0 360 206" width="360" height="206" role="img" aria-label="折线 C 与顺时针补圆弧 C_R 闭围道示意图">
                     <defs>
                       <marker id="ca-fig6-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                         <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
@@ -1066,7 +1066,7 @@
               <li><span class="step-mark">1°</span>边界直线与圆周交于 $1$ 与 $i$；令 $1 \mapsto 0,\ i \mapsto \infty$，取 $\zeta_1 = \dfrac{z - 1}{z - i}$。
                 <span class="line-break">代入边界点 $\zeta_1(\frac{1}{2} + \frac{1}{2}i) = -1$、$\zeta_1(\frac{3}{5} + \frac{4}{5}i) = -1 + i$，知像域为角域 $D_1 = \bigl\{\zeta_1 \mid \frac{3\pi}{4} &lt; \arg\zeta_1 &lt; \pi\bigr\}$。</span>
                 <figure class="svg-figure svg-figure--framed">
-                  <svg viewBox="0 0 560 206" role="img" aria-label="弓形域 D 经分式线性映射变为角域 D_1 双联示意图">
+                  <svg viewBox="0 0 560 206" width="560" height="206" role="img" aria-label="弓形域 D 经分式线性映射变为角域 D_1 双联示意图">
                     <defs>
                       <marker id="ca-fig7-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                         <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
@@ -1130,7 +1130,7 @@
         </details>
 
         <figure class="svg-figure svg-figure--margin svg-figure--framed">
-          <svg viewBox="0 0 225 170" role="img" aria-label="斜半平面区域 D 满足 x 大于 y">
+          <svg viewBox="0 0 225 170" width="225" height="170" role="img" aria-label="斜半平面区域 D 满足 x 大于 y">
             <defs>
               <marker id="ca-fig8-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                 <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
