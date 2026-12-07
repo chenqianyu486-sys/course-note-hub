@@ -372,7 +372,6 @@
       margin: 0;
       padding: 0;
       border-left: 1px solid rgba(224, 227, 233, 0.85);
-      scroll-target-group: auto;
     }
     .toc-list li { margin: 2px 0; }
     .toc-list a {
@@ -390,7 +389,7 @@
       color: var(--ink);
       background: var(--hover-tint);
     }
-    .toc-list a:is(:target-current, .is-active) {
+    .toc-list a.is-active {
       color: var(--thm);
       border-left-color: var(--thm);
       background: var(--thm-tint);
@@ -464,15 +463,6 @@
     .lecture-section {
       position: relative;
       contain: layout style;
-    }
-    .lecture-section:not(:first-of-type) {
-      content-visibility: auto;
-      contain-intrinsic-block-size: auto 60rem;
-    }
-    @supports not (content-visibility: auto) {
-      .lecture-section:not(:first-of-type) {
-        contain: layout style paint;
-      }
     }
     @media (min-width: 960px) {
       .lecture-section {
@@ -1287,7 +1277,6 @@
       body.mode-concise { font-size: 10.5pt; }
       .page-shell { display: block; max-width: none; padding: 0; }
       .lecture-section {
-        content-visibility: visible !important;
         contain: none !important;
         margin-inline-end: 0 !important;
         padding-inline-end: 0 !important;

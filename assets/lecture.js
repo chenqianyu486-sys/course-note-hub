@@ -243,6 +243,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function scrollToPageTop(e) {
     if (e) e.preventDefault();
+    if (typeof clearClickLocks === "function") clearClickLocks();
     window.scrollTo({
       top: 0,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
@@ -275,38 +276,131 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   var tocLinks = Array.prototype.slice.call(tocList.querySelectorAll("a"));
-  var supportsScrollTargetGroup = window.CSS && CSS.supports && CSS.supports("scroll-target-group: auto");
-  function setActiveLink(activeLink) {
-    tocLinks.forEach(function (link) {
-      var active = link === activeLink;
-      if (!supportsScrollTargetGroup) link.classList.toggle("is-active", active);
-      if (active) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-    if (activeLink && activeLink.scrollIntoView && tocRail && tocRail.scrollHeight > tocRail.clientHeight) {
+  var headingTops = [];
+  var cachedScrollOffset = 28;
+  var cachedMaxScroll = 0;
+  var currentActiveIndex = -1;
+  var lastTopVisible = null;
+  var pendingClickIndex = -1;
+  var pendingClickTimer = 0;
+  var settledBottomIndex = -1;
+  var settledBottomScrollY = 0;
+  var headingRefreshRaf = 0;
+
+  function readScrollOffset() {
+    var raw = window.getComputedStyle
+      ? parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue("--scroll-offset"))
+      : NaN;
+    if (!isNaN(raw) && raw > 0) return raw;
+    return window.innerWidth < 1220 ? 68 : 28;
+  }
+
+  function clearClickLocks() {
+    if (pendingClickTimer) {
+      clearTimeout(pendingClickTimer);
+      pendingClickTimer = 0;
+    }
+    pendingClickIndex = -1;
+    settledBottomIndex = -1;
+  }
+
+  function setActiveIndex(idx, allowRailScroll) {
+    if (idx === currentActiveIndex) return;
+    if (currentActiveIndex >= 0 && tocLinks[currentActiveIndex]) {
+      tocLinks[currentActiveIndex].classList.remove("is-active");
+      tocLinks[currentActiveIndex].removeAttribute("aria-current");
+    }
+    currentActiveIndex = idx;
+    var activeLink = idx >= 0 ? tocLinks[idx] : null;
+    if (activeLink) {
+      activeLink.classList.add("is-active");
+      activeLink.setAttribute("aria-current", "location");
+    }
+    if (allowRailScroll !== false && activeLink && tocRail && tocRail.scrollHeight > tocRail.clientHeight) {
       var railRect = tocRail.getBoundingClientRect();
       var linkRect = activeLink.getBoundingClientRect();
-      if (linkRect.top < railRect.top + 36 || linkRect.bottom > railRect.bottom - 36) {
-        activeLink.scrollIntoView({ block: "nearest" });
+      var pad = 36;
+      if (linkRect.top < railRect.top + pad) {
+        tocRail.scrollTop += linkRect.top - railRect.top - pad;
+      } else if (linkRect.bottom > railRect.bottom - pad) {
+        tocRail.scrollTop += linkRect.bottom - railRect.bottom + pad;
       }
     }
   }
-  function updateScrollspyFallback() {
-    if (!headings.length) return;
-    var offset = (window.innerWidth < 1220 ? 84 : 48);
-    var current = headings[0];
-    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    if (atBottom) {
-      current = headings[headings.length - 1];
-    } else {
-      for (var i = 0; i < headings.length; i++) {
-        if (headings[i].getBoundingClientRect().top <= offset) current = headings[i];
-        else break;
+
+  function findActiveHeadingIndex(scrollY) {
+    if (!headingTops.length) return -1;
+    if (cachedMaxScroll > 4 && scrollY >= cachedMaxScroll - 4) {
+      return headingTops.length - 1;
+    }
+    var activationY = scrollY + cachedScrollOffset + 20;
+    var lo = 0;
+    var hi = headingTops.length - 1;
+    var ans = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (headingTops[mid] <= activationY) {
+        ans = mid;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
       }
     }
-    var targetHref = "#" + current.id;
-    var match = tocLinks.filter(function (l) { return l.getAttribute("href") === targetHref; })[0];
-    setActiveLink(match || null);
+    return ans;
+  }
+
+  function updateScrollspy(allowRailScroll) {
+    if (!headingTops.length) return;
+    var sy = window.scrollY || window.pageYOffset || 0;
+    if (pendingClickIndex >= 0) {
+      setActiveIndex(pendingClickIndex, false);
+      return;
+    }
+    if (settledBottomIndex >= 0) {
+      if (Math.abs(sy - settledBottomScrollY) <= 6) return;
+      settledBottomIndex = -1;
+    }
+    var idx = findActiveHeadingIndex(sy);
+    setActiveIndex(idx, allowRailScroll);
+  }
+
+  function settlePendingClick() {
+    if (pendingClickIndex < 0) return;
+    var targetIdx = pendingClickIndex;
+    if (pendingClickTimer) {
+      clearTimeout(pendingClickTimer);
+      pendingClickTimer = 0;
+    }
+    pendingClickIndex = -1;
+    var sy = window.scrollY || window.pageYOffset || 0;
+    if (cachedMaxScroll > 4 && sy >= cachedMaxScroll - 4 && targetIdx < headingTops.length - 1) {
+      settledBottomIndex = targetIdx;
+      settledBottomScrollY = sy;
+      setActiveIndex(targetIdx, false);
+    } else {
+      updateScrollspy(false);
+    }
+  }
+
+  function refreshHeadingTops() {
+    if (!headings.length) return;
+    var sy = window.scrollY || window.pageYOffset || 0;
+    cachedScrollOffset = readScrollOffset();
+    cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    var nextTops = new Array(headings.length);
+    for (var i = 0; i < headings.length; i++) {
+      nextTops[i] = headings[i].getBoundingClientRect().top + sy;
+    }
+    headingTops = nextTops;
+    updateScrollspy(false);
+  }
+
+  function scheduleHeadingRefresh() {
+    if (headingRefreshRaf) return;
+    headingRefreshRaf = requestAnimationFrame(function () {
+      headingRefreshRaf = 0;
+      refreshHeadingTops();
+    });
   }
 
   var desktopQuery = window.matchMedia("(min-width: 1220px)");
@@ -315,15 +409,13 @@ document.addEventListener("DOMContentLoaded", function () {
   var peekCloseTimer = null;
   var scrollTicking = false;
 
-  if (supportsScrollTargetGroup) {
-    var syncNativeAria = function () {
-      var currentLink = tocList.querySelector("a:target-current");
-      setActiveLink(currentLink);
-    };
-    syncNativeAria();
-    document.addEventListener("scrollend", syncNativeAria);
-  } else {
-    updateScrollspyFallback();
+  function syncTopLink(scrollY) {
+    if (!tocTopLink) return;
+    var visible = scrollY > 360;
+    if (visible !== lastTopVisible) {
+      lastTopVisible = visible;
+      tocTopLink.classList.toggle("is-visible", visible);
+    }
   }
 
   function onPageScroll() {
@@ -331,12 +423,37 @@ document.addEventListener("DOMContentLoaded", function () {
     scrollTicking = true;
     requestAnimationFrame(function () {
       scrollTicking = false;
-      if (!supportsScrollTargetGroup) updateScrollspyFallback();
-      if (tocTopLink) tocTopLink.classList.toggle("is-visible", window.scrollY > 360);
+      var sy = window.scrollY || window.pageYOffset || 0;
+      updateScrollspy(true);
+      syncTopLink(sy);
     });
   }
+
+  function releaseLocksOnUserScroll() {
+    if (pendingClickIndex >= 0 || settledBottomIndex >= 0) {
+      clearClickLocks();
+      onPageScroll();
+    }
+  }
+
   window.addEventListener("scroll", onPageScroll, { passive: true });
-  if (tocTopLink) tocTopLink.classList.toggle("is-visible", window.scrollY > 360);
+  window.addEventListener("wheel", releaseLocksOnUserScroll, { passive: true });
+  window.addEventListener("touchstart", releaseLocksOnUserScroll, { passive: true });
+  document.addEventListener("scrollend", function () {
+    if (pendingClickIndex >= 0) {
+      settlePendingClick();
+    }
+    var curMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (Math.abs(curMaxScroll - cachedMaxScroll) > 2) {
+      refreshHeadingTops();
+    }
+  });
+  window.addEventListener("hashchange", function () {
+    if (pendingClickIndex < 0) {
+      requestAnimationFrame(function () { updateScrollspy(true); });
+    }
+  });
+  syncTopLink(window.scrollY || window.pageYOffset || 0);
 
   function readCollapsedPref() {
     try { return localStorage.getItem(storageKey) === "1"; } catch (e) { return false; }
@@ -444,18 +561,26 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
   if (tocBackdrop) tocBackdrop.addEventListener("click", closeToc);
-  tocLinks.forEach(function (a) {
+  tocLinks.forEach(function (a, idx) {
     a.addEventListener("click", function () {
+      clearClickLocks();
+      pendingClickIndex = idx;
+      setActiveIndex(idx, false);
+      pendingClickTimer = setTimeout(settlePendingClick, 900);
       if (!desktopQuery.matches) closeToc();
     });
   });
   if (tocTopLink) {
     tocTopLink.addEventListener("click", function (e) {
+      clearClickLocks();
       scrollToPageTop(e);
       if (!desktopQuery.matches) closeToc();
     });
   }
   document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "PageUp" || e.key === "PageDown" || e.key === "Home" || e.key === "End" || e.key === " ") {
+      releaseLocksOnUserScroll();
+    }
     if (e.key === "Escape") {
       if (document.body.classList.contains("toc-peeking")) {
         document.body.classList.remove("toc-peeking");
@@ -515,18 +640,18 @@ document.addEventListener("DOMContentLoaded", function () {
         var expanded = !note.classList.contains("is-open");
         note.classList.toggle("is-open", expanded);
         btn.setAttribute("aria-expanded", String(expanded));
+        scheduleHeadingRefresh();
       });
     }
   });
 
-  var supportsContentVisibility = !!(window.CSS && CSS.supports && CSS.supports("content-visibility: auto"));
   var supportsScrollFade = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll(self inline)"));
   var supportsDetailsAnim = !!(window.CSS && CSS.supports && CSS.supports("interpolate-size: allow-keywords") && CSS.supports("selector(::details-content)"));
   var reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   var buckets = [];
   var bucketByEl = typeof WeakMap === "function" ? new WeakMap() : null;
-  function registerBucket(el, usesCV) {
+  function registerBucket(el) {
     var allSplits = Array.prototype.slice.call(el.querySelectorAll(".split-note"));
     var eligibleSplits = [];
     allSplits.forEach(function (s) {
@@ -556,10 +681,6 @@ document.addEventListener("DOMContentLoaded", function () {
       : [];
     var bucket = {
       el: el,
-      usesCV: !!usesCV,
-      cvSeen: false,
-      skipped: false,
-      dirty: true,
       overflowDirty: scrollables.length > 0,
       resetWide: true,
       notes: notes,
@@ -570,22 +691,13 @@ document.addEventListener("DOMContentLoaded", function () {
     };
     buckets.push(bucket);
     if (bucketByEl) bucketByEl.set(el, bucket);
-    if (usesCV) {
-      el.addEventListener("contentvisibilityautostatechange", function (ev) {
-        bucket.cvSeen = true;
-        bucket.skipped = !!ev.skipped;
-        if (!bucket.skipped && (bucket.dirty || bucket.overflowDirty)) {
-          scheduleBucketLayout(bucket, bucket.resetWide);
-        }
-      });
-    }
     return bucket;
   }
 
   if (mainEl) {
     var sectionEls = Array.prototype.slice.call(mainEl.querySelectorAll(".lecture-section"));
-    sectionEls.forEach(function (sec, idx) {
-      registerBucket(sec, idx > 0 && supportsContentVisibility);
+    sectionEls.forEach(function (sec) {
+      registerBucket(sec);
     });
     var looseNotes = Array.prototype.slice.call(mainEl.querySelectorAll(".sidenote, .svg-figure--margin")).filter(function (n) {
       return !n.closest(".lecture-section");
@@ -594,19 +706,8 @@ document.addEventListener("DOMContentLoaded", function () {
       return !s.closest(".lecture-section");
     });
     if (looseNotes.length || looseSplits.length || !sectionEls.length) {
-      registerBucket(mainEl, false);
+      registerBucket(mainEl);
     }
-  }
-
-  function isBucketSkipped(bucket) {
-    if (bucket.skipped) return true;
-    if (bucket.usesCV && !bucket.cvSeen) {
-      var rect = bucket.el.getBoundingClientRect();
-      if (rect.top > window.innerHeight + 600 || rect.bottom < -600) {
-        return true;
-      }
-    }
-    return false;
   }
 
   function syncScrollableFades(bucket) {
@@ -634,10 +735,6 @@ document.addEventListener("DOMContentLoaded", function () {
   function layoutBucket(bucket, resetWide) {
     if (!bucket) return;
     if (resetWide) bucket.resetWide = true;
-    if (isBucketSkipped(bucket)) {
-      bucket.dirty = true;
-      return;
-    }
 
     var el = bucket.el;
     var notes = bucket.notes;
@@ -745,7 +842,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
-    bucket.dirty = false;
     bucket.resetWide = false;
     if (bucket.overflowDirty) {
       syncScrollableFades(bucket);
@@ -759,6 +855,7 @@ document.addEventListener("DOMContentLoaded", function () {
     bucket.rafId = requestAnimationFrame(function () {
       bucket.rafId = 0;
       layoutBucket(bucket, bucket.resetWide);
+      refreshHeadingTops();
     });
   }
 
@@ -771,6 +868,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       layoutBucket(buckets[i], true);
     }
+    refreshHeadingTops();
   }
   function scheduleAllLayout(markOverflow) {
     if (allLayoutRaf) return;
@@ -812,13 +910,14 @@ document.addEventListener("DOMContentLoaded", function () {
     clearPendingDetails(details);
     var needsSidenoteLayout = bucket.notes.length > 0 || bucket.splits.length > 0;
     var needsOverflowCheck = supportsScrollFade && details.open && details.querySelector(".katex-display, .table-wrap") !== null;
-    if (!needsSidenoteLayout && !needsOverflowCheck) return;
 
     function finishDetailsUpdate() {
       clearPendingDetails(details);
       if (needsOverflowCheck) bucket.overflowDirty = true;
       if (needsSidenoteLayout || needsOverflowCheck) {
         scheduleBucketLayout(bucket, needsSidenoteLayout);
+      } else {
+        scheduleHeadingRefresh();
       }
     }
 
