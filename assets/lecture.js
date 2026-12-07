@@ -470,7 +470,7 @@ document.addEventListener("DOMContentLoaded", function () {
     desktopQuery.addEventListener("change", function () {
       if (desktopQuery.matches) document.body.classList.remove("toc-mobile-open");
       syncCollapseButton();
-      requestAnimationFrame(layoutSidenotes);
+      scheduleAllLayout(true);
     });
   }
 
@@ -505,7 +505,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* 6. Sidenotes collision-free layout & non-conflicting wide split-note */
+  /* 6. Section-scoped sidenotes, wide split-notes & overflow fade masks */
   var mainEl = document.querySelector(".lecture-main");
   Array.prototype.slice.call(document.querySelectorAll(".sidenote-wrap")).forEach(function (wrap) {
     var btn = wrap.querySelector(".sidenote-toggle");
@@ -518,97 +518,326 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
   });
-  var isLayouting = false;
-  var lastMainW = 0;
-  var lastMainH = 0;
-  function layoutSidenotes() {
-    if (!mainEl || isLayouting) return;
-    isLayouting = true;
-    try {
-      var notes = Array.prototype.slice.call(document.querySelectorAll(".sidenote"));
-      var splits = Array.prototype.slice.call(mainEl.querySelectorAll(".split-note"));
-      if (window.innerWidth < 960) {
-        notes.forEach(function (n) { n.style.top = ""; });
-        splits.forEach(function (s) { s.classList.remove("is-wide"); });
-        mainEl.style.minHeight = "";
-        lastMainW = mainEl.offsetWidth;
-        lastMainH = mainEl.offsetHeight;
-        return;
-      }
 
-      var eligible = [];
-      splits.forEach(function (s) {
-        var canWiden = !s.closest(".knot, .selftest, details, .note, .quoted, table") && !s.querySelector(".sidenote");
-        if (canWiden) {
-          s.classList.add("is-wide");
-          eligible.push(s);
-        } else {
-          s.classList.remove("is-wide");
+  var supportsContentVisibility = !!(window.CSS && CSS.supports && CSS.supports("content-visibility: auto"));
+  var supportsScrollFade = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll(self inline)"));
+  var supportsDetailsAnim = !!(window.CSS && CSS.supports && CSS.supports("interpolate-size: allow-keywords") && CSS.supports("selector(::details-content)"));
+  var reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  var buckets = [];
+  var bucketByEl = typeof WeakMap === "function" ? new WeakMap() : null;
+  function registerBucket(el, usesCV) {
+    var allSplits = Array.prototype.slice.call(el.querySelectorAll(".split-note"));
+    var eligibleSplits = [];
+    allSplits.forEach(function (s) {
+      if (s.closest(".lecture-section") && s.closest(".lecture-section") !== el) return;
+      var canWiden = !s.closest(".knot, .selftest, details, .note, .quoted, table") && !s.querySelector(".sidenote");
+      if (canWiden) eligibleSplits.push(s);
+      else s.classList.remove("is-wide");
+    });
+    var notes = Array.prototype.slice.call(el.querySelectorAll(".sidenote")).filter(function (n) {
+      return !n.closest(".lecture-section") || n.closest(".lecture-section") === el;
+    });
+    var scrollables = supportsScrollFade
+      ? Array.prototype.slice.call(el.querySelectorAll(".katex-display, .table-wrap")).filter(function (node) {
+          return !node.closest(".lecture-section") || node.closest(".lecture-section") === el;
+        })
+      : [];
+    var bucket = {
+      el: el,
+      usesCV: !!usesCV,
+      cvSeen: false,
+      skipped: false,
+      dirty: true,
+      overflowDirty: scrollables.length > 0,
+      resetWide: true,
+      notes: notes,
+      splits: eligibleSplits,
+      scrollables: scrollables,
+      lastMinHeight: 0,
+      rafId: 0
+    };
+    buckets.push(bucket);
+    if (bucketByEl) bucketByEl.set(el, bucket);
+    if (usesCV) {
+      el.addEventListener("contentvisibilityautostatechange", function (ev) {
+        bucket.cvSeen = true;
+        bucket.skipped = !!ev.skipped;
+        if (!bucket.skipped && (bucket.dirty || bucket.overflowDirty)) {
+          scheduleBucketLayout(bucket, bucket.resetWide);
         }
       });
+    }
+    return bucket;
+  }
 
-      var buffer = 12;
-      var pass = 0;
-      var lastBottom = 0;
-      while (pass < 4) {
-        pass++;
-        mainEl.style.minHeight = "";
-        var mainRect = mainEl.getBoundingClientRect();
-        lastBottom = 0;
-        var noteBoxes = [];
-        notes.forEach(function (n) {
-          var anchorTop = n.parentElement.getBoundingClientRect().top - mainRect.top;
-          var top = Math.max(anchorTop, lastBottom);
-          n.style.top = top + "px";
-          var bottom = top + n.offsetHeight;
-          noteBoxes.push({ top: top, bottom: bottom });
-          lastBottom = bottom + 14;
-        });
-
-        var changed = false;
-        if (noteBoxes.length && eligible.length) {
-          eligible.forEach(function (s) {
-            if (!s.classList.contains("is-wide")) return;
-            var rect = s.getBoundingClientRect();
-            var sTop = rect.top - mainRect.top - buffer;
-            var sBottom = rect.bottom - mainRect.top + buffer;
-            for (var i = 0; i < noteBoxes.length; i++) {
-              if (sTop < noteBoxes[i].bottom && sBottom > noteBoxes[i].top) {
-                s.classList.remove("is-wide");
-                changed = true;
-                break;
-              }
-            }
-          });
-        }
-        if (!changed) break;
-      }
-
-      if (lastBottom > mainEl.offsetHeight) {
-        mainEl.style.minHeight = Math.ceil(lastBottom) + "px";
-      }
-      lastMainW = mainEl.offsetWidth;
-      lastMainH = mainEl.offsetHeight;
-    } finally {
-      isLayouting = false;
+  if (mainEl) {
+    var sectionEls = Array.prototype.slice.call(mainEl.querySelectorAll(".lecture-section"));
+    sectionEls.forEach(function (sec, idx) {
+      registerBucket(sec, idx > 0 && supportsContentVisibility);
+    });
+    var looseNotes = Array.prototype.slice.call(mainEl.querySelectorAll(".sidenote")).filter(function (n) {
+      return !n.closest(".lecture-section");
+    });
+    var looseSplits = Array.prototype.slice.call(mainEl.querySelectorAll(".split-note")).filter(function (s) {
+      return !s.closest(".lecture-section");
+    });
+    if (looseNotes.length || looseSplits.length || !sectionEls.length) {
+      registerBucket(mainEl, false);
     }
   }
-  layoutSidenotes();
-  window.addEventListener("resize", layoutSidenotes);
-  window.addEventListener("load", layoutSidenotes);
-  document.addEventListener("toggle", function (e) {
-    if (e.target && e.target.tagName === "DETAILS") {
-      requestAnimationFrame(layoutSidenotes);
-      setTimeout(layoutSidenotes, 260);
+
+  function isBucketSkipped(bucket) {
+    if (bucket.skipped) return true;
+    if (bucket.usesCV && !bucket.cvSeen) {
+      var rect = bucket.el.getBoundingClientRect();
+      if (rect.top > window.innerHeight + 600 || rect.bottom < -600) {
+        return true;
+      }
     }
+    return false;
+  }
+
+  function syncScrollableFades(bucket) {
+    if (!supportsScrollFade || !bucket.scrollables.length) {
+      bucket.overflowDirty = false;
+      return;
+    }
+    var states = [];
+    for (var i = 0; i < bucket.scrollables.length; i++) {
+      var node = bucket.scrollables[i];
+      var cw = node.clientWidth;
+      if (cw === 0) continue;
+      var hasOverflow = node.scrollWidth > cw + 1;
+      if (node._hasXOverflow !== hasOverflow) {
+        states.push({ node: node, value: hasOverflow });
+      }
+    }
+    for (var j = 0; j < states.length; j++) {
+      states[j].node.classList.toggle("has-x-overflow", states[j].value);
+      states[j].node._hasXOverflow = states[j].value;
+    }
+    bucket.overflowDirty = false;
+  }
+
+  function layoutBucket(bucket, resetWide) {
+    if (!bucket) return;
+    if (resetWide) bucket.resetWide = true;
+    if (isBucketSkipped(bucket)) {
+      bucket.dirty = true;
+      return;
+    }
+
+    var el = bucket.el;
+    var notes = bucket.notes;
+    var splits = bucket.splits;
+    var isMobile = window.innerWidth < 960;
+
+    if (notes.length || splits.length) {
+      if (isMobile) {
+        for (var i = 0; i < notes.length; i++) {
+          if (notes[i]._lastTop !== null && notes[i]._lastTop !== undefined) {
+            notes[i].style.top = "";
+            notes[i]._lastTop = null;
+          }
+        }
+        for (var j = 0; j < splits.length; j++) {
+          if (splits[j].classList.contains("is-wide")) {
+            splits[j].classList.remove("is-wide");
+          }
+        }
+        if (bucket.lastMinHeight > 0) {
+          el.style.minHeight = "";
+          bucket.lastMinHeight = 0;
+        }
+      } else {
+        if (bucket.resetWide && splits.length) {
+          for (var w = 0; w < splits.length; w++) {
+            if (!splits[w].classList.contains("is-wide")) {
+              splits[w].classList.add("is-wide");
+            }
+          }
+        }
+        if (bucket.lastMinHeight > 0) {
+          el.style.minHeight = "";
+          bucket.lastMinHeight = 0;
+        }
+
+        var buffer = 12;
+        var pass = 0;
+        var lastBottom = 0;
+        var containerHeight = 0;
+        while (pass < 4) {
+          pass++;
+          var containerRect = el.getBoundingClientRect();
+          containerHeight = containerRect.height;
+          var measurements = [];
+          for (var m = 0; m < notes.length; m++) {
+            var n = notes[m];
+            measurements.push({
+              node: n,
+              anchorTop: n.parentElement.getBoundingClientRect().top - containerRect.top,
+              height: n.offsetHeight
+            });
+          }
+
+          lastBottom = 0;
+          var noteBoxes = [];
+          var topUpdates = [];
+          for (var k = 0; k < measurements.length; k++) {
+            var item = measurements[k];
+            var top = Math.round(Math.max(item.anchorTop, lastBottom));
+            var bottom = top + item.height;
+            noteBoxes.push({ top: top, bottom: bottom });
+            lastBottom = bottom + 14;
+            if (item.node._lastTop !== top) {
+              topUpdates.push({ node: item.node, top: top });
+            }
+          }
+
+          var splitsToNarrow = [];
+          if (noteBoxes.length && splits.length) {
+            for (var sIdx = 0; sIdx < splits.length; sIdx++) {
+              var sp = splits[sIdx];
+              if (!sp.classList.contains("is-wide")) continue;
+              var sRect = sp.getBoundingClientRect();
+              var sTop = sRect.top - containerRect.top - buffer;
+              var sBottom = sRect.bottom - containerRect.top + buffer;
+              for (var bIdx = 0; bIdx < noteBoxes.length; bIdx++) {
+                if (sTop < noteBoxes[bIdx].bottom && sBottom > noteBoxes[bIdx].top) {
+                  splitsToNarrow.push(sp);
+                  break;
+                }
+              }
+            }
+          }
+
+          for (var u = 0; u < topUpdates.length; u++) {
+            topUpdates[u].node.style.top = topUpdates[u].top + "px";
+            topUpdates[u].node._lastTop = topUpdates[u].top;
+          }
+          for (var r = 0; r < splitsToNarrow.length; r++) {
+            splitsToNarrow[r].classList.remove("is-wide");
+          }
+
+          if (!splitsToNarrow.length) break;
+        }
+
+        if (lastBottom > containerHeight) {
+          var minH = Math.ceil(lastBottom);
+          el.style.minHeight = minH + "px";
+          bucket.lastMinHeight = minH;
+        }
+      }
+    }
+
+    bucket.dirty = false;
+    bucket.resetWide = false;
+    if (bucket.overflowDirty) {
+      syncScrollableFades(bucket);
+    }
+  }
+
+  function scheduleBucketLayout(bucket, resetWide) {
+    if (!bucket) return;
+    if (resetWide) bucket.resetWide = true;
+    if (bucket.rafId) return;
+    bucket.rafId = requestAnimationFrame(function () {
+      bucket.rafId = 0;
+      layoutBucket(bucket, bucket.resetWide);
+    });
+  }
+
+  var allLayoutRaf = 0;
+  function layoutSidenotes(markOverflow) {
+    if (!mainEl) return;
+    for (var i = 0; i < buckets.length; i++) {
+      if (markOverflow && buckets[i].scrollables.length) {
+        buckets[i].overflowDirty = true;
+      }
+      layoutBucket(buckets[i], true);
+    }
+  }
+  function scheduleAllLayout(markOverflow) {
+    if (allLayoutRaf) return;
+    allLayoutRaf = requestAnimationFrame(function () {
+      allLayoutRaf = 0;
+      layoutSidenotes(markOverflow);
+    });
+  }
+
+  layoutSidenotes(true);
+  window.addEventListener("resize", function () { scheduleAllLayout(true); }, { passive: true });
+  window.addEventListener("load", function () { scheduleAllLayout(true); });
+
+  var detailsPending = typeof WeakMap === "function" ? new WeakMap() : null;
+  function clearPendingDetails(details) {
+    if (!detailsPending || !detailsPending.has(details)) return;
+    var pending = detailsPending.get(details);
+    clearTimeout(pending.timer);
+    details.removeEventListener("transitionend", pending.onDone);
+    details.removeEventListener("transitioncancel", pending.onDone);
+    detailsPending.delete(details);
+  }
+  function getBucketForNode(node) {
+    var sec = node && node.closest ? node.closest(".lecture-section") : null;
+    if (sec && bucketByEl && bucketByEl.has(sec)) return bucketByEl.get(sec);
+    if (mainEl && bucketByEl && bucketByEl.has(mainEl)) return bucketByEl.get(mainEl);
+    for (var i = 0; i < buckets.length; i++) {
+      if (buckets[i].el === sec || buckets[i].el === mainEl) return buckets[i];
+    }
+    return null;
+  }
+
+  document.addEventListener("toggle", function (e) {
+    var details = e.target;
+    if (!details || details.tagName !== "DETAILS" || !mainEl || !mainEl.contains(details)) return;
+    var bucket = getBucketForNode(details);
+    if (!bucket) return;
+
+    clearPendingDetails(details);
+    var needsSidenoteLayout = bucket.notes.length > 0 || bucket.splits.length > 0;
+    var needsOverflowCheck = supportsScrollFade && details.open && details.querySelector(".katex-display, .table-wrap") !== null;
+    if (!needsSidenoteLayout && !needsOverflowCheck) return;
+
+    function finishDetailsUpdate() {
+      clearPendingDetails(details);
+      if (needsOverflowCheck) bucket.overflowDirty = true;
+      if (needsSidenoteLayout || needsOverflowCheck) {
+        scheduleBucketLayout(bucket, needsSidenoteLayout);
+      }
+    }
+
+    var willAnimate = details.classList.contains("answer") && supportsDetailsAnim && !reducedMotionQuery.matches;
+    if (!willAnimate) {
+      finishDetailsUpdate();
+      return;
+    }
+
+    var onDone = function (ev) {
+      if (ev.target !== details) return;
+      if (ev.propertyName && ev.propertyName !== "block-size") return;
+      finishDetailsUpdate();
+    };
+    details.addEventListener("transitionend", onDone);
+    details.addEventListener("transitioncancel", onDone);
+    var timer = setTimeout(finishDetailsUpdate, 320);
+    if (detailsPending) detailsPending.set(details, { timer: timer, onDone: onDone });
   }, true);
+
+  var lastMainW = mainEl ? Math.round(mainEl.getBoundingClientRect().width) : 0;
   if ("ResizeObserver" in window && mainEl) {
-    var ro = new ResizeObserver(function () {
-      if (!isLayouting && (mainEl.offsetWidth !== lastMainW || mainEl.offsetHeight !== lastMainH)) {
-        requestAnimationFrame(layoutSidenotes);
+    var ro = new ResizeObserver(function (entries) {
+      if (!entries || !entries.length) return;
+      var w = Math.round(entries[0].contentRect.width);
+      if (Math.abs(w - lastMainW) >= 1) {
+        lastMainW = w;
+        scheduleAllLayout(true);
       }
     });
     ro.observe(mainEl);
   }
-  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(layoutSidenotes); }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { scheduleAllLayout(true); });
+  }
 });
