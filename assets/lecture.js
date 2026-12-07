@@ -531,12 +531,23 @@ document.addEventListener("DOMContentLoaded", function () {
     var eligibleSplits = [];
     allSplits.forEach(function (s) {
       if (s.closest(".lecture-section") && s.closest(".lecture-section") !== el) return;
-      var canWiden = !s.closest(".knot, .selftest, details, .note, .quoted, table") && !s.querySelector(".sidenote");
+      var canWiden = !s.closest(".knot, .yourturn, .selftest, details, .note, .quoted, table") && !s.querySelector(".sidenote, .svg-figure--margin");
       if (canWiden) eligibleSplits.push(s);
       else s.classList.remove("is-wide");
     });
-    var notes = Array.prototype.slice.call(el.querySelectorAll(".sidenote")).filter(function (n) {
-      return !n.closest(".lecture-section") || n.closest(".lecture-section") === el;
+    var notes = Array.prototype.slice.call(el.querySelectorAll(".sidenote, .svg-figure--margin")).filter(function (n) {
+      if (n.closest(".lecture-section") && n.closest(".lecture-section") !== el) return false;
+      if (n.classList.contains("svg-figure--margin")) {
+        if (n.closest(".knot, .yourturn, .selftest, details, .note, .quoted, table, .split-note")) return false;
+        if (!n._marginAnchor) {
+          var anchor = document.createElement("span");
+          anchor.className = "margin-anchor";
+          anchor.setAttribute("aria-hidden", "true");
+          n.parentNode.insertBefore(anchor, n);
+          n._marginAnchor = anchor;
+        }
+      }
+      return true;
     });
     var scrollables = supportsScrollFade
       ? Array.prototype.slice.call(el.querySelectorAll(".katex-display, .table-wrap")).filter(function (node) {
@@ -576,7 +587,7 @@ document.addEventListener("DOMContentLoaded", function () {
     sectionEls.forEach(function (sec, idx) {
       registerBucket(sec, idx > 0 && supportsContentVisibility);
     });
-    var looseNotes = Array.prototype.slice.call(mainEl.querySelectorAll(".sidenote")).filter(function (n) {
+    var looseNotes = Array.prototype.slice.call(mainEl.querySelectorAll(".sidenote, .svg-figure--margin")).filter(function (n) {
       return !n.closest(".lecture-section");
     });
     var looseSplits = Array.prototype.slice.call(mainEl.querySelectorAll(".split-note")).filter(function (s) {
@@ -674,10 +685,13 @@ document.addEventListener("DOMContentLoaded", function () {
           var measurements = [];
           for (var m = 0; m < notes.length; m++) {
             var n = notes[m];
+            var h = n.offsetHeight;
+            if (h === 0) continue;
+            var anchorEl = n._marginAnchor || n.parentElement;
             measurements.push({
               node: n,
-              anchorTop: n.parentElement.getBoundingClientRect().top - containerRect.top,
-              height: n.offsetHeight
+              anchorTop: anchorEl.getBoundingClientRect().top - containerRect.top,
+              height: h
             });
           }
 

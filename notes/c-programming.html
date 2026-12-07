@@ -162,8 +162,69 @@ short y = x;           // 1111 1111 1111 1110 (-2)
 unsigned char u = 254; // 1111 1110
 short z = u;           // 0000 0000 1111 1110 (+254)</code></pre>
             <p><code>short n = 123456789;</code><br><code>0x075BCD15</code> 留低 16 位 <code>0xCD15</code>，减 1 取反得 <code>-13035</code>。</p>
+            <figure class="svg-figure svg-figure--framed">
+              <svg viewBox="0 0 236 106" role="img" aria-label="0x1234 高 8 位丢弃与低 8 位保留截断位布局">
+                <defs>
+                  <marker id="cp-fig2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--warn)"/>
+                  </marker>
+                </defs>
+                <text x="118" y="16" text-anchor="middle" class="svg-label svg-label--thm">0x1234（16 位）→ 截断为 8 位</text>
+                <!-- High 8 bits box -->
+                <rect x="10" y="25" width="102" height="24" rx="4" class="svg-fill-warn"/>
+                <text x="61" y="41" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--warn)">0001 0010</text>
+                <!-- Low 8 bits box -->
+                <rect x="120" y="25" width="102" height="24" rx="4" class="svg-fill-def"/>
+                <text x="171" y="41" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--def)">0011 0100</text>
+                <!-- Braces -->
+                <path d="M 14 54 Q 14 61 24 61 L 54 61 Q 61 61 61 67 Q 61 61 68 61 L 98 61 Q 108 61 108 54" class="svg-axis"/>
+                <path d="M 124 54 Q 124 61 134 61 L 164 61 Q 171 61 171 67 Q 171 61 178 61 L 208 61 Q 218 61 218 54" class="svg-curve-def" stroke-width="1.3"/>
+                <text x="61" y="81" text-anchor="middle" class="svg-label svg-label--warn">高 8 位（丢弃）</text>
+                <text x="164" y="81" text-anchor="middle" class="svg-label svg-label--def">低 8 位（保留 0x34）</text>
+                <!-- Bit 0 pointer -->
+                <line x1="210" y1="92" x2="210" y2="53" class="svg-curve-warn" stroke-dasharray="none" stroke-width="1.2" marker-end="url(#cp-fig2-arr)"/>
+                <text x="204" y="102" text-anchor="end" class="svg-label-muted">第 0 位</text>
+              </svg>
+              <figcaption>图 1：<code>0x1234</code> 截断保留低 8 位、丢弃高 8 位</figcaption>
+            </figure>
           </div>
         </div>
+
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 620 228" role="img" aria-label="0x7F 加 1 在 8 位 char 下溢出与 32 位 int 整型提升下不溢出位级加法对比">
+            <!-- Top section: 8-bit overflow -->
+            <text x="18" y="22" class="svg-label svg-label--warn">① 8 位 char 视角（写回截断后溢出）</text>
+            <text x="36" y="46" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">c = a + b;</text>
+            <text x="148" y="46" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">0x7F = 0111 1111</text>
+            <text x="148" y="65" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">   1 = 0000 0001  +)</text>
+            <line x1="146" y1="73" x2="328" y2="73" class="svg-axis"/>
+            <text x="148" y="91" font-family="var(--font-mono)" font-size="12.5" fill="var(--warn)" font-weight="700">       1000 0000 = −128</text>
+            <text x="368" y="91" class="svg-label svg-label--warn">← 最高位变 1（补码 −128）</text>
+
+            <line x1="16" y1="106" x2="604" y2="106" class="svg-grid"/>
+
+            <!-- Bottom section: 32-bit int promotion -->
+            <text x="18" y="127" class="svg-label svg-label--thm">② 32 位 int 整型提升视角（表达式 a + 1 实际计算，不溢出）</text>
+            <!-- Low 8-bit blue highlight frame -->
+            <rect x="282" y="136" width="84" height="78" rx="4" class="svg-fill-thm"/>
+            <text x="26" y="154" font-family="var(--font-mono)" font-size="11.5" fill="var(--muted)">0000 0000 0000 0000 0000 0000</text>
+            <text x="288" y="154" font-family="var(--font-mono)" font-size="11.5" fill="var(--thm)" font-weight="600">0111 1111</text>
+            <text x="378" y="154" class="svg-label-muted">转为 int 后的 0x7F</text>
+
+            <text x="26" y="174" font-family="var(--font-mono)" font-size="11.5" fill="var(--muted)">0000 0000 0000 0000 0000 0000</text>
+            <text x="288" y="174" font-family="var(--font-mono)" font-size="11.5" fill="var(--thm)" font-weight="600">0000 0001</text>
+            <text x="378" y="174" class="svg-label-muted">转为 int 后的 1 +)</text>
+
+            <line x1="24" y1="184" x2="420" y2="184" class="svg-axis"/>
+
+            <text x="26" y="204" font-family="var(--font-mono)" font-size="11.5" fill="var(--ink)">0000 0000 0000 0000 0000 0000</text>
+            <text x="288" y="204" font-family="var(--font-mono)" font-size="11.5" fill="var(--def)" font-weight="700">1000 0000</text>
+            <text x="376" y="204" font-family="var(--font-mono)" font-size="12" fill="var(--def)" font-weight="700">= +128</text>
+            <text x="434" y="204" class="svg-label svg-label--def">（符号位仍为 0，不溢出）</text>
+            <text x="324" y="224" text-anchor="middle" class="svg-label-muted">低 8 位</text>
+          </svg>
+          <figcaption>图 2：<code>0x7F + 1</code> 在 8 位 <code>char</code> 截断（<code>-128</code>）与 32 位 <code>int</code> 整型提升（<code>+128</code>）下的位级加法对比</figcaption>
+        </figure>
       </section>
 
       <!-- ==================== 2 运算符与流程控制 ==================== -->
@@ -325,7 +386,70 @@ int m[][3] = {{1, 2, 3}, (4, 5, 6)}; // (4,5,6) 为逗号表达式值 6，等价
             <span class="line-break"><code>char *a[5];</code> — 先结合 <code>[5]</code>，本质是<strong>数组</strong>（存 5 个 <code>char *</code>），即<span class="mark-key">指针数组</span>，传参退化为 <code>char **</code>；</span>
             <span class="line-break"><code>char (*a)[5];</code> — 括号先结合 <code>*</code>，本质是<strong>指针</strong>（指向 <code>char[5]</code>），即<span class="mark-key">数组指针</span>。</span>
           </li>
-          <li><span class="step-mark">3°</span><strong>二维数组布局与传参</strong>：<code>int a[3][4]</code> 在内存中按<span class="mark-key">行主序</span>连续平铺（第 0 行 4 个元素紧接第 1 行）。元素指针 <code>&amp;a[0][0]</code>（<code>int *</code>，<code>+1</code> 跨 1 项）与行指针 <code>a</code>（<code>int (*)[4]</code>，<code>+1</code> 跨 1 整行指向第 1 行）类型不同，不可互换。<span class="warn">传参退化为数组指针 <code>int (*x)[4]</code> 而非二级指针 <code>int **</code></span>，故形参 <code>int x[][4]</code> 列数必须与实参完全一致，行数可省可填。<span class="anno">（按行连续排布下 <code>a[0][4]</code> 与 <code>a[1][0]</code>、<code>a[1][-1]</code> 与 <code>a[0][3]</code> 地址重合，但越界下标访问属未定义行为）</span></li>
+          <li><span class="step-mark">3°</span><strong>二维数组布局与传参</strong>：<code>int a[3][4]</code> 在内存中按<span class="mark-key">行主序</span>连续平铺（第 0 行 4 个元素紧接第 1 行）。元素指针 <code>&amp;a[0][0]</code>（<code>int *</code>，<code>+1</code> 跨 1 项）与行指针 <code>a</code>（<code>int (*)[4]</code>，<code>+1</code> 跨 1 整行指向第 1 行）类型不同，不可互换。<span class="warn">传参退化为数组指针 <code>int (*x)[4]</code> 而非二级指针 <code>int **</code></span>，故形参 <code>int x[][4]</code> 列数必须与实参完全一致，行数可省可填。<span class="anno">（按行连续排布下 <code>a[0][4]</code> 与 <code>a[1][0]</code>、<code>a[1][-1]</code> 与 <code>a[0][3]</code> 地址重合，但越界下标访问属未定义行为）</span>
+            <figure class="svg-figure svg-figure--framed">
+              <svg viewBox="0 0 620 184" role="img" aria-label="二维数组 int a[3][4] 行主序内存布局与越界下标重合示意图">
+                <defs>
+                  <marker id="cp-fig3-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+                  </marker>
+                  <marker id="cp-fig3-arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--warn)"/>
+                  </marker>
+                </defs>
+                <!-- Top labels for a[0][0] and a[1][3] -->
+                <text x="58" y="20" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--thm)" font-weight="600">a[0][0]</text>
+                <line x1="58" y1="26" x2="58" y2="52" class="svg-curve-thm" stroke-width="1.4" marker-end="url(#cp-fig3-arr-thm)"/>
+                <text x="394" y="20" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--thm)" font-weight="600">a[1][3]</text>
+                <line x1="394" y1="26" x2="394" y2="52" class="svg-curve-thm" stroke-width="1.4" marker-end="url(#cp-fig3-arr-thm)"/>
+
+                <!-- Row 0 cells (x=34..226, 4 cells of width 48) -->
+                <rect x="34" y="56" width="48" height="34" class="svg-fill-thm"/>
+                <rect x="82" y="56" width="48" height="34" class="svg-fill-thm"/>
+                <rect x="130" y="56" width="48" height="34" class="svg-fill-thm"/>
+                <rect x="178" y="56" width="48" height="34" class="svg-fill-thm"/>
+                <text x="58" y="77" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">1</text>
+                <text x="106" y="77" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">2</text>
+                <text x="154" y="77" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">3</text>
+                <text x="202" y="77" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">4</text>
+
+                <!-- Row 1 cells (x=226..418) -->
+                <rect x="226" y="56" width="48" height="34" class="svg-fill-def"/>
+                <rect x="274" y="56" width="48" height="34" class="svg-fill-def"/>
+                <rect x="322" y="56" width="48" height="34" class="svg-fill-def"/>
+                <rect x="370" y="56" width="48" height="34" class="svg-fill-def"/>
+                <text x="250" y="77" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">11</text>
+                <text x="298" y="77" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">12</text>
+                <text x="346" y="77" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">13</text>
+                <text x="394" y="77" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">14</text>
+
+                <!-- Row 2 cells (x=418..610) -->
+                <rect x="418" y="56" width="48" height="34" class="svg-fill-eg"/>
+                <rect x="466" y="56" width="48" height="34" class="svg-fill-eg"/>
+                <rect x="514" y="56" width="48" height="34" class="svg-fill-eg"/>
+                <rect x="562" y="56" width="48" height="34" class="svg-fill-eg"/>
+                <text x="442" y="77" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">21</text>
+                <text x="490" y="77" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">22</text>
+                <text x="538" y="77" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">23</text>
+                <text x="586" y="77" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">24</text>
+
+                <!-- Row braces a[0], a[1], a[2] -->
+                <path d="M 38 96 Q 38 104 48 104 L 122 104 Q 130 104 130 111 Q 130 104 138 104 L 212 104 Q 222 104 222 96" class="svg-curve-thm" stroke-width="1.3"/>
+                <text x="130" y="125" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--thm)" font-weight="600">a[0]</text>
+                <path d="M 230 96 Q 230 104 240 104 L 314 104 Q 322 104 322 111 Q 322 104 330 104 L 404 104 Q 414 104 414 96" class="svg-curve-def" stroke-width="1.3"/>
+                <text x="322" y="125" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--def)" font-weight="600">a[1]</text>
+                <path d="M 422 96 Q 422 104 432 104 L 506 104 Q 514 104 514 111 Q 514 104 522 104 L 596 104 Q 606 104 606 96" class="svg-curve-eg" stroke-width="1.3"/>
+                <text x="514" y="125" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--eg)" font-weight="600">a[2]</text>
+
+                <!-- Out-of-bounds address coincidence callouts -->
+                <line x1="202" y1="150" x2="202" y2="94" class="svg-curve-warn" stroke-dasharray="3 2" stroke-width="1.3" marker-end="url(#cp-fig3-arr-warn)"/>
+                <text x="196" y="166" text-anchor="end" class="svg-label svg-label--warn">a[1][-1] ≡ a[0][3]（越界 UB）</text>
+                <line x1="250" y1="150" x2="250" y2="94" class="svg-curve-warn" stroke-dasharray="3 2" stroke-width="1.3" marker-end="url(#cp-fig3-arr-warn)"/>
+                <text x="256" y="166" class="svg-label svg-label--warn">a[0][4] ≡ a[1][0]（地址重合，但属越界 UB）</text>
+              </svg>
+              <figcaption>图 3：二维数组 <code>int a[3][4]</code> 的行主序连续内存布局与跨行越界地址重合</figcaption>
+            </figure>
+          </li>
           <li><span class="step-mark">4°</span><strong>一级 vs 二级指针传参</strong>：C 语言所有参数均为<strong>值传递</strong>（形参只是实参的拷贝）。若只需修改指向的内容，传一级指针即可；若要在函数内改变调用者指针变量本身的指向（如置空或切换链表头），改 <code>ptr</code> 只动局部副本，必须把指针变量自己的地址传进去，即传<span class="mark-key">二级指针</span>：
             <pre><code>void modifyContent(int *ptr)  { *ptr = 100; /* ptr = NULL 只改副本 */ }
 void modifyPointer(int **ptr) { *ptr = NULL; /* 修改调用者指针本身 */ }</code></pre>
@@ -544,6 +668,111 @@ void freeList(struct Node **head) {
           <li><span class="step-mark">3°</span><strong>插入排序</strong> $O(n^2)$：维护左侧有序区，取 <code>x = a[i]</code> 将大于 <code>x</code> 的元素依次右移腾位后填入（可原地操作，无需辅助数组 <code>b[]</code>）。</li>
           <li><span class="step-mark">4°</span><strong>二分查找</strong> $O(\log n)$：前提<span class="mark-key">已有序</span>；闭区间 <code>left &lt;= right</code>，中点取 <code>left + (right - left) / 2</code> 防溢出；<span class="warn">判等写 <code>==</code>/<code>!=</code> 勿误写 <code>=</code></span>。</li>
         </ul>
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 620 206" role="img" aria-label="冒泡排序与选择排序对 33 55 44 11 22 逐轮追踪对比示意图">
+            <defs>
+              <marker id="cp-fig4-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+              </marker>
+            </defs>
+            <!-- Left panel: Bubble sort -->
+            <text x="148" y="18" text-anchor="middle" class="svg-label svg-label--thm">冒泡排序（大值逐轮沉底）</text>
+            <text x="234" y="38" text-anchor="middle" class="svg-label-muted">轮 i</text>
+            <text x="278" y="38" text-anchor="middle" class="svg-label-muted">n−1−i</text>
+            <!-- Row init -->
+            <text x="16" y="60" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">初始</text>
+            <text x="64" y="60" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">33  55  44  11  22</text>
+            <!-- Round 0 -->
+            <text x="234" y="90" text-anchor="middle" class="svg-label-muted">0</text>
+            <text x="278" y="90" text-anchor="middle" class="svg-label-muted">4 次</text>
+            <text x="64" y="90" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">33  44  11  22</text>
+            <rect x="180" y="74" width="26" height="22" rx="3" class="svg-fill-eg"/>
+            <text x="193" y="89" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--eg)" font-weight="700">55</text>
+            <path d="M 104 63 Q 160 64 186 73" class="svg-curve-eg" stroke-width="1.2" marker-end="url(#cp-fig4-arr-eg)"/>
+            <!-- Round 1 -->
+            <text x="234" y="122" text-anchor="middle" class="svg-label-muted">1</text>
+            <text x="278" y="122" text-anchor="middle" class="svg-label-muted">3 次</text>
+            <text x="64" y="122" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">33  11  22</text>
+            <rect x="150" y="106" width="26" height="22" rx="3" class="svg-fill-eg"/>
+            <text x="163" y="121" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--eg)" font-weight="700">44</text>
+            <text x="193" y="122" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">55</text>
+            <!-- Round 2 -->
+            <text x="234" y="154" text-anchor="middle" class="svg-label-muted">2</text>
+            <text x="278" y="154" text-anchor="middle" class="svg-label-muted">2 次</text>
+            <text x="64" y="154" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">11  22</text>
+            <rect x="120" y="138" width="26" height="22" rx="3" class="svg-fill-eg"/>
+            <text x="133" y="153" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--eg)" font-weight="700">33</text>
+            <text x="163" y="154" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">44</text>
+            <text x="193" y="154" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">55</text>
+            <!-- Round 3 -->
+            <text x="234" y="186" text-anchor="middle" class="svg-label-muted">3</text>
+            <text x="278" y="186" text-anchor="middle" class="svg-label-muted">1 次</text>
+            <text x="64" y="186" font-family="var(--font-mono)" font-size="12.5" fill="var(--def)">11</text>
+            <rect x="90" y="170" width="26" height="22" rx="3" class="svg-fill-eg"/>
+            <text x="103" y="185" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--eg)" font-weight="700">22</text>
+            <text x="133" y="186" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">33</text>
+            <text x="163" y="186" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">44</text>
+            <text x="193" y="186" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">55</text>
+
+            <!-- Center divider -->
+            <line x1="312" y1="12" x2="312" y2="196" class="svg-grid"/>
+
+            <!-- Right panel: Selection sort -->
+            <text x="466" y="18" text-anchor="middle" class="svg-label svg-label--def">选择排序（每轮选最小放左端）</text>
+            <text x="348" y="38" class="svg-label-muted">j:</text>
+            <text x="380" y="38" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">0</text>
+            <text x="412" y="38" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">1</text>
+            <text x="444" y="38" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">2</text>
+            <text x="476" y="38" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">3</text>
+            <text x="508" y="38" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">4</text>
+            <text x="564" y="38" text-anchor="middle" class="svg-label-muted">轮 i</text>
+
+            <!-- Init -->
+            <text x="332" y="60" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">初始</text>
+            <text x="380" y="60" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">33</text>
+            <text x="412" y="60" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">55</text>
+            <text x="444" y="60" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">44</text>
+            <text x="476" y="60" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">11</text>
+            <text x="508" y="60" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">22</text>
+
+            <!-- Round 0 -->
+            <rect x="367" y="74" width="26" height="22" rx="3" class="svg-fill-def"/>
+            <text x="380" y="89" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--def)" font-weight="700">11</text>
+            <text x="412" y="89" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">55</text>
+            <text x="444" y="89" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">44</text>
+            <text x="476" y="89" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">33</text>
+            <text x="508" y="89" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">22</text>
+            <text x="564" y="89" text-anchor="middle" class="svg-label-muted">0（换 33,11）</text>
+
+            <!-- Round 1 -->
+            <text x="380" y="121" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">11</text>
+            <rect x="399" y="106" width="26" height="22" rx="3" class="svg-fill-def"/>
+            <text x="412" y="121" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--def)" font-weight="700">22</text>
+            <text x="444" y="121" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">44</text>
+            <text x="476" y="121" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">33</text>
+            <text x="508" y="121" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">55</text>
+            <text x="564" y="121" text-anchor="middle" class="svg-label-muted">1（换 55,22）</text>
+
+            <!-- Round 2 -->
+            <text x="380" y="153" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">11</text>
+            <text x="412" y="153" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">22</text>
+            <rect x="431" y="138" width="26" height="22" rx="3" class="svg-fill-def"/>
+            <text x="444" y="153" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--def)" font-weight="700">33</text>
+            <text x="476" y="153" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">44</text>
+            <text x="508" y="153" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--ink)">55</text>
+            <text x="564" y="153" text-anchor="middle" class="svg-label-muted">2（换 44,33）</text>
+
+            <!-- Round 3 -->
+            <text x="380" y="185" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">11</text>
+            <text x="412" y="185" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">22</text>
+            <text x="444" y="185" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">33</text>
+            <rect x="463" y="170" width="26" height="22" rx="3" class="svg-fill-def"/>
+            <text x="476" y="185" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--def)" font-weight="700">44</text>
+            <text x="508" y="185" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">55</text>
+            <text x="564" y="185" text-anchor="middle" class="svg-label-muted">3（原地就位）</text>
+          </svg>
+          <figcaption>图 4：冒泡排序（大值逐轮沉底）与选择排序（每轮选最小左端就位）的逐轮状态追踪</figcaption>
+        </figure>
         <details class="answer">
           <summary>完整代码与要点（冒泡 / 选择 / 原地插入排序 &amp; 二分查找）</summary>
           <div class="answer-body">

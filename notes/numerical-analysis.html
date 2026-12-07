@@ -417,7 +417,139 @@
           </li>
         </ul>
 
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 600 255" role="img" aria-label="Neville 递推插值下三角依赖流程图">
+            <defs>
+              <marker id="na-fig1-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+              <marker id="na-fig1-arr-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--def)"/>
+              </marker>
+            </defs>
+            <!-- Column headers -->
+            <text x="48" y="22" text-anchor="middle" class="svg-label svg-label--def">节点</text>
+            <text x="140" y="22" text-anchor="middle" class="svg-label svg-label--thm">0 阶（数值）</text>
+            <text x="242" y="22" text-anchor="middle" class="svg-label svg-label--thm">1 阶</text>
+            <text x="344" y="22" text-anchor="middle" class="svg-label svg-label--thm">2 阶</text>
+            <text x="446" y="22" text-anchor="middle" class="svg-label svg-label--thm">3 阶</text>
+            <text x="548" y="22" text-anchor="middle" class="svg-label svg-label--eg">4 阶</text>
+            <line x1="18" y1="31" x2="582" y2="31" class="svg-grid"/>
+
+            <!-- Row labels x_0 .. x_4 -->
+            <text x="48" y="61" text-anchor="middle" class="svg-label-math">x<tspan dy="3" font-size="9">0</tspan></text>
+            <text x="48" y="103" text-anchor="middle" class="svg-label-math">x<tspan dy="3" font-size="9">1</tspan></text>
+            <text x="48" y="145" text-anchor="middle" class="svg-label-math">x<tspan dy="3" font-size="9">2</tspan></text>
+            <text x="48" y="187" text-anchor="middle" class="svg-label-math">x<tspan dy="3" font-size="9">3</tspan></text>
+            <text x="48" y="229" text-anchor="middle" class="svg-label-math">x<tspan dy="3" font-size="9">4</tspan></text>
+
+            <!-- Col 0: P_{i,i} -->
+            <rect x="112" y="43" width="56" height="26" rx="4" class="svg-fill-def"/>
+            <text x="140" y="60" text-anchor="middle" class="svg-label-math">P<tspan dy="3" font-size="9">0,0</tspan></text>
+            <rect x="112" y="85" width="56" height="26" rx="4" class="svg-fill-def"/>
+            <text x="140" y="102" text-anchor="middle" class="svg-label-math">P<tspan dy="3" font-size="9">1,1</tspan></text>
+            <rect x="112" y="127" width="56" height="26" rx="4" class="svg-fill-def"/>
+            <text x="140" y="144" text-anchor="middle" class="svg-label-math">P<tspan dy="3" font-size="9">2,2</tspan></text>
+            <rect x="112" y="169" width="56" height="26" rx="4" class="svg-fill-def"/>
+            <text x="140" y="186" text-anchor="middle" class="svg-label-math">P<tspan dy="3" font-size="9">3,3</tspan></text>
+            <rect x="112" y="211" width="56" height="26" rx="4" class="svg-fill-def"/>
+            <text x="140" y="228" text-anchor="middle" class="svg-label-math">P<tspan dy="3" font-size="9">4,4</tspan></text>
+
+            <!-- Col 1 -->
+            <rect x="214" y="85" width="56" height="26" rx="4" class="svg-fill-thm"/>
+            <text x="242" y="102" text-anchor="middle" class="svg-label-math">P<tspan dy="3" font-size="9">0,1</tspan></text>
+            <rect x="214" y="127" width="56" height="26" rx="4" class="svg-fill-thm"/>
+            <text x="242" y="144" text-anchor="middle" class="svg-label-math">P<tspan dy="3" font-size="9">1,2</tspan></text>
+            <rect x="214" y="169" width="56" height="26" rx="4" class="svg-fill-thm"/>
+            <text x="242" y="186" text-anchor="middle" class="svg-label-math">P<tspan dy="3" font-size="9">2,3</tspan></text>
+            <rect x="214" y="211" width="56" height="26" rx="4" class="svg-fill-thm"/>
+            <text x="242" y="228" text-anchor="middle" class="svg-label-math">P<tspan dy="3" font-size="9">3,4</tspan></text>
+
+            <!-- Col 2 -->
+            <rect x="316" y="127" width="56" height="26" rx="4" class="svg-fill-thm"/>
+            <text x="344" y="144" text-anchor="middle" class="svg-label-math">P<tspan dy="3" font-size="9">0,2</tspan></text>
+            <rect x="316" y="169" width="56" height="26" rx="4" class="svg-fill-thm"/>
+            <text x="344" y="186" text-anchor="middle" class="svg-label-math">P<tspan dy="3" font-size="9">1,3</tspan></text>
+            <rect x="316" y="211" width="56" height="26" rx="4" class="svg-fill-thm"/>
+            <text x="344" y="228" text-anchor="middle" class="svg-label-math">P<tspan dy="3" font-size="9">2,4</tspan></text>
+
+            <!-- Col 3 -->
+            <rect x="418" y="169" width="56" height="26" rx="4" class="svg-fill-thm"/>
+            <text x="446" y="186" text-anchor="middle" class="svg-label-math">P<tspan dy="3" font-size="9">0,3</tspan></text>
+            <rect x="418" y="211" width="56" height="26" rx="4" class="svg-fill-thm"/>
+            <text x="446" y="228" text-anchor="middle" class="svg-label-math">P<tspan dy="3" font-size="9">1,4</tspan></text>
+
+            <!-- Col 4 -->
+            <rect x="520" y="211" width="56" height="26" rx="4" class="svg-fill-eg"/>
+            <text x="548" y="228" text-anchor="middle" class="svg-label-math">P<tspan dy="3" font-size="9">0,4</tspan></text>
+
+            <!-- Horizontal & diagonal dependency arrows -->
+            <!-- Col 0 -> Col 1 -->
+            <line x1="168" y1="62" x2="212" y2="92" class="svg-curve-def" stroke-width="1.4" marker-end="url(#na-fig1-arr-def)"/>
+            <line x1="168" y1="98" x2="212" y2="98" class="svg-curve-thm" stroke-width="1.4" marker-end="url(#na-fig1-arr-thm)"/>
+            <line x1="168" y1="104" x2="212" y2="134" class="svg-curve-def" stroke-width="1.4" marker-end="url(#na-fig1-arr-def)"/>
+            <line x1="168" y1="140" x2="212" y2="140" class="svg-curve-thm" stroke-width="1.4" marker-end="url(#na-fig1-arr-thm)"/>
+            <line x1="168" y1="146" x2="212" y2="176" class="svg-curve-def" stroke-width="1.4" marker-end="url(#na-fig1-arr-def)"/>
+            <line x1="168" y1="182" x2="212" y2="182" class="svg-curve-thm" stroke-width="1.4" marker-end="url(#na-fig1-arr-thm)"/>
+            <line x1="168" y1="188" x2="212" y2="218" class="svg-curve-def" stroke-width="1.4" marker-end="url(#na-fig1-arr-def)"/>
+            <line x1="168" y1="224" x2="212" y2="224" class="svg-curve-thm" stroke-width="1.4" marker-end="url(#na-fig1-arr-thm)"/>
+
+            <!-- Col 1 -> Col 2 -->
+            <line x1="270" y1="104" x2="314" y2="134" class="svg-curve-def" stroke-width="1.4" marker-end="url(#na-fig1-arr-def)"/>
+            <line x1="270" y1="140" x2="314" y2="140" class="svg-curve-thm" stroke-width="1.4" marker-end="url(#na-fig1-arr-thm)"/>
+            <line x1="270" y1="146" x2="314" y2="176" class="svg-curve-def" stroke-width="1.4" marker-end="url(#na-fig1-arr-def)"/>
+            <line x1="270" y1="182" x2="314" y2="182" class="svg-curve-thm" stroke-width="1.4" marker-end="url(#na-fig1-arr-thm)"/>
+            <line x1="270" y1="188" x2="314" y2="218" class="svg-curve-def" stroke-width="1.4" marker-end="url(#na-fig1-arr-def)"/>
+            <line x1="270" y1="224" x2="314" y2="224" class="svg-curve-thm" stroke-width="1.4" marker-end="url(#na-fig1-arr-thm)"/>
+
+            <!-- Col 2 -> Col 3 -->
+            <line x1="372" y1="146" x2="416" y2="176" class="svg-curve-def" stroke-width="1.4" marker-end="url(#na-fig1-arr-def)"/>
+            <line x1="372" y1="182" x2="416" y2="182" class="svg-curve-thm" stroke-width="1.4" marker-end="url(#na-fig1-arr-thm)"/>
+            <line x1="372" y1="188" x2="416" y2="218" class="svg-curve-def" stroke-width="1.4" marker-end="url(#na-fig1-arr-def)"/>
+            <line x1="372" y1="224" x2="416" y2="224" class="svg-curve-thm" stroke-width="1.4" marker-end="url(#na-fig1-arr-thm)"/>
+
+            <!-- Col 3 -> Col 4 -->
+            <line x1="474" y1="188" x2="518" y2="218" class="svg-curve-def" stroke-width="1.4" marker-end="url(#na-fig1-arr-def)"/>
+            <line x1="474" y1="224" x2="518" y2="224" class="svg-curve-thm" stroke-width="1.4" marker-end="url(#na-fig1-arr-thm)"/>
+
+            <!-- Note in upper-right empty triangle -->
+            <text x="455" y="72" text-anchor="middle" class="svg-label svg-label--eg">※ 表中各项均为给定 x 处的数值</text>
+            <text x="455" y="92" text-anchor="middle" class="svg-label-muted">↘ 来自左上 P(i, j−1)　→ 来自左侧 P(i+1, j)</text>
+          </svg>
+          <figcaption>图 1：Neville 递推插值下三角依赖图（按列向右逐阶递推，新增节点仅追加底行）</figcaption>
+        </figure>
+
         <h2 id="sec-5-2">5.2 差商、Newton 插值与三次样条</h2>
+        <figure class="svg-figure svg-figure--margin svg-figure--framed">
+          <svg viewBox="0 0 230 226" role="img" aria-label="有限差分纵向增量与一阶差商割线斜率对比示意图">
+            <defs>
+              <marker id="na-fig2-arr-eg" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+              </marker>
+            </defs>
+            <!-- Top: Finite difference -->
+            <text x="10" y="16" class="svg-label svg-label--def">① 有限差分 f(x₁) − f(x₂)</text>
+            <path d="M 18 92 C 36 42, 62 24, 96 42 C 128 58, 152 84, 184 64 C 198 56, 208 48, 216 42" class="svg-curve-thm"/>
+            <circle cx="32" cy="68" r="3" class="svg-dot"/>
+            <circle cx="56" cy="40" r="3" class="svg-dot"/>
+            <line x1="32" y1="68" x2="112" y2="68" class="svg-curve-muted"/>
+            <line x1="56" y1="40" x2="112" y2="40" class="svg-curve-muted"/>
+            <line x1="104" y1="43" x2="104" y2="65" class="svg-curve-eg" marker-start="url(#na-fig2-arr-eg)" marker-end="url(#na-fig2-arr-eg)"/>
+            <text x="114" y="58" class="svg-label svg-label--eg">Δf</text>
+            <line x1="10" y1="106" x2="220" y2="106" class="svg-grid"/>
+
+            <!-- Bottom: First divided difference (secant slope) -->
+            <text x="10" y="124" class="svg-label svg-label--thm">② 一阶差商（割线斜率）</text>
+            <path d="M 18 206 C 36 156, 62 138, 96 156 C 128 172, 152 198, 184 178 C 198 170, 208 162, 216 156" class="svg-curve-thm"/>
+            <line x1="20" y1="196" x2="72" y2="135" class="svg-curve-eg"/>
+            <circle cx="32" cy="182" r="3" class="svg-dot"/>
+            <circle cx="56" cy="154" r="3" class="svg-dot"/>
+            <line x1="32" y1="182" x2="108" y2="182" class="svg-curve-muted"/>
+            <path d="M 55 182 A 23 23 0 0 0 47 164" class="svg-axis"/>
+            <text x="64" y="177" class="svg-label-math">tan θ</text>
+          </svg>
+          <figcaption>图 2：有限差分（函数增量）与一阶差商（割线斜率）的几何意义</figcaption>
+        </figure>
         <ul class="outline">
           <li>
             <span class="mark-key">差商与 Newton 插值</span>：有限差分 $f(x_1) - f(x_2)$ 反映函数增量，一阶差商 $\dfrac{f(x_1) - f(x_2)}{x_1 - x_2}$ 对应割线斜率。Newton 插值多项式写为增量嵌套形式：
@@ -425,7 +557,21 @@
             其中系数由差商递推给出：
             $$a_k = f[x_0, x_1, \dots, x_k],\qquad f[x_i] = f(x_i),\qquad f[x_0,\dots,x_k] = \frac{f[x_1,\dots,x_k] - f[x_0,\dots,x_{k-1}]}{x_k - x_0}$$
           </li>
-          <li><span class="warn">高次振荡现象</span>：高阶全局等距多项式在区间端点附近常剧烈波动（Runge 现象）。分段一次插值节点处不可导；二次样条自由度不足以兼顾两端对称边界与二阶光滑，故工程与数值计算首选<strong>三次样条</strong>。</li>
+          <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 230 132" role="img" aria-label="分段一次插值折线在节点处不可导示意图">
+                <path d="M 16 104 C 44 36, 78 20, 114 58 C 142 88, 168 96, 212 34" class="svg-curve-thm"/>
+                <polyline points="24,86 76,34 152,85 208,40" class="svg-curve-warn"/>
+                <circle cx="24" cy="86" r="3.5" class="svg-node"/>
+                <circle cx="76" cy="34" r="3.5" class="svg-node"/>
+                <circle cx="152" cy="85" r="3.5" class="svg-node"/>
+                <circle cx="208" cy="40" r="3.5" class="svg-node"/>
+                <text x="76" y="22" text-anchor="middle" class="svg-label svg-label--warn">尖角不可导</text>
+                <text x="152" y="106" text-anchor="middle" class="svg-label-muted">分段线性折线</text>
+              </svg>
+              <figcaption>图 3：分段一次插值折线与原光滑曲线对比（节点处不光滑）</figcaption>
+            </figure>
+            <span class="warn">高次振荡现象</span>：高阶全局等距多项式在区间端点附近常剧烈波动（Runge 现象）。分段一次插值节点处不可导；二次样条自由度不足以兼顾两端对称边界与二阶光滑，故工程与数值计算首选<strong>三次样条</strong>。</li>
         </ul>
 
         <section class="knot knot--def" id="def-1">
@@ -541,6 +687,38 @@
         </ul>
 
         <h2 id="sec-6-2">6.2 数值积分：Newton–Cotes、复化公式与 Romberg 法</h2>
+        <figure class="svg-figure svg-figure--margin svg-figure--framed">
+          <svg viewBox="0 0 230 172" role="img" aria-label="梯形法则一次插值求积几何示意图">
+            <defs>
+              <marker id="na-fig4-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+              </marker>
+            </defs>
+            <!-- Shaded trapezoid -->
+            <polygon points="56,144 56,82 174,56 174,144" class="svg-fill-thm"/>
+            <!-- Axes -->
+            <line x1="16" y1="144" x2="216" y2="144" class="svg-axis" marker-end="url(#na-fig4-axis)"/>
+            <line x1="30" y1="158" x2="30" y2="14" class="svg-axis" marker-end="url(#na-fig4-axis)"/>
+            <text x="214" y="138" class="svg-label-math">x</text>
+            <text x="17" y="20" class="svg-label-math">y</text>
+            <!-- Curve y = f(x) -->
+            <path d="M 38 98 C 72 52, 134 32, 198 62" class="svg-curve-thm"/>
+            <text x="115" y="34" text-anchor="middle" class="svg-label svg-label--thm">y = f(x)</text>
+            <!-- Secant line y = P_1(x) -->
+            <line x1="40" y1="85.5" x2="196" y2="51.2" class="svg-curve-eg"/>
+            <text x="192" y="45" text-anchor="end" class="svg-label svg-label--eg">y = P₁(x)</text>
+            <!-- Vertical boundary lines & nodes -->
+            <line x1="56" y1="82" x2="56" y2="144" class="svg-axis"/>
+            <line x1="174" y1="56" x2="174" y2="144" class="svg-axis"/>
+            <circle cx="56" cy="82" r="3.2" class="svg-node"/>
+            <circle cx="174" cy="56" r="3.2" class="svg-node"/>
+            <!-- Ticks -->
+            <text x="56" y="160" text-anchor="middle" class="svg-label-muted">a = x₀</text>
+            <text x="174" y="160" text-anchor="middle" class="svg-label-muted">x₁ = b</text>
+            <text x="115" y="112" text-anchor="middle" class="svg-label-muted">梯形面积近似</text>
+          </svg>
+          <figcaption>图 4：梯形法则以一次弦线 $P_1(x)$ 替代 $f(x)$ 求积</figcaption>
+        </figure>
         <p><strong>插值型求积</strong>用 Lagrange 插值替换被积函数后积分：$\int_a^b f(x)\,dx = \sum_{i=0}^n a_i f(x_i) + E(f)$，其中权重 $a_i = \int_a^b \ell_i(x)\,dx$。若求积公式对所有次数不超过 $m$ 的多项式精确成立（而对某 $m+1$ 次多项式不精确），称其具有 <strong>$m$ 阶代数精度</strong>。</p>
         <ul class="outline">
           <li><span class="mark-key">闭型 Newton–Cotes 公式</span>：在 $[a,b]$ 上取 $n+1$ 个等距节点 $x_i = a + ih$（$h = \frac{b-a}{n}$）。其代数精度呈奇偶规律：<strong>$n$ 为奇数时为 $n$，$n$ 为偶数时因节点对称多消一阶为 $n+1$</strong>。</li>

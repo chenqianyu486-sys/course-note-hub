@@ -93,6 +93,33 @@
             </ul>
           </li>
           <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 226 142" role="img" aria-label="圆周运动角速度方向右手螺旋法则示意图">
+                <defs>
+                  <marker id="p1-fig1-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+                  </marker>
+                  <marker id="p1-fig1-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+                  </marker>
+                </defs>
+                <!-- Tilted circular orbit -->
+                <ellipse cx="113" cy="96" rx="76" ry="26" class="svg-fill-thm" fill-opacity="0.35"/>
+                <!-- Axis vector omega pointing up -->
+                <line x1="113" y1="96" x2="113" y2="20" class="svg-curve-thm" stroke-width="2" marker-end="url(#p1-fig1-arr-thm)"/>
+                <circle cx="113" cy="96" r="2.8" class="svg-dot"/>
+                <!-- Radius & velocity tangent -->
+                <line x1="113" y1="96" x2="189" y2="96" class="svg-curve-muted"/>
+                <line x1="189" y1="96" x2="176" y2="74" class="svg-curve-eg" marker-end="url(#p1-fig1-arr-eg)"/>
+                <!-- CCW rotation indicator around omega -->
+                <path d="M 99 50 A 16 6 0 1 0 127 50" class="svg-curve-def" stroke-width="1.4" marker-end="url(#p1-fig1-arr-thm)"/>
+                <text x="123" y="30" class="svg-label svg-label--thm">ω（右手螺旋）</text>
+                <text x="150" y="92" text-anchor="middle" class="svg-label-math">R</text>
+                <text x="184" y="72" class="svg-label svg-label--eg">v</text>
+                <text x="113" y="135" text-anchor="middle" class="svg-label-muted">逆时针转向 → ω 竖直向上</text>
+              </svg>
+              <figcaption>图 1：圆周运动角速度 $\vec{\omega}$ 方向（右手螺旋法则）</figcaption>
+            </figure>
             <strong>圆周运动</strong> <span class="anno">（半径 $R$，$\omega=\frac{d\theta}{dt},\ \beta=\frac{d^2\theta}{dt^2}$，$\vec{\omega}$ 由右手螺旋法则定方向）</span>
             <ul class="outline">
               <li><strong>标量</strong>：$v=\omega R$，$a_t=\beta R$，$a_n=\omega^2 R$；</li>
@@ -135,7 +162,38 @@
           <li>
             <strong>质心运动定律</strong>：$\vec{r}_c=\dfrac{\sum m_i\vec{r}_i}{m}$，连续体按体/面/线密度 $\rho,\sigma,\lambda$ 写为 $x_c=\dfrac{\int x\,dm}{m}$；$\vec{F}_{\text{外}}=m\vec{a}_c$。
             <ul class="outline">
-              <li><strong>均匀半球壳质心</strong>（$\sigma=\frac{M}{2\pi R^2}$）：极角 $\theta$ 处圆环 $dm=\sigma\cdot 2\pi R\sin\theta\cdot R\,d\theta=M\sin\theta\,d\theta$、高 $z=R\cos\theta$，对称得 $x_c=y_c=0$，
+              <li>
+                <figure class="svg-figure svg-figure--margin svg-figure--framed">
+                  <svg viewBox="0 0 226 152" role="img" aria-label="均匀半球壳质心圆环微元分割示意图">
+                    <defs>
+                      <marker id="p1-fig2-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                        <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+                      </marker>
+                    </defs>
+                    <!-- Axes -->
+                    <line x1="22" y1="126" x2="210" y2="126" class="svg-axis" marker-end="url(#p1-fig2-axis)"/>
+                    <line x1="113" y1="142" x2="113" y2="14" class="svg-axis" marker-end="url(#p1-fig2-axis)"/>
+                    <text x="206" y="140" class="svg-label-math">x</text>
+                    <text x="121" y="21" class="svg-label-math">z</text>
+                    <!-- Hemisphere outline (R=76, center 113,126) -->
+                    <path d="M 37 126 A 76 76 0 0 1 189 126" class="svg-curve-thm"/>
+                    <!-- Ring strip at polar angle theta ~ 44 deg -->
+                    <path d="M 62 70 A 51 11 0 0 1 164 70" class="svg-curve-muted"/>
+                    <path d="M 62 70 A 51 11 0 0 0 164 70 L 171 80 A 58 12 0 0 1 55 80 Z" class="svg-fill-eg"/>
+                    <!-- Radii for theta and dtheta -->
+                    <line x1="113" y1="126" x2="164" y2="70" class="svg-curve-def"/>
+                    <line x1="113" y1="126" x2="171" y2="80" class="svg-curve-def" stroke-dasharray="3 2"/>
+                    <line x1="113" y1="70" x2="164" y2="70" class="svg-curve-muted"/>
+                    <!-- Angle arc theta -->
+                    <path d="M 113 96 A 30 30 0 0 1 134 104" class="svg-axis"/>
+                    <text x="124" y="92" class="svg-label-math">θ</text>
+                    <text x="151" y="106" class="svg-label svg-label--def">R</text>
+                    <text x="139" y="65" text-anchor="middle" class="svg-label-muted">R sinθ</text>
+                    <text x="180" y="75" class="svg-label svg-label--eg">R dθ</text>
+                  </svg>
+                  <figcaption>图 2：均匀半球壳质心的圆环微元分割</figcaption>
+                </figure>
+                <strong>均匀半球壳质心</strong>（$\sigma=\frac{M}{2\pi R^2}$）：极角 $\theta$ 处圆环 $dm=\sigma\cdot 2\pi R\sin\theta\cdot R\,d\theta=M\sin\theta\,d\theta$、高 $z=R\cos\theta$，对称得 $x_c=y_c=0$，
                 $$z_c=\int_0^{\pi/2} R\cos\theta\sin\theta\,d\theta=\frac{R}{2}.$$
               </li>
             </ul>
@@ -173,6 +231,34 @@
         <h2 id="sec-1-4">1.4 原稿典型模型与习题课 1</h2>
         <ul class="outline">
           <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 226 144" role="img" aria-label="均匀细链竖直落桌变质量主体两态对照示意图">
+                <defs>
+                  <marker id="p1-fig3-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+                  </marker>
+                </defs>
+                <!-- Table surface -->
+                <line x1="14" y1="118" x2="212" y2="118" class="svg-axis" stroke-width="1.8"/>
+                <rect x="14" y="118" width="198" height="10" class="svg-fill-def" stroke="none"/>
+                <!-- Left: Initial state full vertical chain -->
+                <line x1="56" y1="24" x2="56" y2="116" class="svg-curve-thm" stroke-width="3.4" stroke-dasharray="5 2"/>
+                <text x="42" y="72" text-anchor="end" class="svg-label svg-label--thm">M</text>
+                <text x="56" y="138" text-anchor="middle" class="svg-label-muted">初态</text>
+                <!-- Right: After falling x -->
+                <line x1="130" y1="62" x2="130" y2="115" class="svg-curve-thm" stroke-width="3.4" stroke-dasharray="5 2"/>
+                <line x1="130" y1="115" x2="162" y2="115" class="svg-curve-eg" stroke-width="4"/>
+                <text x="146" y="138" text-anchor="middle" class="svg-label svg-label--eg">已落段 x</text>
+                <!-- Reference dashes & dimensions x and L -->
+                <line x1="56" y1="24" x2="196" y2="24" class="svg-grid"/>
+                <line x1="130" y1="62" x2="176" y2="62" class="svg-grid"/>
+                <line x1="170" y1="24" x2="170" y2="60" class="svg-axis" marker-end="url(#p1-fig3-arr)"/>
+                <text x="176" y="47" class="svg-label-math">x</text>
+                <line x1="194" y1="24" x2="194" y2="115" class="svg-axis" marker-end="url(#p1-fig3-arr)"/>
+                <text x="200" y="74" class="svg-label-math">L</text>
+              </svg>
+              <figcaption>图 3：均匀细链竖直落桌（下落距离 $x$）</figcaption>
+            </figure>
             <span class="tag tag--eg">原稿模型 1</span><strong>细链落桌支持力</strong>：长 $L$、质量 $M$ 均匀细链下端触桌静止释放，求下落 $x$ 时桌面支持力 $N$。
             <details class="answer">
               <summary>解答</summary>
@@ -185,6 +271,31 @@
             </details>
           </li>
           <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 226 138" role="img" aria-label="粗糙桌边细链条滑落几何与向下 x 坐标轴示意图">
+                <defs>
+                  <marker id="p1-fig4-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+                  </marker>
+                </defs>
+                <!-- Table block -->
+                <rect x="16" y="42" width="126" height="82" class="svg-fill-def" stroke="none"/>
+                <polyline points="16,42 142,42 142,124" class="svg-axis" stroke-width="1.8"/>
+                <text x="74" y="64" text-anchor="middle" class="svg-label svg-label--def">粗糙桌面 μ</text>
+                <!-- Chain over edge -->
+                <path d="M 38 38 L 140 38 Q 146 38 146 44 L 146 92" class="svg-curve-thm" stroke-width="3.5" stroke-dasharray="5 2"/>
+                <!-- Labels l-a and a -->
+                <text x="90" y="28" text-anchor="middle" class="svg-label svg-label--thm">l − a</text>
+                <text x="157" y="72" class="svg-label svg-label--eg">a</text>
+                <text x="26" y="28" class="svg-label-muted">m, l</text>
+                <!-- Downward x axis -->
+                <line x1="194" y1="38" x2="194" y2="122" class="svg-axis" marker-end="url(#p1-fig4-arr)"/>
+                <line x1="189" y1="38" x2="199" y2="38" class="svg-axis"/>
+                <text x="202" y="42" class="svg-label-muted">0</text>
+                <text x="202" y="118" class="svg-label-math">x</text>
+              </svg>
+              <figcaption>图 4：粗糙桌边细链滑落与向下坐标轴 $x$</figcaption>
+            </figure>
             <span class="tag tag--eg">原稿模型 2</span><strong>桌边粗糙链条滑落</strong>：长 $l$、质量 $m$ 链条初始下垂 $a$，桌面动摩擦因数 $\mu$，静止释放，求刚滑离速率 $v$。
             <details class="answer">
               <summary>解答</summary>
@@ -197,6 +308,42 @@
             </details>
           </li>
           <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 226 146" role="img" aria-label="子弹垂直射入光滑水平面弹簧木块并摆动示意图">
+                <defs>
+                  <marker id="p1-fig5-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+                  </marker>
+                  <marker id="p1-fig5-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+                  </marker>
+                </defs>
+                <!-- Smooth horizontal plane -->
+                <polygon points="14,132 52,22 214,22 176,132" class="svg-fill-def" fill-opacity="0.35"/>
+                <!-- Pivot O -->
+                <circle cx="76" cy="38" r="3.4" class="svg-node"/>
+                <text x="64" y="38" class="svg-label svg-label--thm">O</text>
+                <!-- Initial spring (l0) & block m0 -->
+                <polyline points="76,41 72,50 80,58 72,66 80,74 72,82 76,90" class="svg-curve-thm" stroke-width="1.5"/>
+                <rect x="68" y="90" width="16" height="14" rx="2" class="svg-fill-thm"/>
+                <text x="90" y="72" class="svg-label-muted">l₀</text>
+                <text x="76" y="116" text-anchor="middle" class="svg-label-math">m<tspan dy="2" font-size="9">0</tspan></text>
+                <!-- Bullet m with v0 -->
+                <polygon points="24,94 34,97 24,100" class="svg-fill-eg"/>
+                <line x1="35" y1="97" x2="62" y2="97" class="svg-curve-eg" marker-end="url(#p1-fig5-arr-eg)"/>
+                <text x="42" y="91" text-anchor="middle" class="svg-label svg-label--eg">m, v₀</text>
+                <!-- Trajectory arc -->
+                <path d="M 86 98 Q 130 102 156 80" class="svg-curve-muted" marker-end="url(#p1-fig5-arr-thm)"/>
+                <!-- Final stretched spring (k, l) & block + velocity v -->
+                <line x1="78" y1="40" x2="156" y2="70" class="svg-curve-def" stroke-dasharray="4 2"/>
+                <rect x="154" y="64" width="16" height="14" rx="2" class="svg-fill-eg"/>
+                <line x1="170" y1="71" x2="198" y2="52" class="svg-curve-eg" marker-end="url(#p1-fig5-arr-eg)"/>
+                <text x="128" y="50" class="svg-label svg-label--def">k, l</text>
+                <text x="196" y="47" class="svg-label svg-label--eg">v</text>
+                <text x="176" y="84" class="svg-label-muted">θ</text>
+              </svg>
+              <figcaption>图 5：子弹击中弹簧木块（碰后角动量与机械能守恒）</figcaption>
+            </figure>
             <span class="tag tag--eg">原稿模型 3</span><strong>子弹击中弹簧木块</strong>：光滑水平面弹簧（$k,l_0$）一端固定于 $O$、另端连 $m_0$；子弹 $(m,v_0)$ 垂直射入并留在块内，列弹簧长为 $l$、速度与弹簧夹角 $\theta$ 的联立方程。
             <details class="answer">
               <summary>解答</summary>
@@ -265,6 +412,36 @@
             </details>
           </li>
           <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 226 126" role="img" aria-label="质点自无穷远以瞄准距离 b 掠过行星表面示意图">
+                <defs>
+                  <marker id="p1-fig6-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+                  </marker>
+                  <marker id="p1-fig6-arr-m" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+                  </marker>
+                </defs>
+                <!-- Planet (M, R) -->
+                <circle cx="152" cy="54" r="32" class="svg-fill-thm"/>
+                <line x1="152" y1="54" x2="174" y2="31" class="svg-curve-thm"/>
+                <circle cx="152" cy="54" r="2.2" class="svg-dot"/>
+                <text x="142" y="58" text-anchor="end" class="svg-label svg-label--thm">M</text>
+                <text x="167" y="48" class="svg-label-math">R</text>
+                <!-- Center horizontal line -->
+                <line x1="18" y1="54" x2="196" y2="54" class="svg-curve-muted"/>
+                <!-- Impact parameter b -->
+                <line x1="30" y1="57" x2="30" y2="103" class="svg-axis" marker-start="url(#p1-fig6-arr-m)" marker-end="url(#p1-fig6-arr-m)"/>
+                <text x="20" y="84" class="svg-label-math">b</text>
+                <!-- Particle m & grazing trajectory -->
+                <rect x="44" y="101" width="9" height="9" rx="1.5" class="svg-fill-eg"/>
+                <line x1="54" y1="106" x2="84" y2="106" class="svg-curve-eg" marker-end="url(#p1-fig6-arr-eg)"/>
+                <text x="68" y="121" text-anchor="middle" class="svg-label svg-label--eg">v₀</text>
+                <path d="M 54 106 C 110 106, 152 96, 178 74 C 190 62, 198 44, 204 24" class="svg-curve-warn"/>
+                <text x="195" y="84" class="svg-label svg-label--warn">v</text>
+              </svg>
+              <figcaption>图 6：质点自无穷远以瞄准距离 $b$ 掠过行星表面</figcaption>
+            </figure>
             <span class="tag tag--eg">习题课 1 · 习题 2.128</span><strong>行星引力场掠过</strong>：质点 $m$ 自无穷远以 $v_0$、瞄准距离 $b$ 恰好擦过行星 $(M,R)$ 表面，列求擦过速率 $v$ 的方程。
             <details class="answer">
               <summary>解答</summary>
@@ -297,6 +474,37 @@
             </ul>
           </li>
           <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 226 196" role="img" aria-label="均质薄球壳绕直径圆环微元与均质薄圆盘同心环微元双子图">
+                <defs>
+                  <marker id="p1-fig7-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+                  </marker>
+                </defs>
+                <!-- Top: Thin spherical shell -->
+                <text x="10" y="15" class="svg-label svg-label--thm">① 薄球壳圆环微元</text>
+                <circle cx="113" cy="60" r="38" class="svg-fill-thm" fill-opacity="0.3"/>
+                <line x1="113" y1="104" x2="113" y2="10" class="svg-axis" marker-end="url(#p1-fig7-axis)"/>
+                <text x="121" y="17" class="svg-label-math">z</text>
+                <path d="M 80 42 A 33 7 0 0 1 146 42" class="svg-curve-muted"/>
+                <path d="M 80 42 A 33 7 0 0 0 146 42 L 149 49 A 36 8 0 0 1 77 49 Z" class="svg-fill-eg"/>
+                <text x="155" y="48" class="svg-label-muted">r=R sinθ</text>
+
+                <line x1="12" y1="108" x2="214" y2="108" class="svg-grid"/>
+
+                <!-- Bottom: Thin disk concentric ring -->
+                <text x="10" y="125" class="svg-label svg-label--def">② 薄圆盘同心环微元</text>
+                <ellipse cx="113" cy="158" rx="68" ry="22" class="svg-fill-def" fill-opacity="0.35"/>
+                <ellipse cx="113" cy="158" rx="40" ry="13" class="svg-fill-eg" fill-opacity="0.5"/>
+                <ellipse cx="113" cy="158" rx="32" ry="10" fill="var(--surface-raised)" stroke="var(--eg)" stroke-width="1"/>
+                <line x1="113" y1="158" x2="113" y2="118" class="svg-axis" marker-end="url(#p1-fig7-axis)"/>
+                <line x1="113" y1="158" x2="113" y2="190" class="svg-curve-muted"/>
+                <line x1="113" y1="158" x2="148" y2="158" class="svg-curve-eg"/>
+                <text x="58" y="152" class="svg-label-muted">R</text>
+                <text x="132" y="153" text-anchor="middle" class="svg-label svg-label--eg">r, dr</text>
+              </svg>
+              <figcaption>图 7：薄球壳与薄圆盘转动惯量的圆环微元分割</figcaption>
+            </figure>
             <strong>原稿积分示范</strong>
             <ul class="outline">
               <li><strong>均质薄球壳绕直径</strong>（$\sigma=\frac{M}{4\pi R^2}$）：极角 $\theta$ 处圆环距轴 $r=R\sin\theta$、$dS=2\pi R^2\sin\theta\,d\theta$：
@@ -331,6 +539,61 @@
           </table>
         </div>
 
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 600 228" role="img" aria-label="六种常见均质刚体及其转轴位置与转动惯量示意图">
+            <!-- Row 1: 3 panels -->
+            <!-- 1. Rod center -->
+            <g transform="translate(0, 0)">
+              <line x1="100" y1="16" x2="100" y2="94" class="svg-curve-muted"/>
+              <line x1="42" y1="68" x2="158" y2="44" class="svg-curve-thm" stroke-width="5"/>
+              <circle cx="100" cy="56" r="3" class="svg-node"/>
+              <text x="100" y="108" text-anchor="middle" class="svg-label svg-label--thm">细杆过中心：ml²/12</text>
+            </g>
+            <!-- 2. Rod end -->
+            <g transform="translate(200, 0)">
+              <line x1="56" y1="16" x2="56" y2="94" class="svg-curve-muted"/>
+              <line x1="56" y1="62" x2="162" y2="40" class="svg-curve-thm" stroke-width="5"/>
+              <circle cx="56" cy="62" r="3" class="svg-node"/>
+              <text x="100" y="108" text-anchor="middle" class="svg-label svg-label--thm">细杆过一端：ml²/3</text>
+            </g>
+            <!-- 3. Solid cylinder / disk -->
+            <g transform="translate(400, 0)">
+              <line x1="100" y1="14" x2="100" y2="96" class="svg-curve-muted"/>
+              <path d="M 60 44 L 60 66 A 40 12 0 0 0 140 66 L 140 44 Z" class="svg-fill-def"/>
+              <ellipse cx="100" cy="44" rx="40" ry="12" class="svg-fill-def"/>
+              <line x1="100" y1="14" x2="100" y2="44" class="svg-axis"/>
+              <text x="100" y="108" text-anchor="middle" class="svg-label svg-label--def">实心圆柱/盘：mR²/2</text>
+            </g>
+            <line x1="16" y1="116" x2="584" y2="116" class="svg-grid"/>
+            <!-- Row 2: 3 panels -->
+            <!-- 4. Thin ring / hollow cylinder -->
+            <g transform="translate(0, 118)">
+              <line x1="100" y1="12" x2="100" y2="94" class="svg-curve-muted"/>
+              <path d="M 60 42 L 60 64 A 40 12 0 0 0 140 64 L 140 42" class="svg-curve-eg" fill="none"/>
+              <ellipse cx="100" cy="42" rx="40" ry="12" class="svg-curve-eg"/>
+              <ellipse cx="100" cy="42" rx="33" ry="9" class="svg-curve-muted"/>
+              <text x="100" y="106" text-anchor="middle" class="svg-label svg-label--eg">薄圆环/薄壁筒：mR²</text>
+            </g>
+            <!-- 5. Solid sphere -->
+            <g transform="translate(200, 118)">
+              <line x1="100" y1="12" x2="100" y2="94" class="svg-curve-muted"/>
+              <circle cx="100" cy="52" r="30" class="svg-fill-def"/>
+              <path d="M 70 52 A 30 9 0 0 0 130 52" class="svg-axis"/>
+              <path d="M 70 52 A 30 9 0 0 1 130 52" class="svg-curve-muted"/>
+              <text x="100" y="106" text-anchor="middle" class="svg-label svg-label--def">实心球绕直径：2mR²/5</text>
+            </g>
+            <!-- 6. Thin spherical shell -->
+            <g transform="translate(400, 118)">
+              <line x1="100" y1="12" x2="100" y2="94" class="svg-curve-muted"/>
+              <circle cx="100" cy="52" r="30" class="svg-curve-thm"/>
+              <path d="M 70 52 A 30 9 0 0 0 130 52" class="svg-axis"/>
+              <path d="M 70 52 A 30 9 0 0 1 130 52" class="svg-curve-muted"/>
+              <text x="100" y="106" text-anchor="middle" class="svg-label svg-label--thm">薄球壳绕直径：2mR²/3</text>
+            </g>
+          </svg>
+          <figcaption>图 8：六种常见均质刚体及其转轴位置速览</figcaption>
+        </figure>
+
         <h2 id="sec-2-2">2.2 动能定理、纯滚动与旋进</h2>
         <ul class="outline">
           <li><strong>刚体动能定理</strong>（定轴转动时合外力矩做功等于转动动能增量）：
@@ -344,7 +607,39 @@
               <li><span class="step-mark">3°</span>校核 $|f|\le \mu_s N$，确保静摩擦足够提供纯滚动所需力矩。</li>
             </ul>
           </li>
-          <li><strong>角动量与旋进</strong>：陀螺重力矩 $\vec{M}\perp\vec{L}$ 只改方向不改大小（$\varphi$ 为自转轴与竖直轴夹角）：
+          <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 226 154" role="img" aria-label="陀螺绕竖直轴旋进示意图">
+                <defs>
+                  <marker id="p1-fig9-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+                  </marker>
+                  <marker id="p1-fig9-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+                  </marker>
+                </defs>
+                <!-- Base & pivot O -->
+                <ellipse cx="102" cy="138" rx="34" ry="8" class="svg-fill-def"/>
+                <line x1="102" y1="138" x2="102" y2="112" class="svg-axis" stroke-width="2"/>
+                <circle cx="102" cy="112" r="3" class="svg-dot"/>
+                <text x="89" y="118" class="svg-label-math">O</text>
+                <!-- Vertical precession axis -->
+                <line x1="102" y1="112" x2="102" y2="18" class="svg-curve-muted"/>
+                <!-- Precession ellipse at top -->
+                <ellipse cx="102" cy="36" rx="58" ry="13" class="svg-curve-eg" stroke-dasharray="4 3"/>
+                <path d="M 148 28 L 157 33" class="svg-curve-eg" marker-end="url(#p1-fig9-arr-eg)"/>
+                <text x="164" y="28" class="svg-label svg-label--eg">Ω 旋进</text>
+                <!-- Tilted spin axis & rotor -->
+                <line x1="102" y1="112" x2="164" y2="34" class="svg-curve-thm" stroke-width="2" marker-end="url(#p1-fig9-arr-thm)"/>
+                <ellipse cx="138" cy="67" rx="22" ry="9" transform="rotate(38 138 67)" class="svg-fill-thm"/>
+                <!-- Angle phi -->
+                <path d="M 102 74 A 38 38 0 0 1 126 82" class="svg-axis"/>
+                <text x="112" y="68" class="svg-label-math">φ</text>
+                <text x="172" y="45" class="svg-label svg-label--thm">L, ω</text>
+              </svg>
+              <figcaption>图 9：陀螺重力矩驱动自转轴绕竖直轴旋进</figcaption>
+            </figure>
+            <strong>角动量与旋进</strong>：陀螺重力矩 $\vec{M}\perp\vec{L}$ 只改方向不改大小（$\varphi$ 为自转轴与竖直轴夹角）：
             $$L=J\omega,\qquad \vec{M}=\frac{d\vec{L}}{dt}=\vec{\Omega}\times\vec{L},\qquad \Omega=\frac{M}{L\sin\varphi}.$$
           </li>
         </ul>
@@ -353,45 +648,84 @@
         <p class="star-note star-note--thm">求转轴反力通法：能量守恒求 $\omega$ + 转动定律求 $\beta$ + 质心运动定理 $\vec{N}+m\vec{g}=m\vec{a}_c$ 沿径向 $\hat{l}$ 与切向 $\hat{t}$ 分解。</p>
 
         <figure class="svg-figure svg-figure--framed">
-          <svg viewBox="0 0 600 225" role="img" aria-label="偏心转轴均匀直杆下摆受力与质心加速度分解示意图">
+          <svg viewBox="0 0 620 242" role="img" aria-label="偏心转轴均匀直杆下摆受力、质心加速度分解与合轴反力平行四边形示意图">
             <defs>
-              <marker id="arrow-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <marker id="p1-fig10-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                 <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
               </marker>
-              <marker id="arrow-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <marker id="p1-fig10-arr-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                 <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--def)"/>
               </marker>
-              <marker id="arrow-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <marker id="p1-fig10-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                 <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
               </marker>
+              <marker id="p1-fig10-arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--warn)"/>
+              </marker>
             </defs>
-            <line x1="80" y1="68" x2="430" y2="68" class="svg-grid"/>
-            <text x="438" y="72" class="svg-label-muted">初始水平位置</text>
-            <line x1="125" y1="35" x2="425" y2="167" class="svg-curve-thm" stroke-width="5"/>
-            <circle cx="200" cy="68" r="5" class="svg-node"/>
-            <circle cx="275" cy="101" r="4" class="svg-dot"/>
-            <text x="112" y="34" class="svg-label-math">A</text>
-            <text x="206" y="54" class="svg-label svg-label--thm">O（转轴）</text>
-            <text x="284" y="96" class="svg-label">C（质心）</text>
-            <text x="434" y="172" class="svg-label-math">B</text>
-            <text x="235" y="102" class="svg-label-muted">l/4</text>
-            <path d="M 248 68 A 48 48 0 0 1 244 87" class="svg-axis"/>
-            <text x="256" y="81" class="svg-label-math">θ</text>
-            <line x1="275" y1="101" x2="275" y2="188" class="svg-curve-eg" marker-end="url(#arrow-eg)"/>
-            <text x="283" y="184" class="svg-label svg-label--eg">mg</text>
-            <line x1="200" y1="68" x2="145" y2="44" class="svg-curve-def" marker-end="url(#arrow-def)"/>
-            <text x="148" y="34" class="svg-label svg-label--def">N_l（沿杆向 O）</text>
-            <line x1="200" y1="68" x2="225" y2="14" class="svg-curve-def" marker-end="url(#arrow-def)"/>
-            <text x="232" y="22" class="svg-label svg-label--def">−N_t（实际反方向）</text>
-            <g transform="translate(475, 118)">
-              <text x="0" y="-12" class="svg-label-muted">正交分解方向</text>
-              <line x1="40" y1="22" x2="0" y2="5" class="svg-curve-thm" marker-end="url(#arrow-thm)"/>
-              <text x="-12" y="8" class="svg-label-math">l̂</text>
-              <line x1="40" y1="22" x2="22" y2="62" class="svg-curve-thm" marker-end="url(#arrow-thm)"/>
-              <text x="10" y="74" class="svg-label-math">t̂</text>
+            <!-- Left panel: Rod swinging with forces & a_c decomposition -->
+            <text x="195" y="18" text-anchor="middle" class="svg-label svg-label--thm">下摆几何、受力与质心加速度分解</text>
+            <!-- Initial horizontal dashed rod AB -->
+            <line x1="78" y1="68" x2="368" y2="68" class="svg-curve-muted"/>
+            <text x="372" y="72" class="svg-label-muted">初态水平</text>
+            <!-- Swung rod tilted at theta (~25 deg) around O(152,68) -->
+            <line x1="88" y1="38" x2="352" y2="162" class="svg-curve-thm" stroke-width="4.5"/>
+            <circle cx="152" cy="68" r="4.5" class="svg-node"/>
+            <circle cx="220" cy="100" r="3.8" class="svg-dot"/>
+            <text x="76" y="36" class="svg-label-math">A</text>
+            <text x="159" y="57" class="svg-label svg-label--thm">O（轴）</text>
+            <text x="230" y="96" class="svg-label">C（质心）</text>
+            <text x="360" y="166" class="svg-label-math">B</text>
+            <text x="182" y="98" class="svg-label-muted">l/4</text>
+            <!-- Angle theta & CW rotation arrow omega, beta -->
+            <path d="M 198 68 A 46 46 0 0 1 194 87" class="svg-axis"/>
+            <text x="206" y="81" class="svg-label-math">θ</text>
+            <path d="M 358 106 A 145 145 0 0 1 344 140" class="svg-curve-eg" stroke-width="1.4" marker-end="url(#p1-fig10-arr-eg)"/>
+            <text x="364" y="128" class="svg-label svg-label--eg">ω, β</text>
+            <!-- Weight mg & its angle theta with t-hat -->
+            <line x1="220" y1="100" x2="220" y2="196" class="svg-curve-eg" marker-end="url(#p1-fig10-arr-eg)"/>
+            <text x="228" y="192" class="svg-label svg-label--eg">mg</text>
+            <!-- Center-of-mass accelerations a_cl (along +l-hat) and a_ct (along +t-hat) -->
+            <line x1="220" y1="100" x2="176" y2="79" class="svg-curve-warn" stroke-dasharray="none" marker-end="url(#p1-fig10-arr-warn)"/>
+            <text x="164" y="106" text-anchor="end" class="svg-label svg-label--warn">a<tspan dy="2" font-size="9">cl</tspan></text>
+            <line x1="220" y1="100" x2="194" y2="155" class="svg-curve-warn" stroke-dasharray="none" marker-end="url(#p1-fig10-arr-warn)"/>
+            <text x="185" y="156" text-anchor="end" class="svg-label svg-label--warn">a<tspan dy="2" font-size="9">ct</tspan></text>
+            <path d="M 220 132 A 32 32 0 0 1 206 129" class="svg-axis"/>
+            <text x="206" y="144" class="svg-label-muted">θ</text>
+            <!-- Unit basis l-hat, t-hat -->
+            <g transform="translate(36, 152)">
+              <text x="10" y="-8" class="svg-label-muted">正交基</text>
+              <line x1="42" y1="20" x2="8" y2="4" class="svg-curve-thm" marker-end="url(#p1-fig10-arr-thm)"/>
+              <text x="2" y="14" class="svg-label-math">l̂</text>
+              <line x1="42" y1="20" x2="26" y2="54" class="svg-curve-thm" marker-end="url(#p1-fig10-arr-thm)"/>
+              <text x="15" y="64" class="svg-label-math">t̂</text>
             </g>
+
+            <!-- Divider -->
+            <line x1="418" y1="14" x2="418" y2="230" class="svg-grid"/>
+
+            <!-- Right panel: Resultant reaction force N parallelogram at O -->
+            <text x="518" y="18" text-anchor="middle" class="svg-label svg-label--def">转轴合反力 N 矢量合成</text>
+            <line x1="436" y1="142" x2="604" y2="142" class="svg-curve-muted"/>
+            <line x1="444" y1="108" x2="594" y2="178" class="svg-axis"/>
+            <circle cx="518" cy="142" r="3.5" class="svg-node"/>
+            <text x="524" y="156" class="svg-label-muted">O</text>
+            <!-- N_l along +l-hat (up-left) -->
+            <line x1="518" y1="142" x2="454" y2="112" class="svg-curve-def" marker-end="url(#p1-fig10-arr-def)"/>
+            <text x="442" y="130" class="svg-label svg-label--def">N<tspan dy="2" font-size="9">l</tspan></text>
+            <!-- Actual transverse force |N_t| along -t-hat (up-right) -->
+            <line x1="518" y1="142" x2="546" y2="82" class="svg-curve-def" marker-end="url(#p1-fig10-arr-def)"/>
+            <text x="553" y="88" class="svg-label svg-label--def">−N<tspan dy="2" font-size="9">t</tspan></text>
+            <!-- Dashed rectangle & resultant N -->
+            <line x1="454" y1="112" x2="482" y2="52" class="svg-curve-muted"/>
+            <line x1="546" y1="82" x2="482" y2="52" class="svg-curve-muted"/>
+            <line x1="518" y1="142" x2="484" y2="56" class="svg-curve-thm" stroke-width="2.2" marker-end="url(#p1-fig10-arr-thm)"/>
+            <text x="478" y="45" text-anchor="middle" class="svg-label svg-label--thm">合反力 N</text>
+            <path d="M 488 128 A 34 34 0 0 1 505 110" class="svg-axis"/>
+            <text x="488" y="112" class="svg-label-math">α</text>
+            <text x="518" y="210" text-anchor="middle" class="svg-label-muted">Nₜ &lt; 0 ⇒ 实际沿 −t̂ 向上右</text>
           </svg>
-          <figcaption>图 1：偏心转轴直杆（$AO=l/4$）下摆至 $\theta$ 时的受力与正交分解</figcaption>
+          <figcaption>图 10：偏心转轴直杆（$AO=l/4$）下摆受力、质心加速度分解与转轴合反力 $\vec{N}$ 合成</figcaption>
         </figure>
 
         <ul class="outline">
@@ -402,6 +736,46 @@
               <li>② 双段杆 $(m_1,\frac{l}{2})+(m_2,\frac{l}{2})$ 绕左端；</li>
               <li>③ 半径 $R$ 圆盘挖半径 $\frac{R}{2}$ 内切孔，剩余质量 $m$，绕原盘心 $O$。</li>
             </ul>
+            <figure class="svg-figure svg-figure--framed">
+              <svg viewBox="0 0 580 138" role="img" aria-label="组合刚体与割补法求转动惯量三联示意图">
+                <!-- 1. Rod + disk -->
+                <g transform="translate(0,0)">
+                  <text x="95" y="16" text-anchor="middle" class="svg-label svg-label--thm">① 杆接圆盘</text>
+                  <circle cx="32" cy="46" r="4" class="svg-dot"/>
+                  <text x="20" y="48" class="svg-label-math">O</text>
+                  <line x1="32" y1="46" x2="112" y2="74" class="svg-curve-thm" stroke-width="3.6"/>
+                  <text x="74" y="51" text-anchor="middle" class="svg-label-muted">m, l</text>
+                  <circle cx="138" cy="83" r="28" class="svg-fill-def"/>
+                  <text x="138" y="87" text-anchor="middle" class="svg-label svg-label--def">M, R</text>
+                </g>
+                <line x1="194" y1="14" x2="194" y2="120" class="svg-grid"/>
+                <!-- 2. Two-segment rod -->
+                <g transform="translate(196,0)">
+                  <text x="95" y="16" text-anchor="middle" class="svg-label svg-label--def">② 双段拼合细杆</text>
+                  <circle cx="28" cy="70" r="4" class="svg-dot"/>
+                  <text x="18" y="62" class="svg-label-math">O</text>
+                  <line x1="28" y1="70" x2="98" y2="70" class="svg-curve-thm" stroke-width="5"/>
+                  <line x1="98" y1="70" x2="168" y2="70" class="svg-curve-eg" stroke-width="5"/>
+                  <text x="63" y="92" text-anchor="middle" class="svg-label svg-label--thm">m₁, l/2</text>
+                  <text x="133" y="92" text-anchor="middle" class="svg-label svg-label--eg">m₂, l/2</text>
+                </g>
+                <line x1="388" y1="14" x2="388" y2="120" class="svg-grid"/>
+                <!-- 3. Disk with inscribed hole -->
+                <g transform="translate(390,0)">
+                  <text x="95" y="16" text-anchor="middle" class="svg-label svg-label--eg">③ 挖内切孔圆盘（割补法）</text>
+                  <circle cx="95" cy="72" r="42" class="svg-fill-thm"/>
+                  <circle cx="116" cy="72" r="21" fill="var(--surface-raised)" stroke="var(--warn)" stroke-width="1.4" stroke-dasharray="4 2"/>
+                  <circle cx="95" cy="72" r="2.6" class="svg-dot"/>
+                  <circle cx="116" cy="72" r="2.2" class="svg-dot"/>
+                  <line x1="95" y1="72" x2="66" y2="42" class="svg-axis"/>
+                  <text x="72" y="64" class="svg-label-math">R</text>
+                  <text x="84" y="84" class="svg-label-math">O</text>
+                  <text x="118" y="85" class="svg-label-muted">O'</text>
+                  <text x="95" y="128" text-anchor="middle" class="svg-label-muted">剩余质量 m</text>
+                </g>
+              </svg>
+              <figcaption>图 11：习题课 2 例 1 组合刚体与割补法三类几何构造</figcaption>
+            </figure>
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
@@ -415,6 +789,40 @@
             </details>
           </li>
           <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 226 142" role="img" aria-label="铰接细棒撞击中心装置与受力分析示意图">
+                <defs>
+                  <marker id="p1-fig12-arr-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--def)"/>
+                  </marker>
+                  <marker id="p1-fig12-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+                  </marker>
+                </defs>
+                <!-- Left: Setup -->
+                <line x1="28" y1="22" x2="72" y2="22" class="svg-axis" stroke-width="1.6"/>
+                <circle cx="50" cy="28" r="3.4" class="svg-node"/>
+                <line x1="50" y1="31" x2="50" y2="122" class="svg-curve-thm" stroke-width="4"/>
+                <line x1="24" y1="92" x2="46" y2="92" class="svg-curve-eg" marker-end="url(#p1-fig12-arr-eg)"/>
+                <text x="16" y="96" class="svg-label svg-label--eg">F</text>
+                <text x="59" y="32" class="svg-label-math">O</text>
+                <text x="64" y="64" class="svg-label-muted">l'</text>
+                <line x1="58" y1="28" x2="58" y2="92" class="svg-curve-muted"/>
+                <text x="50" y="136" text-anchor="middle" class="svg-label-muted">装置</text>
+                <!-- Right: Free-body diagram -->
+                <line x1="156" y1="32" x2="156" y2="122" class="svg-curve-thm" stroke-width="4"/>
+                <line x1="156" y1="32" x2="156" y2="12" class="svg-curve-def" marker-end="url(#p1-fig12-arr-def)"/>
+                <text x="164" y="18" class="svg-label svg-label--def">N<tspan dy="2" font-size="9">y</tspan></text>
+                <line x1="156" y1="32" x2="124" y2="32" class="svg-curve-def" marker-end="url(#p1-fig12-arr-def)"/>
+                <text x="118" y="36" text-anchor="end" class="svg-label svg-label--def">N<tspan dy="2" font-size="9">x</tspan></text>
+                <line x1="156" y1="77" x2="156" y2="108" class="svg-curve-eg" marker-end="url(#p1-fig12-arr-eg)"/>
+                <text x="164" y="106" class="svg-label svg-label--eg">mg</text>
+                <line x1="130" y1="92" x2="152" y2="92" class="svg-curve-eg" marker-end="url(#p1-fig12-arr-eg)"/>
+                <text x="124" y="96" text-anchor="end" class="svg-label svg-label--eg">F</text>
+                <text x="156" y="136" text-anchor="middle" class="svg-label-muted">隔离体受力</text>
+              </svg>
+              <figcaption>图 12：撞击中心细棒的装置与隔离体受力</figcaption>
+            </figure>
             <span class="tag tag--eg">习题课 2 · 例 2</span><strong>撞击中心</strong>：长 $l$ 均匀细棒上端铰接于 $O$，距轴 $l'$ 受水平力 $F$，求水平轴反力 $N_x=0$ 的 $l'$。
             <details class="answer">
               <summary>解答</summary>
@@ -465,6 +873,34 @@
         <h2 id="sec-3-1">3.1 典型流管与虹吸例题</h2>
         <ul class="outline">
           <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 226 154" role="img" aria-label="大容器接变截面细管出流高度标注示意图">
+                <!-- Wide container + narrow pipe -->
+                <path d="M 32 34 L 128 34 L 128 76 L 94 76 L 94 134 L 66 134 L 66 76 L 32 76 Z" class="svg-fill-thm" stroke="none"/>
+                <polyline points="32,20 32,76 66,76 66,134" class="svg-axis" stroke-width="1.6"/>
+                <polyline points="128,20 128,76 94,76 94,134" class="svg-axis" stroke-width="1.6"/>
+                <line x1="32" y1="34" x2="128" y2="34" class="svg-curve-thm"/>
+                <!-- Points A, B, C -->
+                <circle cx="80" cy="56" r="2.8" class="svg-dot"/>
+                <circle cx="80" cy="102" r="2.8" class="svg-dot"/>
+                <circle cx="80" cy="134" r="2.8" class="svg-node svg-node--eg"/>
+                <text x="68" y="60" text-anchor="end" class="svg-label svg-label--thm">A</text>
+                <text x="60" y="106" text-anchor="end" class="svg-label svg-label--thm">B</text>
+                <text x="80" y="149" text-anchor="middle" class="svg-label svg-label--eg">出口 C</text>
+                <!-- Height brackets h_B, h_A, H -->
+                <line x1="94" y1="134" x2="206" y2="134" class="svg-grid"/>
+                <line x1="84" y1="102" x2="144" y2="102" class="svg-grid"/>
+                <line x1="84" y1="56" x2="174" y2="56" class="svg-grid"/>
+                <line x1="128" y1="34" x2="206" y2="34" class="svg-grid"/>
+                <line x1="142" y1="102" x2="142" y2="134" class="svg-axis"/>
+                <text x="148" y="122" class="svg-label-muted">h<tspan dy="2" font-size="9">B</tspan></text>
+                <line x1="172" y1="56" x2="172" y2="134" class="svg-axis"/>
+                <text x="178" y="96" class="svg-label-muted">h<tspan dy="2" font-size="9">A</tspan></text>
+                <line x1="204" y1="34" x2="204" y2="134" class="svg-axis"/>
+                <text x="210" y="84" class="svg-label-math">H</text>
+              </svg>
+              <figcaption>图 13：大容器接变截面细管出流（$A, B, C$ 高度关系）</figcaption>
+            </figure>
             <span class="tag tag--eg">例 1</span><strong>变截面管等压</strong>：大容器总高 $H$，底接变截面管，$A,B$ 高 $h_A,h_B$，管口 $C$ 与 $B$ 等截面，列 $p_A=p_B$ 方程组。
             <details class="answer">
               <summary>解答</summary>
@@ -476,6 +912,34 @@
             </details>
           </li>
           <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 226 142" role="img" aria-label="油水双层大容器底孔出流示意图">
+                <defs>
+                  <marker id="p1-fig14-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+                  </marker>
+                </defs>
+                <!-- Oil layer (4 m) & water layer (1 m) -->
+                <rect x="48" y="24" width="110" height="62" class="svg-fill-eg" stroke="none"/>
+                <rect x="48" y="86" width="110" height="24" class="svg-fill-thm" stroke="none"/>
+                <polyline points="48,14 48,110 96,110" class="svg-axis" stroke-width="1.6"/>
+                <polyline points="158,14 158,110 110,110" class="svg-axis" stroke-width="1.6"/>
+                <line x1="48" y1="24" x2="158" y2="24" class="svg-curve-eg"/>
+                <line x1="48" y1="86" x2="158" y2="86" class="svg-curve-thm"/>
+                <text x="103" y="60" text-anchor="middle" class="svg-label svg-label--eg">油（ρ油）</text>
+                <text x="103" y="102" text-anchor="middle" class="svg-label svg-label--thm">水（ρ水）</text>
+                <!-- Left labels 1, 2 -->
+                <text x="26" y="28" class="svg-label-muted">1 →</text>
+                <text x="26" y="90" class="svg-label-muted">2 →</text>
+                <!-- Right heights 4m, 1m -->
+                <text x="166" y="58" class="svg-label-muted">4 m</text>
+                <text x="166" y="102" class="svg-label-muted">1 m</text>
+                <!-- Bottom jet v -->
+                <line x1="103" y1="110" x2="103" y2="134" class="svg-curve-thm" marker-end="url(#p1-fig14-arr)"/>
+                <text x="113" y="132" class="svg-label svg-label--thm">v</text>
+              </svg>
+              <figcaption>图 14：油水双层大容器底孔出流分段示意</figcaption>
+            </figure>
             <span class="tag tag--eg">例 2</span><strong>油水双层出流</strong>：大容器上油（$h_{\text{油}}=4\text{ m}$）、下水（$h_{\text{水}}=1\text{ m}$），求底孔水速 $v$。
             <details class="answer">
               <summary>解答</summary>
@@ -487,6 +951,48 @@
           </li>
           <li>
             <span class="tag tag--eg">例 3</span><strong>虹吸连开口弯管</strong>：桶水深 $h_1=50\text{ cm}$，均匀虹吸管口 $C$ 低于桶底 $h_2=40\text{ cm}$，侧面 $B$ 连开口细弯管，求 $v_C$ 与稳定水面 $Q$ 对 $C$ 高差 $h_{QC}$。
+            <figure class="svg-figure svg-figure--framed">
+              <svg viewBox="0 0 540 200" role="img" aria-label="均匀虹吸管与侧面开口细弯管液面 Q 与出口 C 等高示意图">
+                <defs>
+                  <marker id="p1-fig15-arr-m" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+                  </marker>
+                </defs>
+                <!-- Water bucket -->
+                <rect x="64" y="48" width="166" height="68" class="svg-fill-thm" stroke="none"/>
+                <polyline points="64,28 64,116 230,116 230,28" class="svg-axis" stroke-width="1.8"/>
+                <line x1="64" y1="48" x2="230" y2="48" class="svg-curve-thm"/>
+                <text x="116" y="88" text-anchor="middle" class="svg-label svg-label--thm">水桶</text>
+                <!-- Inverted U siphon tube -->
+                <path d="M 186 106 L 186 24 Q 186 12 200 12 L 266 12 Q 280 12 280 24 L 280 170" fill="none" stroke="var(--thm)" stroke-width="10" stroke-opacity="0.22"/>
+                <path d="M 181 106 L 181 24 Q 181 7 200 7 L 266 7 Q 285 7 285 24 L 285 170" class="svg-axis" stroke-width="1.5"/>
+                <path d="M 191 106 L 191 24 Q 191 17 200 17 L 266 17 Q 275 17 275 24 L 275 170" class="svg-axis" stroke-width="1.5"/>
+                <!-- Outlet C & valve -->
+                <circle cx="280" cy="170" r="3.4" class="svg-node svg-node--eg"/>
+                <text x="266" y="186" text-anchor="middle" class="svg-label svg-label--eg">出口 C</text>
+                <!-- Side branch B + U-shaped open tube -->
+                <circle cx="285" cy="96" r="3" class="svg-dot"/>
+                <text x="266" y="100" text-anchor="end" class="svg-label svg-label--thm">B</text>
+                <path d="M 285 96 Q 316 96 316 144 Q 316 184 352 184 Q 388 184 388 144 L 388 30" fill="none" stroke="var(--def)" stroke-width="6" stroke-opacity="0.25"/>
+                <path d="M 285 93 Q 319 93 319 144 Q 319 181 352 181 Q 385 181 385 144 L 385 30" class="svg-curve-def" stroke-width="1.4"/>
+                <path d="M 285 99 Q 313 99 313 144 Q 313 187 352 187 Q 391 187 391 144 L 391 30" class="svg-curve-def" stroke-width="1.4"/>
+                <!-- Reference level lines Q0 (top) & Q = C (bottom) -->
+                <line x1="230" y1="48" x2="430" y2="48" class="svg-grid"/>
+                <line x1="230" y1="116" x2="274" y2="116" class="svg-grid"/>
+                <line x1="236" y1="170" x2="440" y2="170" class="svg-curve-muted"/>
+                <!-- Levels Q0 and Q -->
+                <line x1="385" y1="48" x2="391" y2="48" class="svg-curve-thm" stroke-width="2.2"/>
+                <line x1="385" y1="170" x2="391" y2="170" class="svg-curve-eg" stroke-width="2.4"/>
+                <text x="402" y="52" class="svg-label-muted">Q₀（初始与桶齐平）</text>
+                <text x="402" y="174" class="svg-label svg-label--eg">Q（稳定与 C 等高）</text>
+                <!-- Dimensions h1, h2 -->
+                <line x1="42" y1="50" x2="42" y2="114" class="svg-axis" marker-start="url(#p1-fig15-arr-m)" marker-end="url(#p1-fig15-arr-m)"/>
+                <text x="34" y="86" text-anchor="end" class="svg-label-math">h<tspan dy="2" font-size="9">1</tspan></text>
+                <line x1="242" y1="118" x2="242" y2="168" class="svg-axis" marker-start="url(#p1-fig15-arr-m)" marker-end="url(#p1-fig15-arr-m)"/>
+                <text x="235" y="148" text-anchor="end" class="svg-label-math">h<tspan dy="2" font-size="9">2</tspan></text>
+              </svg>
+              <figcaption>图 15：均匀虹吸管与侧面开口细弯管（稳定后液面 $Q$ 与出口 $C$ 等高）</figcaption>
+            </figure>
             <details class="answer">
               <summary>解答</summary>
               <div class="answer-body">
@@ -542,6 +1048,40 @@
             </details>
           </li>
           <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 226 106" role="img" aria-label="高速车厢中央发出一束双向光脉冲示意图">
+                <defs>
+                  <marker id="p1-fig16-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+                  </marker>
+                  <marker id="p1-fig16-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+                  </marker>
+                </defs>
+                <!-- Carriage rectangle -->
+                <rect x="26" y="40" width="142" height="46" rx="4" class="svg-fill-thm" fill-opacity="0.3"/>
+                <circle cx="52" cy="91" r="5" class="svg-node"/>
+                <circle cx="142" cy="91" r="5" class="svg-node"/>
+                <!-- Light pulse source at center -->
+                <circle cx="97" cy="63" r="4" class="svg-node svg-node--eg"/>
+                <line x1="92" y1="63" x2="36" y2="63" class="svg-curve-eg" stroke-dasharray="4 2" marker-end="url(#p1-fig16-arr-eg)"/>
+                <line x1="102" y1="63" x2="158" y2="63" class="svg-curve-eg" stroke-dasharray="4 2" marker-end="url(#p1-fig16-arr-eg)"/>
+                <!-- Velocity u of carriage -->
+                <line x1="174" y1="63" x2="212" y2="63" class="svg-curve-thm" marker-end="url(#p1-fig16-arr-thm)"/>
+                <text x="194" y="55" text-anchor="middle" class="svg-label svg-label--thm">u</text>
+                <!-- Labels B, A, L0, L0 -->
+                <text x="18" y="67" text-anchor="end" class="svg-label-math">B</text>
+                <text x="160" y="53" text-anchor="end" class="svg-label-math">A</text>
+                <line x1="26" y1="26" x2="97" y2="26" class="svg-axis"/>
+                <line x1="97" y1="26" x2="168" y2="26" class="svg-axis"/>
+                <line x1="26" y1="22" x2="26" y2="30" class="svg-axis"/>
+                <line x1="97" y1="22" x2="97" y2="30" class="svg-axis"/>
+                <line x1="168" y1="22" x2="168" y2="30" class="svg-axis"/>
+                <text x="61" y="20" text-anchor="middle" class="svg-label-muted">L₀</text>
+                <text x="132" y="20" text-anchor="middle" class="svg-label-muted">L₀</text>
+              </svg>
+              <figcaption>图 16：车厢中央发出光脉冲（静距各 $L_0$）</figcaption>
+            </figure>
             <span class="tag tag--eg">例 2</span><strong>车厢光脉冲</strong>：车厢速 $u$，中点距前端 $A$、后端 $B$ 静距均 $L_0$，点亮火柴发脉冲，求地面系时差 $\Delta t_{BA}$ 及光到 $A$ 时刻车厢长 $l_{BA}$。
             <details class="answer">
               <summary>解答</summary>
@@ -554,6 +1094,30 @@
             </details>
           </li>
           <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 226 92" role="img" aria-label="火车 B'A' 驶入隧道 BA 示意图">
+                <defs>
+                  <marker id="p1-fig17-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+                  </marker>
+                </defs>
+                <!-- Train B'A' -->
+                <line x1="16" y1="54" x2="88" y2="54" class="svg-curve-thm" stroke-width="4"/>
+                <text x="16" y="45" class="svg-label-math">B'</text>
+                <text x="84" y="45" class="svg-label-math">A'</text>
+                <text x="52" y="74" text-anchor="middle" class="svg-label svg-label--thm">静长 L</text>
+                <line x1="92" y1="54" x2="122" y2="54" class="svg-curve-eg" marker-end="url(#p1-fig17-arr-eg)"/>
+                <text x="108" y="45" text-anchor="middle" class="svg-label svg-label--eg">v</text>
+                <!-- Tunnel BA -->
+                <rect x="132" y="34" width="76" height="32" class="svg-fill-def" fill-opacity="0.3" stroke="none"/>
+                <line x1="132" y1="34" x2="208" y2="34" class="svg-curve-def" stroke-width="2"/>
+                <line x1="132" y1="66" x2="208" y2="66" class="svg-curve-def" stroke-width="2"/>
+                <text x="170" y="25" text-anchor="middle" class="svg-label svg-label--def">隧道静长 L₀</text>
+                <text x="134" y="81" class="svg-label-math">B</text>
+                <text x="200" y="81" class="svg-label-math">A</text>
+              </svg>
+              <figcaption>图 17：火车 $B'A'$ 驶入隧道 $BA$（$L &gt; L_0$）</figcaption>
+            </figure>
             <span class="tag tag--eg">例 3</span><strong>火车与隧道</strong>：隧道静长 $L_0$、火车静长 $L &gt; L_0$，地面系两端同时相遇，求车速 $v$ 与列车系时差 $\Delta t'$。
             <details class="answer">
               <summary>解答</summary>
@@ -567,6 +1131,37 @@
             </details>
           </li>
           <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 226 112" role="img" aria-label="相向运动双尺与 K 和 K' 参考系示意图">
+                <defs>
+                  <marker id="p1-fig18-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+                  </marker>
+                  <marker id="p1-fig18-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+                  </marker>
+                  <marker id="p1-fig18-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+                  </marker>
+                </defs>
+                <!-- Left rod (K') moving right with V -->
+                <rect x="26" y="42" width="66" height="10" rx="2" class="svg-fill-thm"/>
+                <line x1="68" y1="28" x2="104" y2="28" class="svg-curve-thm" marker-end="url(#p1-fig18-arr-thm)"/>
+                <text x="86" y="21" text-anchor="middle" class="svg-label svg-label--thm">V</text>
+                <!-- K' frame attached to left rod -->
+                <line x1="26" y1="52" x2="26" y2="16" class="svg-axis" marker-end="url(#p1-fig18-axis)"/>
+                <text x="15" y="25" class="svg-label svg-label--thm">K'</text>
+                <!-- Right rod moving left with V -->
+                <rect x="134" y="42" width="66" height="10" rx="2" class="svg-fill-eg"/>
+                <line x1="164" y1="28" x2="128" y2="28" class="svg-curve-eg" marker-end="url(#p1-fig18-arr-eg)"/>
+                <text x="146" y="21" text-anchor="middle" class="svg-label svg-label--eg">V</text>
+                <!-- Ground frame K below -->
+                <line x1="94" y1="98" x2="146" y2="98" class="svg-axis" marker-end="url(#p1-fig18-axis)"/>
+                <line x1="104" y1="104" x2="104" y2="66" class="svg-axis" marker-end="url(#p1-fig18-axis)"/>
+                <text x="115" y="76" class="svg-label-muted">静止系 K</text>
+              </svg>
+              <figcaption>图 18：两根静长 $L_0$ 的尺以速率 $V$ 相向运动</figcaption>
+            </figure>
             <span class="tag tag--eg">例 4</span><strong>相向双尺与 $\pi$ 介子</strong>：
             <span class="line-break">(A) 两静长 $L_0$ 尺以 $V$ 相向运动，求互相测长；</span>
             <span class="line-break">(B) $\tau_0=2.5\times 10^{-8}\text{ s}$、射程 $l=375\text{ m}$，求速率 $u$。</span>
@@ -593,6 +1188,42 @@
             </details>
           </li>
           <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 226 144" role="img" aria-label="0.8c 粒子二体衰变速度矢量与夹角示意图">
+                <defs>
+                  <marker id="p1-fig19-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+                  </marker>
+                  <marker id="p1-fig19-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+                  </marker>
+                  <marker id="p1-fig19-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+                  </marker>
+                </defs>
+                <!-- Axes -->
+                <line x1="16" y1="68" x2="212" y2="68" class="svg-axis" marker-end="url(#p1-fig19-axis)"/>
+                <line x1="110" y1="136" x2="110" y2="14" class="svg-axis" marker-end="url(#p1-fig19-axis)"/>
+                <text x="208" y="81" class="svg-label-math">x</text>
+                <text x="118" y="21" class="svg-label-math">y</text>
+                <!-- Incoming M0 at 0.8c -->
+                <circle cx="38" cy="68" r="4.2" class="svg-dot"/>
+                <line x1="43" y1="68" x2="98" y2="68" class="svg-curve-thm" marker-end="url(#p1-fig19-arr-thm)"/>
+                <text x="38" y="56" text-anchor="middle" class="svg-label">M₀</text>
+                <text x="70" y="83" text-anchor="middle" class="svg-label svg-label--thm">0.8c</text>
+                <!-- Decay product 1: v1 at angle theta -->
+                <line x1="110" y1="68" x2="188" y2="42" class="svg-curve-eg" marker-end="url(#p1-fig19-arr-eg)"/>
+                <circle cx="192" cy="40" r="3.4" class="svg-node svg-node--eg"/>
+                <path d="M 148 68 A 38 38 0 0 0 146 56" class="svg-axis"/>
+                <text x="155" y="63" class="svg-label-math">θ</text>
+                <text x="184" y="30" text-anchor="middle" class="svg-label svg-label--eg">m₀, v₁</text>
+                <!-- Decay product 2: 0.6c along -y -->
+                <line x1="110" y1="68" x2="110" y2="122" class="svg-curve-def" marker-end="url(#p1-fig19-arr-thm)"/>
+                <circle cx="110" cy="126" r="3.4" class="svg-node svg-node--def"/>
+                <text x="122" y="114" class="svg-label svg-label--def">m₀, 0.6c</text>
+              </svg>
+              <figcaption>图 19：$0.8c$ 粒子在原点二体衰变的速度与夹角</figcaption>
+            </figure>
             <span class="tag tag--eg">例 6</span><strong>$0.8c$ 粒子二体衰变</strong>：静质量 $M_0$ 粒子以 $0.8c$ 沿 $+x$ 衰变为两等静质量 $m_0$ 粒子，其一以 $0.6c$ 沿 $-y$，求另一粒子 $v_1,\theta$ 与 $m_0/M_0$。
             <details class="answer">
               <summary>解答</summary>
@@ -606,6 +1237,43 @@
             </details>
           </li>
           <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 226 112" role="img" aria-label="S 与 S' 双惯性系中对称双质点对撞合成示意图">
+                <defs>
+                  <marker id="p1-fig20-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+                  </marker>
+                  <marker id="p1-fig20-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+                  </marker>
+                  <marker id="p1-fig20-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+                  </marker>
+                </defs>
+                <!-- Shared x/x' axis -->
+                <line x1="12" y1="80" x2="214" y2="80" class="svg-axis" marker-end="url(#p1-fig20-axis)"/>
+                <!-- S frame -->
+                <line x1="34" y1="98" x2="34" y2="18" class="svg-axis" marker-end="url(#p1-fig20-axis)"/>
+                <text x="20" y="26" class="svg-label-muted">S</text>
+                <text x="26" y="95" class="svg-label-muted">O</text>
+                <!-- S' frame moving right at v -->
+                <line x1="132" y1="98" x2="132" y2="18" class="svg-curve-thm" marker-end="url(#p1-fig20-axis)"/>
+                <text x="140" y="26" class="svg-label svg-label--thm">S'</text>
+                <text x="132" y="96" text-anchor="middle" class="svg-label svg-label--thm">O'</text>
+                <line x1="158" y1="30" x2="196" y2="30" class="svg-curve-thm" marker-end="url(#p1-fig20-arr-thm)"/>
+                <text x="176" y="23" text-anchor="middle" class="svg-label svg-label--thm">v</text>
+                <!-- Symmetric particles A (-l) and B (+l) accelerating toward O' -->
+                <circle cx="76" cy="80" r="3.6" class="svg-node svg-node--eg"/>
+                <circle cx="188" cy="80" r="3.6" class="svg-node svg-node--eg"/>
+                <line x1="82" y1="72" x2="114" y2="72" class="svg-curve-eg" marker-end="url(#p1-fig20-arr-eg)"/>
+                <line x1="182" y1="72" x2="150" y2="72" class="svg-curve-eg" marker-end="url(#p1-fig20-arr-eg)"/>
+                <text x="76" y="64" text-anchor="middle" class="svg-label svg-label--eg">A</text>
+                <text x="188" y="64" text-anchor="middle" class="svg-label svg-label--eg">B</text>
+                <text x="76" y="96" text-anchor="middle" class="svg-label-muted">−l</text>
+                <text x="188" y="96" text-anchor="middle" class="svg-label-muted">+l</text>
+              </svg>
+              <figcaption>图 20：$S'$ 系对称双质点向 $O'$ 对撞合体</figcaption>
+            </figure>
             <span class="tag tag--eg">例 7</span><strong>双质点对撞合成</strong>：$S'$ 系以 $v=\frac{3}{5}c$ 相对 $S$ 运动，$S'$ 系两 $m_0$ 质点自 $x'=\pm l$ 以 $a_0=\frac{9c^2}{50l}$ 加速至 $O'$ 对撞合体（无耗散），求 $S$ 系动质量 $M$。
             <details class="answer">
               <summary>解答</summary>
@@ -636,8 +1304,99 @@
             <p>弹簧振子：$\omega_0=\sqrt{k/m}$</p>
             <p>单摆：$\omega_0=\sqrt{g/l},\ T=2\pi\sqrt{l/g}$</p>
             <p>复摆（$l$ 为轴至质心）：$\omega_0=\sqrt{mgl/J},\ T=2\pi\sqrt{J/(mgl)}$</p>
+            <figure class="svg-figure svg-figure--framed">
+              <svg viewBox="0 0 226 112" role="img" aria-label="单摆与复摆回复摆动对比示意图">
+                <defs>
+                  <marker id="p1-fig21-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+                  </marker>
+                </defs>
+                <!-- Left: Simple pendulum -->
+                <line x1="32" y1="16" x2="78" y2="16" class="svg-axis"/>
+                <line x1="55" y1="16" x2="55" y2="82" class="svg-curve-muted"/>
+                <circle cx="55" cy="82" r="5" class="svg-curve-muted"/>
+                <line x1="55" y1="16" x2="84" y2="76" class="svg-curve-thm"/>
+                <circle cx="84" cy="76" r="5.5" class="svg-fill-thm"/>
+                <path d="M 80 88 Q 70 94 59 92" class="svg-curve-eg" marker-end="url(#p1-fig21-arr)"/>
+                <text x="58" y="108" text-anchor="middle" class="svg-label svg-label--thm">单摆</text>
+                <!-- Right: Physical pendulum -->
+                <line x1="142" y1="16" x2="188" y2="16" class="svg-axis"/>
+                <rect x="159" y="20" width="12" height="62" rx="4" class="svg-curve-muted"/>
+                <g transform="rotate(-24 165 25)">
+                  <rect x="159" y="20" width="12" height="62" rx="4" class="svg-fill-def"/>
+                </g>
+                <circle cx="165" cy="25" r="2.6" class="svg-dot"/>
+                <path d="M 192 86 Q 180 94 168 92" class="svg-curve-eg" marker-end="url(#p1-fig21-arr)"/>
+                <text x="168" y="108" text-anchor="middle" class="svg-label svg-label--def">复摆</text>
+              </svg>
+              <figcaption>图 21：单摆与复摆摆动对比</figcaption>
+            </figure>
           </div>
         </div>
+
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 600 162" role="img" aria-label="简谐振动旋转矢量投影、相位超前比较与同频矢量合成三联示意图">
+            <defs>
+              <marker id="p1-fig22-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+              </marker>
+              <marker id="p1-fig22-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+              <marker id="p1-fig22-arr-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--def)"/>
+              </marker>
+              <marker id="p1-fig22-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+              </marker>
+            </defs>
+            <!-- 1. Rotating phasor & x-projection -->
+            <g transform="translate(0,0)">
+              <text x="98" y="18" text-anchor="middle" class="svg-label svg-label--thm">① 旋转矢量与投影</text>
+              <line x1="22" y1="118" x2="180" y2="118" class="svg-axis" marker-end="url(#p1-fig22-axis)"/>
+              <text x="178" y="132" class="svg-label-math">x</text>
+              <line x1="48" y1="118" x2="140" y2="54" class="svg-curve-thm" marker-end="url(#p1-fig22-arr-thm)"/>
+              <line x1="142" y1="53" x2="142" y2="118" class="svg-curve-muted"/>
+              <line x1="48" y1="118" x2="142" y2="118" class="svg-curve-eg" stroke-width="2.4"/>
+              <path d="M 80 118 A 32 32 0 0 0 74 100" class="svg-axis"/>
+              <text x="86" y="110" class="svg-label-math">φ</text>
+              <path d="M 148 44 A 40 40 0 0 0 126 32" class="svg-curve-def" stroke-width="1.3" marker-end="url(#p1-fig22-arr-def)"/>
+              <text x="136" y="30" class="svg-label svg-label--def">ω</text>
+              <text x="88" y="76" class="svg-label svg-label--thm">A</text>
+              <text x="95" y="136" text-anchor="middle" class="svg-label svg-label--eg">x = A cos(ωt+φ)</text>
+            </g>
+            <line x1="198" y1="14" x2="198" y2="148" class="svg-grid"/>
+
+            <!-- 2. Phase lead comparison: pi/3 vs -pi/2 -->
+            <g transform="translate(200,0)">
+              <text x="100" y="18" text-anchor="middle" class="svg-label svg-label--def">② 相位超前判定（Δφ = 5π/6）</text>
+              <line x1="26" y1="88" x2="178" y2="88" class="svg-axis" marker-end="url(#p1-fig22-axis)"/>
+              <line x1="82" y1="88" x2="114" y2="34" class="svg-curve-thm" marker-end="url(#p1-fig22-arr-thm)"/>
+              <line x1="82" y1="88" x2="82" y2="144" class="svg-curve-def" marker-end="url(#p1-fig22-arr-def)"/>
+              <polyline points="82,97 91,97 91,88" class="svg-axis"/>
+              <path d="M 106 88 A 24 24 0 0 0 94 67" class="svg-axis"/>
+              <text x="110" y="76" class="svg-label-muted">π/3</text>
+              <text x="122" y="42" class="svg-label svg-label--thm">① 超前</text>
+              <text x="92" y="142" class="svg-label svg-label--def">② (−π/2)</text>
+            </g>
+            <line x1="400" y1="14" x2="400" y2="148" class="svg-grid"/>
+
+            <!-- 3. Same-frequency phasor parallelogram addition -->
+            <g transform="translate(402,0)">
+              <text x="98" y="18" text-anchor="middle" class="svg-label svg-label--eg">③ 同频同向旋转矢量合成</text>
+              <line x1="20" y1="126" x2="184" y2="126" class="svg-axis" marker-end="url(#p1-fig22-axis)"/>
+              <line x1="40" y1="126" x2="122" y2="100" class="svg-curve-thm" marker-end="url(#p1-fig22-arr-thm)"/>
+              <line x1="40" y1="126" x2="88" y2="62" class="svg-curve-def" marker-end="url(#p1-fig22-arr-def)"/>
+              <line x1="122" y1="100" x2="170" y2="36" class="svg-curve-muted"/>
+              <line x1="88" y1="62" x2="170" y2="36" class="svg-curve-muted"/>
+              <line x1="40" y1="126" x2="167" y2="38" class="svg-curve-eg" stroke-width="2.1" marker-end="url(#p1-fig22-arr-eg)"/>
+              <text x="124" y="114" class="svg-label svg-label--thm">A₁</text>
+              <text x="64" y="74" class="svg-label svg-label--def">A₂</text>
+              <text x="148" y="64" class="svg-label svg-label--eg">合振幅 A</text>
+            </g>
+          </svg>
+          <figcaption>图 22：简谐振动旋转矢量投影、相位超前判定与同向同频矢量合成</figcaption>
+        </figure>
 
         <ul class="outline">
           <li><strong>欠阻尼</strong> <span class="anno">（$\gamma &lt; \omega_0$）</span>：
@@ -666,6 +1425,51 @@
         <h2 id="sec-5-2">5.2 机械波波函数、波速与能量</h2>
         <ul class="outline">
           <li>
+            <figure class="svg-figure svg-figure--margin svg-figure--framed">
+              <svg viewBox="0 0 226 206" role="img" aria-label="波线波面波前正交关系与沿正 x 方向传播波函数坐标双子图">
+                <defs>
+                  <marker id="p1-fig23-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+                  </marker>
+                  <marker id="p1-fig23-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+                  </marker>
+                  <marker id="p1-fig23-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+                  </marker>
+                </defs>
+                <!-- Top: Wave rays, wavefronts & leading wave front -->
+                <text x="10" y="15" class="svg-label svg-label--thm">① 波线 ⊥ 波面，最前沿为波前</text>
+                <!-- Concentric arcs centered at (30, 74) -->
+                <path d="M 76 42 A 56 56 0 0 1 76 106" class="svg-curve-def"/>
+                <path d="M 106 32 A 86 86 0 0 1 106 116" class="svg-curve-def"/>
+                <path d="M 138 24 A 118 118 0 0 1 138 122" class="svg-curve-eg" stroke-width="2.2"/>
+                <!-- Diverging wave rays -->
+                <line x1="48" y1="62" x2="154" y2="30" class="svg-curve-thm" stroke-width="1.3" marker-end="url(#p1-fig23-arr-thm)"/>
+                <line x1="50" y1="74" x2="168" y2="74" class="svg-curve-thm" stroke-width="1.3" marker-end="url(#p1-fig23-arr-thm)"/>
+                <line x1="48" y1="86" x2="154" y2="114" class="svg-curve-thm" stroke-width="1.3" marker-end="url(#p1-fig23-arr-thm)"/>
+                <text x="174" y="78" class="svg-label svg-label--thm">波线</text>
+                <text x="106" y="28" text-anchor="middle" class="svg-label svg-label--def">波面</text>
+                <text x="150" y="102" class="svg-label svg-label--eg">波前</text>
+
+                <line x1="10" y1="126" x2="216" y2="126" class="svg-grid"/>
+
+                <!-- Bottom: Propagating wave coordinate (P at a, B at x) -->
+                <text x="10" y="143" class="svg-label svg-label--def">② 沿 +x 传播：P(a) → B(x)</text>
+                <line x1="20" y1="184" x2="210" y2="184" class="svg-axis" marker-end="url(#p1-fig23-axis)"/>
+                <line x1="36" y1="196" x2="36" y2="148" class="svg-axis" marker-end="url(#p1-fig23-axis)"/>
+                <text x="206" y="198" class="svg-label-math">X</text>
+                <text x="26" y="155" class="svg-label-math">Y</text>
+                <line x1="84" y1="158" x2="140" y2="158" class="svg-curve-eg" marker-end="url(#p1-fig23-arr-eg)"/>
+                <text x="112" y="153" text-anchor="middle" class="svg-label svg-label--eg">波速 u</text>
+                <circle cx="96" cy="184" r="3" class="svg-dot"/>
+                <circle cx="164" cy="184" r="3" class="svg-dot"/>
+                <text x="96" y="177" text-anchor="middle" class="svg-label svg-label--thm">P (a)</text>
+                <text x="164" y="177" text-anchor="middle" class="svg-label svg-label--def">B (x)</text>
+                <text x="130" y="198" text-anchor="middle" class="svg-label-muted">传播时延 (x−a)/u</text>
+              </svg>
+              <figcaption>图 23：波线/波面/波前关系与沿 $+x$ 传播波函数坐标</figcaption>
+            </figure>
             <strong>平面简谐波</strong> <span class="anno">（固体才传横波；波线垂直波面；$\omega=\frac{2\pi}{T},\ uT=\lambda,\ k=\frac{2\pi}{\lambda}$）</span>
             $$y(x,t)=A\cos\!\left[\omega\!\left(t-\frac{x}{u}\right)+\varphi\right]=A\cos\!\left[2\pi\!\left(\frac{t}{T}-\frac{x}{\lambda}\right)+\varphi\right]=A\cos(\omega t-kx+\varphi).$$
             <ul class="outline">
@@ -708,26 +1512,31 @@
         </ul>
 
         <figure class="svg-figure svg-figure--framed">
-          <svg viewBox="0 0 600 180" role="img" aria-label="驻波波形、波腹与波节分布示意图">
-            <line x1="36" y1="92" x2="568" y2="92" class="svg-axis"/>
-            <text x="574" y="96" class="svg-label-math">x</text>
-            <line x1="120" y1="24" x2="120" y2="152" class="svg-grid"/>
-            <line x1="280" y1="24" x2="280" y2="152" class="svg-grid"/>
-            <line x1="440" y1="24" x2="440" y2="152" class="svg-grid"/>
-            <path d="M 40 36 Q 80 36 120 92 T 200 148 T 280 92 T 360 36 T 440 92 T 520 148" class="svg-curve-thm"/>
-            <path d="M 40 148 Q 80 148 120 92 T 200 36 T 280 92 T 360 148 T 440 92 T 520 36" class="svg-curve-warn"/>
-            <circle cx="120" cy="92" r="4" class="svg-dot"/>
-            <circle cx="280" cy="92" r="4" class="svg-dot"/>
-            <circle cx="440" cy="92" r="4" class="svg-dot"/>
-            <text x="200" y="24" text-anchor="middle" class="svg-label svg-label--def">波腹 (|cos kx|=1)</text>
-            <text x="360" y="24" text-anchor="middle" class="svg-label svg-label--def">波腹</text>
-            <text x="120" y="168" text-anchor="middle" class="svg-label svg-label--thm">波节 λ/4</text>
-            <text x="280" y="168" text-anchor="middle" class="svg-label svg-label--thm">波节 3λ/4</text>
-            <text x="440" y="168" text-anchor="middle" class="svg-label svg-label--thm">波节 5λ/4</text>
-            <line x1="120" y1="128" x2="280" y2="128" class="svg-curve-eg"/>
-            <text x="200" y="122" text-anchor="middle" class="svg-label svg-label--eg">相邻波节间距 λ/2</text>
+          <svg viewBox="0 0 600 198" role="img" aria-label="驻波波形、波腹与波节分布示意图">
+            <defs>
+              <marker id="p1-fig24-arr-eg" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+              </marker>
+            </defs>
+            <line x1="36" y1="90" x2="568" y2="90" class="svg-axis"/>
+            <text x="574" y="94" class="svg-label-math">x</text>
+            <line x1="120" y1="24" x2="120" y2="170" class="svg-grid"/>
+            <line x1="280" y1="24" x2="280" y2="170" class="svg-grid"/>
+            <line x1="440" y1="24" x2="440" y2="170" class="svg-grid"/>
+            <path d="M 40 34 Q 80 34 120 90 T 200 146 T 280 90 T 360 34 T 440 90 T 520 146" class="svg-curve-thm"/>
+            <path d="M 40 146 Q 80 146 120 90 T 200 34 T 280 90 T 360 146 T 440 90 T 520 34" class="svg-curve-warn"/>
+            <circle cx="120" cy="90" r="4" class="svg-dot"/>
+            <circle cx="280" cy="90" r="4" class="svg-dot"/>
+            <circle cx="440" cy="90" r="4" class="svg-dot"/>
+            <text x="200" y="22" text-anchor="middle" class="svg-label svg-label--def">波腹 (|cos kx|=1)</text>
+            <text x="360" y="22" text-anchor="middle" class="svg-label svg-label--def">波腹</text>
+            <text x="120" y="186" text-anchor="middle" class="svg-label svg-label--thm">波节 λ/4</text>
+            <text x="280" y="186" text-anchor="middle" class="svg-label svg-label--thm">波节 3λ/4</text>
+            <text x="440" y="186" text-anchor="middle" class="svg-label svg-label--thm">波节 5λ/4</text>
+            <line x1="124" y1="162" x2="276" y2="162" class="svg-curve-eg" marker-start="url(#p1-fig24-arr-eg)" marker-end="url(#p1-fig24-arr-eg)"/>
+            <text x="200" y="157" text-anchor="middle" class="svg-label svg-label--eg">相邻波节间距 λ/2</text>
           </svg>
-          <figcaption>图 2：驻波相隔 $T/2$ 的两瞬时波形，波节两侧反相</figcaption>
+          <figcaption>图 24：驻波相隔 $T/2$ 的两瞬时波形，波节两侧反相</figcaption>
         </figure>
       </section>
 
@@ -876,36 +1685,57 @@
         </ul>
 
         <figure class="svg-figure svg-figure--framed">
-          <svg viewBox="0 0 560 225" role="img" aria-label="卡诺正循环 p-V 图与吸放热过程示意图">
+          <svg viewBox="0 0 560 228" role="img" aria-label="卡诺可逆正循环 p-V 图：两等温线与两更陡绝热线均向原点下凹">
             <defs>
-              <marker id="arrow-carnot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <marker id="p1-fig25-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+              </marker>
+              <marker id="p1-fig25-arr-eg" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+              </marker>
+              <marker id="p1-fig25-arr-thm" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                 <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
               </marker>
+              <marker id="p1-fig25-arr-def" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--def)"/>
+              </marker>
             </defs>
-            <line x1="76" y1="186" x2="490" y2="186" class="svg-axis"/>
-            <line x1="76" y1="186" x2="76" y2="24" class="svg-axis"/>
-            <text x="498" y="190" class="svg-label-math">V</text>
-            <text x="68" y="18" class="svg-label-math">p</text>
-            <path d="M 145 48 Q 225 66 305 90 Q 345 128 395 150 Q 290 144 215 122 Q 175 88 145 48 Z" class="svg-fill-thm" stroke="none"/>
-            <path d="M 145 48 Q 225 66 305 90" class="svg-curve-eg" marker-end="url(#arrow-carnot)"/>
-            <path d="M 305 90 Q 345 128 395 150" class="svg-curve-thm" marker-end="url(#arrow-carnot)"/>
-            <path d="M 395 150 Q 290 144 215 122" class="svg-curve-def" marker-end="url(#arrow-carnot)"/>
-            <path d="M 215 122 Q 175 88 145 48" class="svg-curve-thm" marker-end="url(#arrow-carnot)"/>
-            <circle cx="145" cy="48" r="3.5" class="svg-dot"/>
-            <circle cx="305" cy="90" r="3.5" class="svg-dot"/>
-            <circle cx="395" cy="150" r="3.5" class="svg-dot"/>
-            <circle cx="215" cy="122" r="3.5" class="svg-dot"/>
-            <text x="134" y="44" text-anchor="end" class="svg-label">1</text>
-            <text x="316" y="86" class="svg-label">2</text>
-            <text x="406" y="156" class="svg-label">3</text>
-            <text x="204" y="132" text-anchor="end" class="svg-label">4</text>
-            <text x="242" y="54" class="svg-label svg-label--eg">等温膨胀 T_h（吸热 Q₁）</text>
-            <text x="364" y="114" class="svg-label svg-label--thm">绝热膨胀（Q=0）</text>
-            <text x="308" y="168" text-anchor="middle" class="svg-label svg-label--def">等温压缩 T_c（放热 Q₂）</text>
+            <!-- Axes -->
+            <line x1="76" y1="194" x2="504" y2="194" class="svg-axis" marker-end="url(#p1-fig25-axis)"/>
+            <line x1="76" y1="194" x2="76" y2="18" class="svg-axis" marker-end="url(#p1-fig25-axis)"/>
+            <text x="512" y="198" class="svg-label-math">V</text>
+            <text x="64" y="22" class="svg-label-math">p</text>
+            <!-- Shaded cycle area: all 4 branches strictly concave upward (bowing toward origin) -->
+            <path d="M 145 42 Q 212 82 305 92 Q 344 139 410 162 Q 296 156 210 128 Q 166 96 145 42 Z" class="svg-fill-thm" stroke="none"/>
+            <!-- Branch 1->2: Isothermal expansion (T_h, concave upward) -->
+            <path d="M 145 42 Q 212 82 305 92" class="svg-curve-eg"/>
+            <line x1="215" y1="73.5" x2="225" y2="76.5" class="svg-curve-eg" marker-end="url(#p1-fig25-arr-eg)"/>
+            <!-- Branch 2->3: Adiabatic expansion (steeper, concave upward) -->
+            <path d="M 305 92 Q 344 139 410 162" class="svg-curve-thm"/>
+            <line x1="348" y1="131" x2="356" y2="136.5" class="svg-curve-thm" marker-end="url(#p1-fig25-arr-thm)"/>
+            <!-- Branch 3->4: Isothermal compression (T_c, concave upward) -->
+            <path d="M 410 162 Q 296 156 210 128" class="svg-curve-def"/>
+            <line x1="308" y1="152" x2="298" y2="150" class="svg-curve-def" marker-end="url(#p1-fig25-arr-def)"/>
+            <!-- Branch 4->1: Adiabatic compression (steeper, concave upward) -->
+            <path d="M 210 128 Q 166 96 145 42" class="svg-curve-thm"/>
+            <line x1="174" y1="94" x2="169" y2="85" class="svg-curve-thm" marker-end="url(#p1-fig25-arr-thm)"/>
+            <!-- State nodes 1, 2, 3, 4 -->
+            <circle cx="145" cy="42" r="3.6" class="svg-dot"/>
+            <circle cx="305" cy="92" r="3.6" class="svg-dot"/>
+            <circle cx="410" cy="162" r="3.6" class="svg-dot"/>
+            <circle cx="210" cy="128" r="3.6" class="svg-dot"/>
+            <text x="134" y="42" text-anchor="end" class="svg-label">1</text>
+            <text x="316" y="88" class="svg-label">2</text>
+            <text x="421" y="166" class="svg-label">3</text>
+            <text x="198" y="138" text-anchor="end" class="svg-label">4</text>
+            <!-- Process labels -->
+            <text x="242" y="58" class="svg-label svg-label--eg">等温膨胀 T<tspan dy="2" font-size="9">h</tspan><tspan dy="-2">（吸热 Q₁）</tspan></text>
+            <text x="372" y="122" class="svg-label svg-label--thm">绝热膨胀（Q=0）</text>
+            <text x="312" y="177" text-anchor="middle" class="svg-label svg-label--def">等温压缩 T<tspan dy="2" font-size="9">c</tspan><tspan dy="-2">（放热 Q₂）</tspan></text>
             <text x="116" y="102" text-anchor="middle" class="svg-label svg-label--thm">绝热压缩</text>
-            <text x="262" y="112" text-anchor="middle" class="svg-label-muted">净功 A = Q₁ − Q₂</text>
+            <text x="264" y="120" text-anchor="middle" class="svg-label-muted">净功 A = Q₁ − Q₂</text>
           </svg>
-          <figcaption>图 3：可逆卡诺正循环 $p\text{-}V$ 图（$|\frac{dp}{dV}|_{\text{绝热}}=\gamma|\frac{dp}{dV}|_{\text{等温}}$）</figcaption>
+          <figcaption>图 25：可逆卡诺正循环 $p\text{-}V$ 图（四支均向原点下凹，绝热线较等温线更陡）</figcaption>
         </figure>
       </section>
 

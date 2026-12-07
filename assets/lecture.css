@@ -956,6 +956,14 @@
     }
 
     /* Inline SVG figures */
+    .margin-anchor {
+      display: block;
+      height: 0;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
     .svg-figure {
       margin: 1rem 0 1.25rem;
       text-align: center;
@@ -966,6 +974,50 @@
       border: 1px solid var(--hairline);
       border-radius: 6px;
     }
+    .svg-figure--margin {
+      margin: 0.9rem auto 1.15rem;
+      max-width: 360px;
+    }
+    .svg-figure--margin figcaption {
+      font-size: 0.78rem;
+      line-height: 1.48;
+      margin-top: 0.42rem;
+    }
+    .split-note-side .svg-figure {
+      margin: 0.35rem 0 0;
+    }
+    .split-note-side .svg-figure--framed {
+      padding: 10px 11px 8px;
+    }
+    .split-note-side .svg-figure figcaption {
+      font-size: 0.78rem;
+      line-height: 1.48;
+      margin-top: 0.38rem;
+    }
+    @media (min-width: 960px) {
+      .svg-figure--margin {
+        position: absolute;
+        left: calc(100% + var(--col-gap));
+        width: var(--sidenote-width);
+        max-width: none;
+        margin: 0;
+      }
+      .lecture-section .svg-figure--margin {
+        left: auto;
+        right: 0;
+      }
+      .svg-figure--margin.svg-figure--framed {
+        padding: 10px 11px 8px;
+      }
+      :is(details, .knot, .yourturn, .selftest, .note, .quoted, table, .split-note) .svg-figure--margin {
+        position: static;
+        left: auto;
+        right: auto;
+        width: auto;
+        max-width: 380px;
+        margin: 0.85rem auto 1rem;
+      }
+    }
     .svg-figure svg {
       display: block;
       max-width: 100%;
@@ -975,6 +1027,7 @@
     }
     .svg-axis { stroke: var(--muted); stroke-width: 1.25; fill: none; }
     .svg-grid { stroke: var(--hairline); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+    .svg-curve-muted { stroke: var(--muted); stroke-width: 1.4; fill: none; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
     .svg-curve-thm { stroke: var(--thm); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .svg-curve-def { stroke: var(--def); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .svg-curve-eg { stroke: var(--eg); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -982,6 +1035,7 @@
     .svg-fill-thm { fill: var(--thm-tint); stroke: var(--thm); stroke-width: 1.3; }
     .svg-fill-def { fill: var(--def-tint); stroke: var(--def); stroke-width: 1.3; }
     .svg-fill-eg { fill: var(--eg-tint); stroke: var(--eg); stroke-width: 1.3; }
+    .svg-fill-warn { fill: rgba(99, 80, 168, 0.09); stroke: var(--warn); stroke-width: 1.3; }
     .svg-node { fill: var(--surface-raised); stroke: var(--thm); stroke-width: 1.8; }
     .svg-node--def { stroke: var(--def); }
     .svg-node--eg { stroke: var(--eg); }
@@ -1221,6 +1275,7 @@
       }
       .katex-display, .table-wrap, pre { mask: none !important; overflow: visible; }
       .sidenote { position: static; display: block; width: auto; margin: 0.4em 0; padding: 0 0 0 10pt; border: none; border-left: 1pt solid var(--hairline); background: none; }
+      .svg-figure--margin { position: static !important; left: auto !important; right: auto !important; top: auto !important; width: auto !important; max-width: 280pt; margin: 0.65em auto !important; }
     }
     /* Multi-course hub & cross-page navigation */
     .toc-nav-hub {
