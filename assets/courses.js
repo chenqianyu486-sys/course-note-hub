@@ -38,6 +38,49 @@ window.COURSE_HUB_CATALOG = [
     ]
   },
   {
+    id: "physics-2",
+    category: "物理",
+    course: "大学物理（甲）Ⅱ",
+    title: "大学物理（甲）Ⅱ 课程笔记",
+    shortTitle: "大学物理（甲）Ⅱ 笔记",
+    path: "notes/physics-2.html",
+    date: "2026-12-19",
+    summary: "静电场、电介质与稳恒电流、恒定磁场与磁介质、电磁感应、麦克斯韦方程组与电磁波、几何光学以及波动光学（干涉、衍射、偏振），附 18 幅 SVG 配图与 14 道精选作业及期中典型题解答",
+    sections: [
+      { label: "1 静电场", hash: "#sec-1" },
+      { label: "2 电介质与电容", hash: "#sec-2" },
+      { label: "3 稳恒电流", hash: "#sec-3" },
+      { label: "4 恒定磁场与磁介质", hash: "#sec-4" },
+      { label: "5 电磁感应", hash: "#sec-5" },
+      { label: "6 电磁场与电磁波", hash: "#sec-6" },
+      { label: "7 几何光学", hash: "#sec-7" },
+      { label: "8 波动光学：光的干涉", hash: "#sec-8" },
+      { label: "9 波动光学：衍射与偏振", hash: "#sec-9" },
+      { label: "10 作业精选与期中典型题", hash: "#sec-10" }
+    ]
+  },
+  {
+    id: "circuits",
+    category: "电子",
+    course: "电子电路基础",
+    title: "电子电路基础 课程笔记",
+    shortTitle: "电子电路基础 笔记",
+    path: "notes/circuits.html",
+    date: "2026-12-19",
+    summary: "电路等效变换、正弦相量与最大功率传输、一二阶动态电路时域分析、理想运放、二极管与整流稳压、BJT/MOSFET 直流偏置与小信号模型、频率响应与波特图及米勒效应，附 14 道精选作业题解答",
+    sections: [
+      { label: "1 电路的等效变换", hash: "#sec-1" },
+      { label: "2 正弦电路的相量分析", hash: "#sec-2" },
+      { label: "3 动态电路的时域分析", hash: "#sec-3" },
+      { label: "4 运算放大器", hash: "#sec-4" },
+      { label: "5 二极管", hash: "#sec-5" },
+      { label: "6 双极型晶体管（BJT）", hash: "#sec-6" },
+      { label: "7 场效应晶体管（MOSFET）", hash: "#sec-7" },
+      { label: "8 频率响应与滤波器", hash: "#sec-8" },
+      { label: "9 作业精选", hash: "#sec-9" }
+    ]
+  },
+  {
     id: "complex-analysis",
     category: "数学",
     course: "复变函数与积分变换",
@@ -59,22 +102,43 @@ window.COURSE_HUB_CATALOG = [
     ]
   },
   {
-    id: "pde-quiz-review",
+    id: "probability",
+    category: "数学",
+    course: "概率论与数理统计",
+    title: "概率论与数理统计 课程笔记",
+    shortTitle: "概率论与数理统计 笔记",
+    path: "notes/probability.html",
+    date: "2026-12-19",
+    summary: "经典概率与贝叶斯、一维与多元分布及卷积、数字特征与多元正态、大数定律与 CLT、三大抽样分布、矩估计/MLE/区间估计、假设检验与 14 道作业精选",
+    sections: [
+      { label: "1 经典概率与条件概率", hash: "#sec-1" },
+      { label: "2 一维随机变量及其分布", hash: "#sec-2" },
+      { label: "3 多元随机变量及其分布", hash: "#sec-3" },
+      { label: "4 数字特征与常用分布性质", hash: "#sec-4" },
+      { label: "5 大数定律与中心极限定理", hash: "#sec-5" },
+      { label: "6 抽样分布与参数估计", hash: "#sec-6" },
+      { label: "7 假设检验", hash: "#sec-7" },
+      { label: "8 作业精选", hash: "#sec-8" }
+    ]
+  },
+  {
+    id: "pde",
     category: "数学",
     course: "偏微分方程",
-    title: "偏微分方程（PDE）小测复习手册",
-    shortTitle: "PDE 小测复习手册",
-    path: "notes/pde-quiz-review.html",
-    date: "2026-12-05",
-    summary: "莱布尼茨公式、化标准型、行波法、分离变量、ODE 级数解、Bessel 与 Legendre 方程",
+    title: "偏微分方程 课程笔记",
+    shortTitle: "偏微分方程 笔记",
+    path: "notes/pde.html",
+    date: "2026-12-19",
+    summary: "莱布尼茨公式、二阶线性 PDE 分类与化标准型、行波法与延拓法、分离变量法与 S-L 固有值、ODE 级数解与 Frobenius 定理、Bessel/Legendre 方程、Fourier 积分变换与热核公式，附五次作业精选 12 题解答",
     sections: [
-      { label: "1 莱布尼茨公式", hash: "#sec-1" },
+      { label: "1 微积分基础", hash: "#sec-1" },
       { label: "2 叠加原理与化标准型", hash: "#sec-2" },
-      { label: "3 行波法与延拓法", hash: "#sec-3" },
-      { label: "4 分离变量法与共振", hash: "#sec-4" },
-      { label: "5 ODE 级数解", hash: "#sec-5" },
-      { label: "6 Bessel 与 Legendre", hash: "#sec-6" },
-      { label: "7 要点核对与自测题", hash: "#sec-7" }
+      { label: "3 行波法", hash: "#sec-3" },
+      { label: "4 分离变量法", hash: "#sec-4" },
+      { label: "5 常微分方程的级数解", hash: "#sec-5" },
+      { label: "6 Bessel 方程与 Legendre 方程", hash: "#sec-6" },
+      { label: "7 Fourier 积分变换法", hash: "#sec-7" },
+      { label: "8 作业精选", hash: "#sec-8" }
     ]
   },
   {

@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大学物理（甲）Ⅱ 课程笔记</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/lecture.css">
+</head>
+<body class="mode-concise" data-note-id="physics-2" data-root-prefix="../">
+  <a class="skip-link" href="#lectureMain">跳至正文</a>
+  <div class="read-progress" aria-hidden="true"></div>
+  <div class="mobile-bar">
+    <span class="mobile-bar-title">大学物理（甲）Ⅱ</span>
+    <div class="mobile-bar-actions"><a class="toc-btn" href="../index.html" style="text-decoration:none;display:inline-flex;align-items:center;">主页</a><button class="toc-btn" type="button" id="tocToggle" aria-expanded="false" aria-controls="tocRail">目录</button></div>
+  </div>
+  <div class="toc-backdrop" id="tocBackdrop"></div>
+  <div class="toc-hover-zone" id="tocHoverZone">
+    <button class="toc-edge-tab" type="button" id="tocEdgeTab" aria-label="展开目录" title="展开目录">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <aside class="toc-rail" id="tocRail" aria-label="文档目录">
+    <div class="toc-nav-hub">
+      <a class="toc-home-link" href="../index.html">← 返回课程主页</a>
+      <details class="toc-course-switcher">
+        <summary>切换课程</summary>
+        <ul class="toc-course-list" id="tocCourseList">
+          <li><a href="../notes/physics-2.html" aria-current="page">大学物理（甲）Ⅱ 笔记<span class="toc-course-meta">物理 · 2026-12-19</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <div class="toc-header">
+      <div class="toc-heading">本页目录</div>
+      <button class="toc-collapse-btn" type="button" id="tocCollapseBtn" aria-label="收起目录" title="收起目录" aria-expanded="true" aria-controls="tocRail">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2.5" width="12" height="11" rx="1.8"/>
+          <line x1="6" y1="2.5" x2="6" y2="13.5"/>
+          <polyline class="toc-collapse-arrow" points="10.5,6.2 8.7,8 10.5,9.8"/>
+        </svg>
+        <span class="toc-collapse-label">收起</span>
+      </button>
+    </div>
+    <nav aria-label="章节导航">
+      <ul class="toc-list" id="tocList"></ul>
+    </nav>
+    <div class="toc-footer">
+      <a class="toc-top-link" id="tocTopLink" href="#lectureMain">↑ 返回顶部</a>
+    </div>
+  </aside>
+
+  <div class="page-shell">
+    <main class="lecture-main" id="lectureMain" tabindex="-1">
+      <nav class="site-breadcrumb" aria-label="位置导航">
+        <a href="../index.html">课程主页</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span>大学物理（甲）Ⅱ</span>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-current">课程笔记</span>
+      </nav>
+      <header class="note-header">
+        <h1 class="note-header-title">大学物理（甲）Ⅱ</h1>
+        <div class="note-header-meta">
+          <span><span class="tag tag--thm">物理</span>大二秋冬 · 手写笔记</span>
+          <span>OneNote 原稿 20 页</span>
+          <span>2026-12-19</span>
+        </div>
+      </header>
+
+      <!-- ==================== 1 静电场 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-1"><span class="sec-num">1</span>静电场</h1>
+
+        <h2 id="sec-1-1">1.1 电荷性质、库仑定律与电场强度</h2>
+        <p>电荷具有三条基本属性：</p>
+        <ul class="outline">
+          <li><span class="mark-key">电荷守恒</span>：孤立系统电荷代数和不变。</li>
+          <li><span class="mark-key">电荷量子化</span>：一切电荷量为元电荷 $e$ 的整数倍。</li>
+          <li><span class="mark-key">相对论不变性</span>：电荷量与参考系运动状态无关。</li>
+        </ul>
+        <p>真空中静止点电荷间的相互作用服从库仑定律，并由此引入描述场强弱的矢量场 $\vec{E}$。</p>
+
+        <figure class="svg-figure svg-figure--margin svg-figure--framed">
+          <svg viewBox="0 0 224 152" width="224" height="152" role="img" aria-label="电偶极子及其电偶极矩方向示意图">
+            <defs>
+              <marker id="p2-fig1-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+              <marker id="p2-fig1-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+              </marker>
+            </defs>
+            <line x1="20" y1="84" x2="204" y2="84" class="svg-axis" marker-end="url(#p2-fig1-arr-muted)"/>
+            <line x1="112" y1="130" x2="112" y2="20" class="svg-axis" marker-end="url(#p2-fig1-arr-muted)"/>
+            <circle cx="62" cy="84" r="10" class="svg-fill-thm"/>
+            <text x="62" y="88" text-anchor="middle" class="svg-label svg-label--thm">−</text>
+            <text x="58" y="66" text-anchor="middle" class="svg-label-math">-q</text>
+            <circle cx="162" cy="84" r="10" class="svg-fill-eg"/>
+            <text x="162" y="88" text-anchor="middle" class="svg-label svg-label--eg">+</text>
+            <text x="166" y="66" text-anchor="middle" class="svg-label-math">+q</text>
+            <line x1="76" y1="108" x2="148" y2="108" class="svg-curve-thm" marker-end="url(#p2-fig1-arr-thm)"/>
+            <text x="112" y="124" text-anchor="middle" class="svg-label svg-label--thm">pₑ = q l（−q → +q）</text>
+            <text x="200" y="98" text-anchor="end" class="svg-label-math">x</text>
+            <text x="120" y="28" class="svg-label-math">y</text>
+          </svg>
+          <figcaption>图 1-1 电偶极子与电偶极矩方向</figcaption>
+        </figure>
+
+        <ul class="outline">
+          <li><strong>库仑定律</strong>：真空中点电荷 $q_1$ 对 $q_2$ 的作用力为
+            $$\vec{F}_{12} = k\frac{q_1 q_2}{r_{12}^2}\hat{r}_{12} = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r_{12}^2}\hat{r}_{12}$$
+            <span class="anno anno--block">其中 $\hat{r}_{12}$ 由施力电荷 $q_1$ 指向受力电荷 $q_2$，$\varepsilon_0 \approx 8.854 \times 10^{-12}\ \mathrm{F/m}$。</span>
+          </li>
+          <li><strong>电场强度与受力</strong>：以试探电荷 $q_0$ 定义 $\vec{E} = \vec{F}/q_0$（单位 $\mathrm{N/C}$ 或 $\mathrm{V/m}$），一般电荷受力 $\vec{F} = q\vec{E}$。<span class="line-break">点电荷在矢径 $\vec{r}$ 处产生的场强及其直角坐标分解（场点 $(x,y,z)$，源点 $(x_0,y_0,z_0)$）：</span>
+            $$\vec{E} = \frac{1}{4\pi\varepsilon_0}\frac{q}{r^2}\hat{r} = \frac{1}{4\pi\varepsilon_0}\frac{q}{r^3}\vec{r} \implies \begin{cases} E_x = \dfrac{1}{4\pi\varepsilon_0}\dfrac{q(x - x_0)}{r^3} \\[10pt] E_y = \dfrac{1}{4\pi\varepsilon_0}\dfrac{q(y - y_0)}{r^3} \\[10pt] E_z = \dfrac{1}{4\pi\varepsilon_0}\dfrac{q(z - z_0)}{r^3} \end{cases}$$
+          </li>
+          <li><strong>连续分布电荷的场强叠加</strong>：
+            $$d\vec{E} = \frac{1}{4\pi\varepsilon_0}\frac{dq}{r^2}\hat{r}, \qquad \vec{E} = \int d\vec{E}$$
+            <ul class="outline">
+              <li>不同分布方式的电荷元：
+                $$dq = \begin{cases} \lambda\,dl & \text{（线分布）} \\[4pt] \sigma\,dS & \text{（面分布）} \\[4pt] \rho\,dV & \text{（体分布）} \end{cases}$$
+              </li>
+              <li>按直角坐标分量积分：
+                $$\begin{cases} E_x = \dfrac{1}{4\pi\varepsilon_0}\displaystyle\int \frac{(x - x_0)\,dq}{r^3} \\[10pt] E_y = \dfrac{1}{4\pi\varepsilon_0}\displaystyle\int \frac{(y - y_0)\,dq}{r^3} \\[10pt] E_z = \dfrac{1}{4\pi\varepsilon_0}\displaystyle\int \frac{(z - z_0)\,dq}{r^3} \end{cases}$$
+              </li>
+              <li>连续带电体间的静电力同样按双电荷元叠加：$d\vec{F} = \dfrac{1}{4\pi\varepsilon_0}\dfrac{dq_1\,dq_2}{r^2}\hat{r}$。</li>
+            </ul>
+          </li>
+          <li><strong>均匀带电球壳与电偶极子</strong>：
+            <ul class="outline">
+              <li>半径 $R$、电量 $Q$ 的均匀带电球壳：壳外 $\vec{E} = \dfrac{Q}{4\pi\varepsilon_0 r^2}\hat{r}$（等效于球心点电荷），壳内 $\vec{E} = \vec{0}$。</li>
+              <li>电偶极子：间距为 $l$ 的等量异号点电荷 $(-q,+q)$，定义电偶极矩 $\vec{p}_e = q\vec{l}$，方向由负电荷指向正电荷。</li>
+            </ul>
+          </li>
+          <li><strong>电场线</strong>：曲线上每一点的切线方向给出该点 $\vec{E}$ 的方向，疏密反映场强大小。<span class="line-break">静电场电场线起于正电荷（或无穷远）、止于负电荷（或无穷远），不相交、不闭合。</span></li>
+        </ul>
+
+        <div class="note">
+          <div class="note-lead">场强叠加原理求解步骤</div>
+          <ol class="outline">
+            <li><span class="step-mark">1°</span>选取合适的坐标系，优先分析几何与电荷分布的对称性；</li>
+            <li><span class="step-mark">2°</span>选取恰当的电荷元并写出电量 $dq$（避免不必要的多重积分，必要时选取已知场强的线元或环元）；</li>
+            <li><span class="step-mark">3°</span>写出 $d\vec{E}$ 的大小与方向，并将其投影到各坐标轴上；</li>
+            <li><span class="step-mark">4°</span>利用对称性消去抵消分量，对非零分量逐一积分并合成总场强 $\vec{E}$。</li>
+          </ol>
+        </div>
+
+        <h2 id="sec-1-2">1.2 电通量、高斯定理与环路定理</h2>
+        <p>电通量 $\Phi_e = \iint_S \vec{E}\cdot d\vec{S} = \iint_S E\cos\theta\,dS$ 是 $\vec{E}$ 穿过曲面 $S$ 的第二类曲面积分。</p>
+        <p>对于闭合曲面，约定法向量 $d\vec{S}$ 由内向外为正。<span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">!</button><span class="sidenote"><span class="sidenote-symbol">!</span> 立体角 $d\Omega = dS_\perp / r^2$，任意闭合曲面对其内部一点张开的立体角恒为 $\oint_\Omega d\Omega = 4\pi$；对外点则为 $0$。</span></span></p>
+
+        <section class="knot knot--thm" id="thm-gauss-e">
+          <p><span class="knot-label">定理 1</span><span class="knot-title">（真空静电场高斯定理与环路定理）</span><span class="knot-dot">.</span> 真空中穿过任意闭合曲面 $S$ 的电通量等于该曲面内所包围电荷代数和除以 $\varepsilon_0$。</p>
+          <p>同时，静电场沿任意闭合路径 $C$ 的环量为零：</p>
+          $$\begin{cases} \displaystyle\oint_S \vec{E}\cdot d\vec{S} = \frac{1}{\varepsilon_0}\sum_{i} q_i = \frac{1}{\varepsilon_0}\iiint_V \rho\,dV & \text{（高斯定理）} \\[10pt] \displaystyle\oint_C \vec{E}\cdot d\vec{l} = 0 & \text{（环路定理）} \end{cases}$$
+        </section>
+
+        <div class="proof">
+          <p><span class="proof-label">Proof.</span> 以闭合曲面内单一点电荷 $q$ 为例，借助立体角定义：</p>
+          $$\Phi_e = \oint_S \vec{E}\cdot d\vec{S} = \oint_\Omega \frac{q}{4\pi\varepsilon_0 r^2}\cdot r^2\,d\Omega = \frac{q}{4\pi\varepsilon_0}\cdot 4\pi = \frac{q}{\varepsilon_0}$$
+          <p>若 $q$ 位于曲面外，同一束微元锥面穿入与穿出产生的通量符号相反、总立体角为 $0$，贡献为零；再由叠加原理对所有电荷求和即得高斯定理。</p>
+          <p><span class="warn">闭合面内电通量只与内部电荷有关，但闭合面上某点的 $\vec{E}$ 由内外全部电荷共同决定。</span><span class="qed" aria-hidden="true"></span></p>
+        </div>
+
+        <h2 id="sec-1-3">1.3 电势与电势梯度</h2>
+        <p>环路定理表明静电场是保守力场，因此可引入标量电势 $\varphi$（或 $V$）。取无穷远为电势零点时，空间某点的电势与两点间电势差分别为：</p>
+        $$\varphi(\vec{r}) = \int_{\vec{r}}^{\infty} \vec{E}\cdot d\vec{l}, \qquad V_A - V_B = \int_{A}^{B} \vec{E}\cdot d\vec{l}$$
+
+        <figure class="svg-figure svg-figure--margin svg-figure--framed">
+          <svg viewBox="0 0 224 166" width="224" height="166" role="img" aria-label="同心球壳分层高斯面与电场分布示意图">
+            <defs>
+              <marker id="p2-fig2-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+            </defs>
+            <circle cx="112" cy="80" r="56" class="svg-fill-def"/>
+            <circle cx="112" cy="80" r="30" fill="var(--bg)" stroke="var(--def)" stroke-width="1.3"/>
+            <circle cx="112" cy="80" r="44" class="svg-curve-warn"/>
+            <circle cx="112" cy="80" r="68" class="svg-curve-muted"/>
+            <line x1="112" y1="80" x2="142" y2="80" class="svg-axis"/>
+            <line x1="112" y1="80" x2="112" y2="24" class="svg-axis"/>
+            <line x1="112" y1="80" x2="160" y2="48" class="svg-curve-thm" marker-end="url(#p2-fig2-arr-thm)"/>
+            <text x="128" y="76" class="svg-label-math">r₁</text>
+            <text x="98" y="42" class="svg-label-math">r₂</text>
+            <text x="150" y="64" class="svg-label svg-label--thm">r</text>
+            <text x="112" y="159" text-anchor="middle" class="svg-label-muted">由外向内分段积分求 V(r)</text>
+          </svg>
+          <figcaption>图 1-2 球壳电荷高斯面分层示意</figcaption>
+        </figure>
+
+        <ul class="outline">
+          <li><strong>点电荷电势</strong>（零点在无穷远）：$\varphi = \dfrac{q}{4\pi\varepsilon_0 r}$。<span class="line-break">多个电荷激发的电势满足标量叠加 $\varphi = \sum \varphi_i$ 或 $\varphi = \int \dfrac{dq}{4\pi\varepsilon_0 r}$。</span></li>
+          <li><strong>电势梯度关系</strong>：
+            $$\vec{E} = -\nabla\varphi = -\left(\frac{\partial\varphi}{\partial x}\vec{i} + \frac{\partial\varphi}{\partial y}\vec{j} + \frac{\partial\varphi}{\partial z}\vec{k}\right)$$
+            <span class="anno anno--block">电势梯度 $\nabla\varphi$ 指向电势上升最快的方向（即等势面法线方向），故场强 $\vec{E}$ 指向电势下降最快的方向且处处垂直于等势面。</span>
+          </li>
+          <li><strong>分层球壳求电势方法</strong>（球对称电荷分布）：
+            <ul class="outline">
+              <li>先由高斯定理按半径分区求出 $E(r)$；</li>
+              <li>再从参考零点（通常为 $\infty$）由外向内利用连续性逐层积分：$V(r) = V(r_k) + \int_r^{r_k} E(u)\,du$。</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 2 电介质与电容 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-2"><span class="sec-num">2</span>电介质与电容</h1>
+
+        <h2 id="sec-2-1">2.1 电容与静电能</h2>
+        <p>孤立导体或电容器的电容定义为 $C = Q/U$，仅取决于几何尺寸与极板间介质性质。由高斯定理求场强、再积分求电势差 $U$，即可得到三种典型几何构型的电容公式：</p>
+        $$C = \begin{cases} \dfrac{\varepsilon S}{d} & \text{（平行板电容器）} \\[10pt] \dfrac{4\pi\varepsilon}{\dfrac{1}{R_1} - \dfrac{1}{R_2}} & \text{（球壳形电容器）} \\[12pt] \dfrac{2\pi\varepsilon L}{\ln\dfrac{R_2}{R_1}} & \text{（圆柱形电容器）} \end{cases}$$
+        <p>电容器带电量为 $Q$、极板电压为 $U$ 时，储存的静电能为：</p>
+        $$W_e = \frac{1}{2}QU = \frac{1}{2}CU^2 = \frac{Q^2}{2C}$$
+
+        <h2 id="sec-2-2">2.2 电介质极化与有介质的高斯定理</h2>
+        <p>电介质置于外电场中会产生极化现象，其内部束缚电荷削弱总电场。</p>
+        <p>定义<span class="mark-key">相对介电常数</span> $\varepsilon_r = \varepsilon / \varepsilon_0 = 1 + \chi_e$，其中 $\varepsilon$ 为介电常数，$\chi_e$ 为无量纲电极化率。</p>
+
+        <ul class="outline">
+          <li><strong>电极化强度</strong> $\vec{P}$：单位体积内分子电偶极矩的矢量和；对于线性各向同性电介质，有<span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button><span class="sidenote"><span class="sidenote-symbol">?</span> 分析电容器插入电介质时，须先区分“断开电源（$Q$ 守恒）”与“保持接通电源（$U$ 恒定）”，两者能量变化符号相反。</span></span>
+            $$\vec{P} = \frac{\sum \vec{p}_i}{\Delta V} = \varepsilon_0 \chi_e \vec{E}$$
+          </li>
+          <li><strong>极化电荷面密度</strong>：介质表面单位面积上的束缚电荷等于极化强度在外法向上的投影
+            $$\sigma' = \vec{P}\cdot\hat{n}$$
+          </li>
+          <li><strong>均匀各向同性电介质中的场强</strong>：若外场 $\vec{E}_0$ 垂直于介质界面（如平行板间充满介质），总场强削弱为
+            $$E = \frac{E_0}{1 + \chi_e} = \frac{E_0}{\varepsilon_r}$$
+          </li>
+          <li><strong>电位移矢量与介质高斯定理</strong>：引入辅助场量 $\vec{D}$，对线性各向同性介质高斯定理仅与自由电荷 $q_i$ 有关：
+            $$\begin{aligned} \vec{D} &= \varepsilon_0\vec{E} + \vec{P} = \varepsilon_0\varepsilon_r\vec{E} = \varepsilon\vec{E} \\ \oint_S \vec{D}\cdot d\vec{S} &= \sum_i q_i \end{aligned}$$
+          </li>
+          <li><strong>电场能量密度与总能量</strong>：电场能量定域分布在场存在的空间中，
+            $$w_e = \frac{1}{2}\varepsilon E^2 = \frac{1}{2}\vec{D}\cdot\vec{E}, \qquad W_e = \iiint_V w_e\,dV$$
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 3 稳恒电流 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-3"><span class="sec-num">3</span>稳恒电流</h1>
+
+        <h2 id="sec-3-1">3.1 电流、电流密度与连续性方程</h2>
+        <p>单位时间通过导体横截面的电荷量定义为电流强度 $I = dq/dt$（单位 $\mathrm{A}$）。</p>
+        <p>若载流子电荷量为 $q$、数密度为 $n$、定向漂移速率为 $v_d$，则通过垂直面积元 $dS_\perp$ 的电流为 $dI = q n v_d\,dS_\perp$。</p>
+        <ul class="outline">
+          <li><strong>电流密度矢量</strong> $\vec{j}$：方向与正电荷定向移动方向一致（单位 $\mathrm{A/m^2}$），自由电子导电时 $\vec{j} = -en\vec{v}_d$。<span class="line-break">电流强度即 $\vec{j}$ 通过截面 $S$ 的通量：</span>
+            $$\vec{j} = \frac{dI}{dS_\perp}\hat{n}, \qquad dI = \vec{j}\cdot d\vec{S}, \qquad I = \iint_S \vec{j}\cdot d\vec{S}$$
+          </li>
+          <li><strong>电流连续性方程与稳恒条件</strong>：电荷守恒要求流出闭合曲面 $S$ 的电流等于其内电量减少率：
+            $$\oint_S \vec{j}\cdot d\vec{S} = -\frac{dq}{dt}$$
+            <ul class="outline">
+              <li><span class="anno">稳恒电流下电流密度矢量 $\vec{j}$ 不随时间变化，各处电荷分布恒定，从而 $\oint_S \vec{j}\cdot d\vec{S} = 0$。</span></li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="sec-3-2">3.2 欧姆定律、焦耳定律与电动势</h2>
+        <p>均匀柱状导体的电阻 $R = \rho l/S$（$\rho$ 为电阻率，单位 $\Omega\cdot\mathrm{m}$），定义电导率 $\gamma = 1/\rho$（单位 $\mathrm{S/m}$）。<span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button><span class="sidenote"><span class="sidenote-symbol">?</span> 稳恒回路中静电场环量为零；外电路电流沿电势降低方向流动，电源内部非静电力把正电荷推向高电势端。</span></span></p>
+        <ul class="outline">
+          <li><strong>欧姆定律微分形式</strong>：$\vec{j} = \gamma\vec{E}$ 或 $\vec{E} = \rho\vec{j}$。</li>
+          <li><strong>焦耳定律与热功率密度</strong>：积分形式为 $Q = I^2 Rt$；单位体积内的焦耳热功率密度为
+            $$w = \vec{j}\cdot\vec{E} = \gamma E^2 = j^2\rho \qquad (\mathrm{W/m^3})$$
+          </li>
+          <li><strong>非静电力与电动势</strong>：维持稳恒电流必须由电源内部非静电力场 $\vec{E}_k$ 做功。<span class="line-break">定义电动势为非静电力将单位正电荷由负极移至正极（或绕闭合回路一周）所做的功：</span>
+            $$\mathcal{E}_k = \frac{A_k}{q} = \int_{-}^{+}(\text{内}) \vec{E}_k\cdot d\vec{l} = \oint \vec{E}_k\cdot d\vec{l}$$
+            <span class="anno anno--block">电源内部同时存在静电场 $\vec{E}_0$ 与非静电力场 $\vec{E}_k$，总电流密度满足 $\vec{j} = \gamma(\vec{E}_0 + \vec{E}_k)$。</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 4 恒定磁场与磁介质 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-4"><span class="sec-num">4</span>恒定磁场与磁介质</h1>
+
+        <h2 id="sec-4-1">4.1 毕奥–萨伐尔定律与典型载流磁场</h2>
+        <p>运动电荷在磁场中受到洛伦兹力 $\vec{F} = q\vec{v}\times\vec{B}$。</p>
+        <p>反过来，电流元 $I\,d\vec{l}$ 在矢径 $\vec{r}$（由电流元指向场点）处激发的磁感应强度遵循<span class="mark-key">毕奥–萨伐尔定律</span>：</p>
+        $$d\vec{B} = \frac{\mu_0}{4\pi}\frac{I\,d\vec{l}\times\vec{r}}{r^3} = \frac{\mu_0 I}{4\pi}\frac{d\vec{l}\times\hat{r}}{r^2}, \qquad \vec{B} = \int d\vec{B}$$
+        <p>其中真空磁导率 $\mu_0 = 4\pi \times 10^{-7}\ \mathrm{T\cdot m/A}$。利用该定律可积分导出若干基本载流模型的磁场：</p>
+
+        <figure class="svg-figure svg-figure--compact svg-figure--framed">
+          <svg viewBox="0 0 380 185" width="380" height="185" role="img" aria-label="有限长载流直导线在P点激发磁场的几何关系示意图">
+            <defs>
+              <marker id="p2-fig3-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+              <marker id="p2-fig3-arr-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--def)"/>
+              </marker>
+            </defs>
+            <!-- Wire MN -->
+            <line x1="120" y1="158" x2="120" y2="26" class="svg-curve-thm" stroke-width="2.6"/>
+            <line x1="88" y1="112" x2="88" y2="66" class="svg-curve-thm" marker-end="url(#p2-fig3-arr-thm)"/>
+            <text x="76" y="92" text-anchor="end" class="svg-label svg-label--thm">I</text>
+            <circle cx="120" cy="36" r="2.8" class="svg-dot"/>
+            <circle cx="120" cy="144" r="2.8" class="svg-dot"/>
+            <text x="108" y="34" text-anchor="end" class="svg-label-math">M</text>
+            <text x="108" y="152" text-anchor="end" class="svg-label-math">N</text>
+            <!-- Dashed extension upward for theta2 -->
+            <line x1="120" y1="26" x2="120" y2="10" class="svg-curve-muted"/>
+            <!-- Perpendicular distance a -->
+            <line x1="120" y1="104" x2="264" y2="104" class="svg-axis"/>
+            <rect x="120" y="96" width="8" height="8" fill="none" stroke="var(--muted)" stroke-width="1"/>
+            <text x="192" y="99" text-anchor="middle" class="svg-label-math">a</text>
+            <text x="110" y="108" text-anchor="end" class="svg-label-math">O</text>
+            <!-- Rays MP and NP -->
+            <line x1="120" y1="36" x2="264" y2="104" class="svg-curve-def"/>
+            <line x1="120" y1="144" x2="264" y2="104" class="svg-curve-def"/>
+            <!-- Field point P -->
+            <circle cx="264" cy="104" r="3.4" class="svg-node svg-node--eg"/>
+            <text x="275" y="108" class="svg-label svg-label--eg">P（⊗ B 向里）</text>
+            <!-- Angles theta1, theta2 -->
+            <path d="M 120 124 A 20 20 0 0 0 139 138" fill="none" stroke="var(--eg)" stroke-width="1.3"/>
+            <text x="137" y="128" class="svg-label svg-label--eg">θ₁</text>
+            <path d="M 120 18 A 18 18 0 0 1 136 44" fill="none" stroke="var(--warn)" stroke-width="1.3"/>
+            <text x="142" y="29" class="svg-label svg-label--warn">θ₂</text>
+            <text x="195" y="172" text-anchor="middle" class="svg-label-muted">θ₁、θ₂ 均为端点到 P 的矢径与 +I 方向的夹角</text>
+          </svg>
+          <figcaption>图 4-1 有限长载流直导线磁场与夹角定义</figcaption>
+        </figure>
+
+        <figure class="svg-figure svg-figure--margin svg-figure--framed">
+          <svg viewBox="0 0 226 154" width="226" height="154" role="img" aria-label="载流圆线圈轴线磁场示意图">
+            <defs>
+              <marker id="p2-fig4-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+              <marker id="p2-fig4-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+              </marker>
+            </defs>
+            <ellipse cx="113" cy="100" rx="68" ry="22" class="svg-fill-thm"/>
+            <line x1="113" y1="100" x2="113" y2="18" class="svg-axis" marker-end="url(#p2-fig4-arr-thm)"/>
+            <line x1="113" y1="100" x2="181" y2="100" class="svg-curve-muted"/>
+            <circle cx="113" cy="40" r="2.8" class="svg-dot"/>
+            <line x1="113" y1="40" x2="113" y2="20" class="svg-curve-eg" marker-end="url(#p2-fig4-arr-eg)"/>
+            <path d="M 140 120 Q 113 128 86 120" fill="none" stroke="var(--thm)" stroke-width="1.5" marker-end="url(#p2-fig4-arr-thm)"/>
+            <text x="122" y="25" class="svg-label-math">z</text>
+            <text x="122" y="44" class="svg-label svg-label--eg">B</text>
+            <text x="148" y="95" text-anchor="middle" class="svg-label-math">R</text>
+            <text x="113" y="141" text-anchor="middle" class="svg-label svg-label--thm">I（S = πR²）</text>
+          </svg>
+          <figcaption>图 4-2 载流圆线圈轴线磁场</figcaption>
+        </figure>
+
+        <ul class="outline">
+          <li><strong>有限长载流直导线</strong>（垂直距离 $a$）：
+            $$B = \frac{\mu_0 I}{4\pi a}(\cos\theta_1 - \cos\theta_2)$$
+            <ul class="outline">
+              <li><span class="anno">无穷长极限（$\theta_1 \to 0,\ \theta_2 \to \pi$）：$B = \dfrac{\mu_0 I}{2\pi a}$</span></li>
+              <li><span class="anno">半无限长端点垂线上：$B = \dfrac{\mu_0 I}{4\pi a}$</span></li>
+            </ul>
+          </li>
+          <li><strong>$N$ 匝载流圆线圈轴线</strong>（半径 $R$，距圆心 $z$）：
+            $$B = \frac{N\mu_0 I R^2}{2(R^2 + z^2)^{3/2}}$$
+            <span class="anno anno--block">定义磁偶极矩 $\vec{p}_m = N I S \vec{e}_n$（右手螺旋定法向 $\vec{e}_n$）。<span class="line-break">远场 $z \gg R$ 时 $\vec{B} = \dfrac{\mu_0 \vec{p}_m}{2\pi z^3}$。</span></span>
+          </li>
+          <li><strong>通电螺线管轴线</strong>（单位长度匝数 $n$，电流线密度 $K = nI$）：
+            $$B = \frac{\mu_0 n I}{2}(\cos\beta_1 - \cos\beta_2) \xrightarrow{\text{无限长}} B = \mu_0 n I$$
+          </li>
+          <li><strong>无限大均匀载流平面</strong>（面电流密度矢量 $\vec{j}_s$，方向沿电流、大小为单位宽度内电流）：
+            $$\vec{B} = \frac{\mu_0}{2}\,\vec{j}_s \times \hat{n}$$
+            <span class="anno anno--block">其中 $\hat{n}$ 为由载流平面指向场点一侧的单位法向量；磁场方向平行于平面且与电流垂直。</span>
+          </li>
+        </ul>
+
+        <h2 id="sec-4-2">4.2 磁通量、磁场高斯定理与安培环路定理</h2>
+        <section class="knot knot--thm" id="thm-ampere">
+          <p><span class="knot-label">定理 2</span><span class="knot-title">（磁场高斯定理与安培环路定理）</span><span class="knot-dot">.</span> 磁通量定义为 $\Phi_B = \iint_S \vec{B}\cdot d\vec{S}$（单位 $\mathrm{Wb}$）。真空稳恒磁场是无源有旋场：</p>
+          $$\begin{cases} \displaystyle\oint_S \vec{B}\cdot d\vec{S} = 0 & \text{（磁场高斯定理）} \\[10pt] \displaystyle\oint_L \vec{B}\cdot d\vec{l} = \mu_0\sum_i I_i & \text{（安培环路定理，积分形式）} \\[10pt] \nabla\times\vec{B} = \mu_0\vec{j} & \text{（安培环路定理，微分形式）} \end{cases}$$
+          <p>环路定理中电流正负由环路绕行方向的右手螺旋法则确定。</p>
+          <p><span class="warn">不穿过环路以及仅位于环路边界上的电流均不计入 $\sum I_i$，且非对称、非无限长问题不能直接把 $B$ 提到积分号外。</span></p>
+        </section>
+        <p><strong>经典应用：无限长均匀载流圆柱</strong>（半径 $R$，总电流 $I$，电流密度 $j = I/(\pi R^2)$）。取与轴线同轴的圆形安培环路，由轴对称性直接提 $B$：<span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">!</button><span class="sidenote"><span class="sidenote-symbol">!</span> 矢量场直觉：静电场“有源无旋”，稳恒磁场“有旋无源”（$\nabla\cdot\vec{B}=0,\ \nabla\times\vec{B}=\mu_0\vec{j}$）。</span></span></p>
+        $$\begin{cases} r &lt; R： & B\cdot 2\pi r = \mu_0\displaystyle\iint_S j\,dS = \mu_0\frac{Ir^2}{R^2} \implies B(r) = \dfrac{\mu_0 I r}{2\pi R^2} \\[12pt] r \ge R： & B\cdot 2\pi r = \mu_0 I \implies B(r) = \dfrac{\mu_0 I}{2\pi r} \end{cases}$$
+
+        <figure class="svg-figure svg-figure--compact svg-figure--framed">
+          <svg viewBox="0 0 360 176" width="360" height="176" role="img" aria-label="无限长均匀载流圆柱及内外同心圆形安培环路示意图">
+            <defs>
+              <marker id="p2-fig18-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+              <marker id="p2-fig18-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+              </marker>
+              <marker id="p2-fig18-arr-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--def)"/>
+              </marker>
+            </defs>
+            <!-- Left: cylinder + Amperian loop -->
+            <ellipse cx="110" cy="48" rx="34" ry="11" class="svg-fill-thm"/>
+            <line x1="76" y1="48" x2="76" y2="142" stroke="var(--thm)" stroke-width="1.5"/>
+            <line x1="144" y1="48" x2="144" y2="142" stroke="var(--thm)" stroke-width="1.5"/>
+            <path d="M 76 142 A 34 11 0 0 0 144 142" class="svg-curve-thm"/>
+            <path d="M 76 142 A 34 11 0 0 1 144 142" class="svg-curve-muted"/>
+            <!-- Cylinder axis -->
+            <line x1="110" y1="18" x2="110" y2="152" class="svg-curve-muted"/>
+            <!-- Current I arrow -->
+            <line x1="58" y1="118" x2="58" y2="76" class="svg-curve-thm" marker-end="url(#p2-fig18-arr-thm)"/>
+            <text x="48" y="100" text-anchor="end" class="svg-label svg-label--thm">I</text>
+            <!-- Radius R on top -->
+            <line x1="110" y1="48" x2="142" y2="48" class="svg-axis"/>
+            <text x="126" y="42" text-anchor="middle" class="svg-label-math">R</text>
+            <!-- Inner Amperian loop r < R -->
+            <ellipse cx="110" cy="96" rx="20" ry="7" class="svg-curve-def"/>
+            <line x1="110" y1="96" x2="90" y2="96" stroke="var(--def)" stroke-width="1.2"/>
+            <text x="98" y="111" text-anchor="middle" class="svg-label svg-label--def">r &lt; R</text>
+            <!-- Outer Amperian loop r >= R -->
+            <ellipse cx="110" cy="86" rx="56" ry="18" class="svg-curve-warn"/>
+            <line x1="110" y1="86" x2="164" y2="86" class="svg-curve-eg" marker-end="url(#p2-fig18-arr-eg)"/>
+            <text x="150" y="79" text-anchor="middle" class="svg-label svg-label--eg">r ≥ R</text>
+            <!-- Direction arrow on outer loop -->
+            <path d="M 110 104 A 56 18 0 0 0 128 103" class="svg-curve-def" marker-end="url(#p2-fig18-arr-def)"/>
+            <!-- Right: B(r) curve -->
+            <line x1="205" y1="138" x2="342" y2="138" class="svg-axis" marker-end="url(#p2-fig18-arr-thm)"/>
+            <line x1="210" y1="142" x2="210" y2="30" class="svg-axis" marker-end="url(#p2-fig18-arr-thm)"/>
+            <line x1="262" y1="54" x2="262" y2="138" class="svg-grid"/>
+            <path d="M 210 138 L 262 54 C 280 88, 304 114, 336 124" class="svg-curve-thm"/>
+            <circle cx="262" cy="54" r="2.8" class="svg-dot"/>
+            <text x="218" y="34" class="svg-label-math">B(r)</text>
+            <text x="342" y="152" text-anchor="end" class="svg-label-math">r</text>
+            <text x="262" y="152" text-anchor="middle" class="svg-label-math">R</text>
+            <text x="233" y="88" text-anchor="middle" class="svg-label-muted" font-size="10">∝ r</text>
+            <text x="304" y="99" text-anchor="middle" class="svg-label-muted" font-size="10">∝ 1/r</text>
+            <text x="180" y="166" text-anchor="middle" class="svg-label-muted">环路同轴取圆：r &lt; R 线性增，r ≥ R 按 1/r 衰减</text>
+          </svg>
+          <figcaption>图 4-3 无限长均匀载流圆柱的安培环路与 $B(r)$ 分布</figcaption>
+        </figure>
+
+        <h2 id="sec-4-3">4.3 洛伦兹力、安培力与霍尔效应</h2>
+        <ul class="outline">
+          <li><strong>洛伦兹力与安培力</strong>：
+            <ul class="outline">
+              <li>运动电荷受洛伦兹力：$\vec{F} = q\vec{v}\times\vec{B}$（洛伦兹力不做功）。</li>
+              <li>载流导线受安培力：$d\vec{F} = I\,d\vec{l}\times\vec{B}$。</li>
+              <li>两根相距 $d$ 的无限长平行直导线单位长度受力：
+                $$\frac{dF}{dl} = \frac{\mu_0 I_1 I_2}{2\pi d}$$
+                <span class="anno anno--block">同向电流相吸，反向电流相斥。</span>
+              </li>
+            </ul>
+          </li>
+          <li><strong>载流线圈磁力矩与磁力做功</strong>：
+            <ul class="outline">
+              <li>均匀磁场中：任意形状平面载流线圈合力为零，力矩 $\vec{M} = \vec{p}_m \times \vec{B}$（$\vec{p}_m = NIS\hat{n}$ 趋向 $\vec{B}$ 方向）。</li>
+              <li>非均匀磁场中：按 $d\vec{F} = I\,d\vec{l}\times\vec{B}$、$d\vec{M} = \vec{r}\times d\vec{F}$ 积分。</li>
+              <li>磁力做功：载流回路在磁场中移动时 $A = I\Delta\Phi_B$。</li>
+            </ul>
+          </li>
+          <li><strong>霍尔效应</strong>：通电扁平导体（沿磁场方向厚度为 $d$）置于垂直磁场 $\vec{B}$ 中。
+            <ul class="outline">
+              <li>载流子受洛伦兹力偏转积累形成霍尔电场，平衡时 $qE_H = qv_d B$，霍尔电压为
+                $$U_H = R_H\frac{IB}{d}, \qquad R_H = \frac{1}{nq}$$
+              </li>
+              <li><span class="anno">由霍尔电压极性可直接判定载流子正负（n 型电子或 p 型空穴），由 $U_H$ 大小可测定载流子浓度 $n$。</span></li>
+            </ul>
+          </li>
+        </ul>
+
+        <figure class="svg-figure svg-figure--compact svg-figure--framed">
+          <svg viewBox="0 0 360 148" width="360" height="148" role="img" aria-label="两根无限长平行载流直导线间安培力示意图：同向相吸、反向相斥">
+            <defs>
+              <marker id="p2-fig19-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+              <marker id="p2-fig19-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+              </marker>
+              <marker id="p2-fig19-arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--warn)"/>
+              </marker>
+            </defs>
+            <!-- Left panel: same direction -> attract -->
+            <text x="90" y="20" text-anchor="middle" class="svg-label svg-label--def">同向电流：相吸</text>
+            <line x1="48" y1="34" x2="48" y2="122" stroke="var(--thm)" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="132" y1="34" x2="132" y2="122" stroke="var(--thm)" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="36" y1="98" x2="36" y2="58" class="svg-curve-thm" marker-end="url(#p2-fig19-arr-thm)"/>
+            <line x1="144" y1="98" x2="144" y2="58" class="svg-curve-thm" marker-end="url(#p2-fig19-arr-thm)"/>
+            <text x="27" y="82" text-anchor="end" class="svg-label-math">I₁</text>
+            <text x="153" y="82" class="svg-label-math">I₂</text>
+            <!-- Force arrows inward -->
+            <line x1="51" y1="78" x2="77" y2="78" class="svg-curve-eg" marker-end="url(#p2-fig19-arr-eg)"/>
+            <line x1="129" y1="78" x2="103" y2="78" class="svg-curve-eg" marker-end="url(#p2-fig19-arr-eg)"/>
+            <text x="66" y="70" text-anchor="middle" class="svg-label svg-label--eg">F</text>
+            <text x="114" y="70" text-anchor="middle" class="svg-label svg-label--eg">F</text>
+            <!-- Distance d -->
+            <line x1="48" y1="112" x2="132" y2="112" class="svg-axis"/>
+            <text x="90" y="108" text-anchor="middle" class="svg-label-math">d</text>
+            <!-- Divider -->
+            <line x1="180" y1="18" x2="180" y2="126" class="svg-grid"/>
+            <!-- Right panel: opposite direction -> repel -->
+            <text x="270" y="20" text-anchor="middle" class="svg-label svg-label--warn">反向电流：相斥</text>
+            <line x1="234" y1="34" x2="234" y2="122" stroke="var(--thm)" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="306" y1="34" x2="306" y2="122" stroke="var(--thm)" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="246" y1="98" x2="246" y2="58" class="svg-curve-thm" marker-end="url(#p2-fig19-arr-thm)"/>
+            <line x1="294" y1="58" x2="294" y2="98" class="svg-curve-thm" marker-end="url(#p2-fig19-arr-thm)"/>
+            <text x="255" y="72" class="svg-label-math">I₁</text>
+            <text x="285" y="72" text-anchor="end" class="svg-label-math">I₂</text>
+            <!-- Force arrows outward -->
+            <line x1="231" y1="78" x2="205" y2="78" class="svg-curve-warn" marker-end="url(#p2-fig19-arr-warn)"/>
+            <line x1="309" y1="78" x2="335" y2="78" class="svg-curve-warn" marker-end="url(#p2-fig19-arr-warn)"/>
+            <text x="216" y="70" text-anchor="middle" class="svg-label svg-label--warn">F</text>
+            <text x="324" y="70" text-anchor="middle" class="svg-label svg-label--warn">F</text>
+            <!-- Distance d -->
+            <line x1="234" y1="112" x2="306" y2="112" class="svg-axis"/>
+            <text x="270" y="108" text-anchor="middle" class="svg-label-math">d</text>
+            <text x="180" y="140" text-anchor="middle" class="svg-label-muted">dF / dl = μ₀ I₁ I₂ / (2π d)</text>
+          </svg>
+          <figcaption>图 4-4 平行长直导线间安培力方向示意</figcaption>
+        </figure>
+
+        <figure class="svg-figure svg-figure--compact svg-figure--framed">
+          <svg viewBox="0 0 390 165" width="390" height="165" role="img" aria-label="霍尔效应导体板内载流子偏转与霍尔电压示意图">
+            <defs>
+              <marker id="p2-fig6-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+              <marker id="p2-fig6-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+              </marker>
+              <marker id="p2-fig6-arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--warn)"/>
+              </marker>
+            </defs>
+            <!-- Slab -->
+            <rect x="70" y="54" width="230" height="58" rx="3" class="svg-fill-def"/>
+            <!-- Thickness d indicator -->
+            <line x1="308" y1="54" x2="316" y2="54" class="svg-axis"/>
+            <line x1="308" y1="112" x2="316" y2="112" class="svg-axis"/>
+            <line x1="312" y1="54" x2="312" y2="112" class="svg-axis"/>
+            <text x="321" y="87" class="svg-label-math">b</text>
+            <!-- Current I -->
+            <line x1="25" y1="83" x2="66" y2="83" class="svg-curve-thm" marker-end="url(#p2-fig6-arr-thm)"/>
+            <text x="32" y="75" class="svg-label svg-label--thm">I →</text>
+            <!-- Electron drift -->
+            <circle cx="152" cy="83" r="6" class="svg-fill-eg"/>
+            <text x="152" y="87" text-anchor="middle" class="svg-label svg-label--eg">−</text>
+            <line x1="143" y1="83" x2="116" y2="83" class="svg-curve-eg" marker-end="url(#p2-fig6-arr-eg)"/>
+            <text x="128" y="75" text-anchor="middle" class="svg-label svg-label--eg">vₑ</text>
+            <!-- B field marks (into page) -->
+            <text x="200" y="88" text-anchor="middle" class="svg-label svg-label--thm">⊗ B</text>
+            <text x="255" y="88" text-anchor="middle" class="svg-label svg-label--thm">⊗ B</text>
+            <!-- Charge accumulation & F_B -->
+            <line x1="152" y1="75" x2="152" y2="60" class="svg-curve-warn" marker-end="url(#p2-fig6-arr-warn)"/>
+            <text x="166" y="69" class="svg-label svg-label--warn">F_B</text>
+            <text x="185" y="47" text-anchor="middle" class="svg-label svg-label--warn">− − − − −</text>
+            <text x="185" y="128" text-anchor="middle" class="svg-label svg-label--thm">+ + + + +</text>
+            <line x1="196" y1="108" x2="196" y2="62" class="svg-curve-muted" stroke-dasharray="2 2"/>
+            <text x="195" y="150" text-anchor="middle" class="svg-label-muted">n 型半导体中电子向 −vₑ×B 偏转，上下表面建立 U_H</text>
+          </svg>
+          <figcaption>图 4-5 霍尔效应载流子偏转与极性示意</figcaption>
+        </figure>
+
+        <h2 id="sec-4-4">4.4 磁介质与铁磁质</h2>
+        <p>物质按相对磁导率 $\mu_r$ 分为三类：</p>
+        $$\text{磁介质}\begin{cases} \text{抗磁质：}\ \mu_r &lt; 1 & \text{（分子固有磁矩为 } 0\text{）} \\[4pt] \text{顺磁质：}\ \mu_r &gt; 1 & \text{（分子固有磁矩不为 } 0\text{）} \\[4pt] \text{铁磁质：}\ \mu_r \gg 1 & \text{（存在磁畴）} \end{cases}$$
+
+        <figure class="svg-figure svg-figure--margin svg-figure--framed">
+          <svg viewBox="0 0 226 164" width="226" height="164" role="img" aria-label="铁磁质磁滞回线与剩磁矫顽力示意图">
+            <defs>
+              <marker id="p2-fig5-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+              </marker>
+            </defs>
+            <line x1="18" y1="84" x2="208" y2="84" class="svg-axis" marker-end="url(#p2-fig5-arr-muted)"/>
+            <line x1="113" y1="146" x2="113" y2="16" class="svg-axis" marker-end="url(#p2-fig5-arr-muted)"/>
+            <!-- Hysteresis loop -->
+            <path d="M 186 32 C 138 30, 96 42, 74 84 C 60 110, 48 128, 40 132 C 88 134, 130 122, 152 84 C 166 58, 178 36, 186 32 Z" class="svg-curve-thm" fill="var(--thm-tint)" fill-opacity="0.35"/>
+            <!-- Saturation tails -->
+            <path d="M 186 32 L 200 30" class="svg-curve-thm"/>
+            <path d="M 40 132 L 26 134" class="svg-curve-thm"/>
+            <!-- Initial magnetization curve -->
+            <path d="M 113 84 C 136 80, 154 48, 186 32" class="svg-curve-muted"/>
+            <!-- B_r and H_c dots -->
+            <circle cx="113" cy="40" r="2.8" class="svg-dot"/>
+            <circle cx="74" cy="84" r="2.8" class="svg-dot"/>
+            <text x="120" y="24" class="svg-label-math">B</text>
+            <text x="205" y="96" text-anchor="end" class="svg-label-math">H</text>
+            <text x="106" y="38" text-anchor="end" class="svg-label svg-label--thm">Bᵣ</text>
+            <text x="69" y="98" text-anchor="end" class="svg-label svg-label--warn">−H꜀</text>
+            <text x="176" y="26" text-anchor="middle" class="svg-label-muted">磁饱和</text>
+          </svg>
+          <figcaption>图 4-6 铁磁质磁滞回线与 $B_r, H_c$</figcaption>
+        </figure>
+
+        <ul class="outline">
+          <li><strong>磁化强度与磁场强度</strong>：在顺磁质、抗磁质中，总磁场为外场与磁化场之和 $\vec{B} = \mu_0(\vec{H} + \vec{M})$；各向同性线性磁介质满足：
+            $$\begin{aligned} \vec{M} &= \frac{\sum \vec{p}_m}{\Delta V}\ (\mathrm{A/m}), \qquad \vec{H} = \frac{\vec{B}}{\mu_0} - \vec{M} \\ \vec{M} &= \chi_m\vec{H}\ (\chi_m = \mu_r - 1), \qquad \vec{B} = \mu_0\mu_r\vec{H} = \mu\vec{H} \end{aligned}$$
+          </li>
+          <li><strong>磁介质中的安培环路定理</strong>：区分传导电流 $I_{\text{in}}$ 与磁化电流 $I_m$（表面磁化电流面密度 $j_m = M$）：
+            $$\begin{cases} \displaystyle\oint_L \vec{H}\cdot d\vec{l} = \sum I_{\text{in}} & \text{（传导电流）} \\[8pt] \displaystyle\oint_L \vec{M}\cdot d\vec{l} = \sum I_m & \text{（磁化电流）} \end{cases}$$
+          </li>
+          <li><strong>铁磁质核心特征</strong>：
+            <ul class="outline">
+              <li>高磁导率、非线性（$\mu_r$ 不是常数）。</li>
+              <li><span class="mark-key">磁饱和</span>：所有磁畴顺场排列后 $M$ 不再增大。</li>
+              <li><span class="mark-key">磁滞现象</span>：矩形或胖瘦磁滞回线，含<span class="mark-key">剩磁</span> $B_r$ 与<span class="mark-key">矫顽力</span> $H_c$，据此区分软磁与硬磁材料。</li>
+              <li><span class="mark-key">居里温度</span>：超过该温度磁畴瓦解，转为普通顺磁质。</li>
+              <li><span class="anno">环形铁芯内某半径 $r$ 处开始发生磁化翻转的临界条件为 $H(r) = \dfrac{I}{2\pi r} = H_c$。</span></li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 5 电磁感应 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-5"><span class="sec-num">5</span>电磁感应</h1>
+
+        <h2 id="sec-5-1">5.1 法拉第定律与动生、感生电动势</h2>
+        <p>穿过闭合回路的磁通量发生变化时，回路中产生感应电动势（楞次定律由负号体现）：</p>
+        $$\mathcal{E}_i = -\frac{d\Phi_B}{dt} = -\frac{d}{dt}\iint_S \vec{B}\cdot d\vec{S}$$
+        <ul class="outline">
+          <li><strong>动生电动势</strong>（磁场恒定、导体运动切割磁感线）：非静电力来自洛伦兹力，即 $\vec{E}_k = \vec{v}\times\vec{B}$，于是
+            $$\mathcal{E}_i = \int_{a}^{b}\vec{E}_k\cdot d\vec{l} = \int_{a}^{b}(\vec{v}\times\vec{B})\cdot d\vec{l}$$
+            <span class="anno anno--block">也可将非闭合运动导线补加静止辅助线围成闭合回路，直接计算 $\Phi_B(t)$ 后求导。</span>
+          </li>
+          <li><strong>感生电动势与涡旋电场</strong>（回路静止、磁场随时间变化）：变化磁场在空间激发<span class="mark-key">涡旋电场</span> $\vec{E}_i$，其电场线闭合、属于非保守场，<strong>无法定义电势</strong>：
+            $$\mathcal{E}_i = -\iint_S \frac{\partial\vec{B}}{\partial t}\cdot d\vec{S}, \qquad \oint_L \vec{E}_i\cdot d\vec{l} = -\iint_S \frac{\partial\vec{B}}{\partial t}\cdot d\vec{S}$$
+          </li>
+        </ul>
+
+        <h2 id="sec-5-2">5.2 自感、互感与磁场能量</h2>
+        <ul class="outline">
+          <li><strong>自感</strong>：定义全磁通（磁链）$\Psi_B = N\Phi_B = LI$，则自感电动势为<span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button><span class="sidenote"><span class="sidenote-symbol">?</span> 动生与感生电动势本质不同：前者非静电力为洛伦兹力，后者源于随时间变化磁场激发的闭合涡旋电场。</span></span>
+            $$\mathcal{E}_L = -\frac{d\Psi_B}{dt} = -L\frac{dI}{dt}$$
+          </li>
+          <li><strong>互感</strong>：两线圈间互感系数 $M = k\sqrt{L_1 L_2}$（$0 \le k \le 1$ 为耦合系数），互感磁链 $\Psi_{21} = MI_1$，互感电动势
+            $$\mathcal{E}_{21} = -\frac{d\Psi_{21}}{dt} = -M\frac{dI_1}{dt}$$
+          </li>
+          <li><strong>磁场能量与磁能密度</strong>：自感线圈储能与均匀磁场体积 $V$ 内的磁场能量为
+            $$W_m = \frac{1}{2}LI^2 = \frac{1}{2}BHV, \qquad w_m = \frac{1}{2}\vec{B}\cdot\vec{H} = \frac{B^2}{2\mu}$$
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 6 电磁场与电磁波 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-6"><span class="sec-num">6</span>电磁场与电磁波</h1>
+
+        <h2 id="sec-6-1">6.1 位移电流与麦克斯韦方程组</h2>
+        <p>经典电磁学由四条基本实验定律概括（积分形式）：</p>
+        $$\begin{cases} \displaystyle\oint_S \vec{E}\cdot d\vec{S} = \iiint_V \frac{\rho}{\varepsilon_0}\,dV = \frac{\sum q_0}{\varepsilon_0} & \text{（高斯定理）} \\[12pt] \displaystyle\oint_L \vec{E}\cdot d\vec{l} = -\frac{d\Phi_B}{dt} = -\frac{d}{dt}\iint_S \vec{B}\cdot d\vec{S} = -\iint_S \frac{\partial\vec{B}}{\partial t}\cdot d\vec{S} & \text{（法拉第电磁感应定律）} \\[12pt] \displaystyle\oint_S \vec{B}\cdot d\vec{S} = 0 & \text{（磁场高斯定理）} \\[12pt] \displaystyle\oint_L \vec{B}\cdot d\vec{l} = \mu_0\sum I_{\text{in}} = \mu_0\iint_S \vec{j}\cdot d\vec{S} & \text{（稳恒安培环路定理，不完备）} \end{cases}$$
+        <p>上述第四式在非稳恒情形下不完备。</p>
+        <p>给平行板电容器充电时，若分别取穿过导线与穿过极板间隙的两张曲面作为以同一环路 $L$ 为边界的积分面，稳恒安培环路定理会得出矛盾结果（前者为 $I$，后者为 $0$）。</p>
+        <p>麦克斯韦将变化的电位移通量等效为<span class="mark-key">位移电流</span>，完成安培–麦克斯韦定理推广：</p>
+        $$\begin{aligned} \vec{D} &= \varepsilon\vec{E}, \qquad I_d = \frac{d\Phi_D}{dt} = \iint_S \frac{\partial\vec{D}}{\partial t}\cdot d\vec{S} \\ \Longrightarrow\quad \oint_L \vec{B}\cdot d\vec{l} &= \mu_0\!\left(\sum I_{\text{in}} + \sum I_d\right) \quad \text{或} \quad \oint_L \vec{H}\cdot d\vec{l} = \sum I_{\text{in}} + \sum I_d \end{aligned}$$
+
+        <figure class="svg-figure svg-figure--margin svg-figure--framed">
+          <svg viewBox="0 0 226 150" width="226" height="150" role="img" aria-label="充电平行板电容器位移电流与两个以L为边界的曲面示意图">
+            <defs>
+              <marker id="p2-fig7-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+              <marker id="p2-fig7-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+              </marker>
+            </defs>
+            <!-- Wires -->
+            <line x1="16" y1="74" x2="90" y2="74" class="svg-curve-thm" stroke-width="2"/>
+            <line x1="136" y1="74" x2="210" y2="74" class="svg-curve-thm" stroke-width="2"/>
+            <!-- Plates -->
+            <line x1="90" y1="36" x2="90" y2="112" stroke="var(--ink)" stroke-width="3"/>
+            <line x1="136" y1="36" x2="136" y2="112" stroke="var(--ink)" stroke-width="3"/>
+            <!-- Loop L -->
+            <ellipse cx="56" cy="74" rx="10" ry="30" class="svg-curve-def"/>
+            <!-- Curved surface S2 entering gap -->
+            <path d="M 56 44 C 102 42, 114 48, 114 74 C 114 100, 102 106, 56 104" class="svg-curve-warn"/>
+            <!-- Displacement field arrows -->
+            <line x1="96" y1="60" x2="128" y2="60" class="svg-curve-eg" marker-end="url(#p2-fig7-arr-eg)"/>
+            <line x1="96" y1="88" x2="128" y2="88" class="svg-curve-eg" marker-end="url(#p2-fig7-arr-eg)"/>
+            <text x="34" y="66" class="svg-label svg-label--thm">I</text>
+            <text x="56" y="34" text-anchor="middle" class="svg-label svg-label--def">L</text>
+            <text x="113" y="128" text-anchor="middle" class="svg-label svg-label--eg">I_d = dΦ_D/dt</text>
+            <text x="108" y="36" text-anchor="middle" class="svg-label svg-label--warn">S₂</text>
+          </svg>
+          <figcaption>图 6-1 电容器间隙内的位移电流</figcaption>
+        </figure>
+
+        <p><strong>本构方程组</strong>（线性、各向同性介质）与<strong>麦克斯韦方程组微分形式</strong>：</p>
+        $$\begin{cases} \vec{B} = \mu_0\mu_r\vec{H} = \mu\vec{H} & \text{（}\mu\text{：磁导率）} \\[4pt] \vec{D} = \varepsilon_0\varepsilon_r\vec{E} = \varepsilon\vec{E} & \text{（}\varepsilon\text{：介电常数）} \\[4pt] \vec{j} = \gamma\vec{E} & \text{（}\gamma\text{：电导率）} \end{cases}$$
+        $$\begin{cases} \nabla\cdot\vec{D} = \rho & \text{（高斯定理）} \\[6pt] \nabla\times\vec{E} = -\dfrac{\partial\vec{B}}{\partial t} & \text{（法拉第电磁感应定律）} \\[8pt] \nabla\cdot\vec{B} = 0 & \text{（磁场高斯定理）} \\[6pt] \nabla\times\vec{H} = \vec{j} + \dfrac{\partial\vec{D}}{\partial t} & \text{（安培–麦克斯韦定理）} \end{cases}$$
+
+        <p>介质中积分形式、微分形式与物理含义对照如下：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>定律名称</th>
+                <th>积分形式</th>
+                <th>微分形式</th>
+                <th>物理含义</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>高斯定理</td>
+                <td>$\displaystyle\oint_S \vec{D}\cdot d\vec{S} = \sum q_0$</td>
+                <td>$\nabla\cdot\vec{D} = \rho$</td>
+                <td>自由电荷激发有源电场</td>
+              </tr>
+              <tr>
+                <td>法拉第电磁感应定律</td>
+                <td>$\displaystyle\oint_L \vec{E}\cdot d\vec{l} = -\iint_S \frac{\partial\vec{B}}{\partial t}\cdot d\vec{S}$</td>
+                <td>$\nabla\times\vec{E} = -\dfrac{\partial\vec{B}}{\partial t}$</td>
+                <td>变化磁场激发涡旋电场</td>
+              </tr>
+              <tr>
+                <td>磁场高斯定理</td>
+                <td>$\displaystyle\oint_S \vec{B}\cdot d\vec{S} = 0$</td>
+                <td>$\nabla\cdot\vec{B} = 0$</td>
+                <td>磁场无源（无磁单极）</td>
+              </tr>
+              <tr>
+                <td>安培–麦克斯韦定理</td>
+                <td>$\displaystyle\oint_L \vec{H}\cdot d\vec{l} = \sum I_{\text{in}} + \iint_S \frac{\partial\vec{D}}{\partial t}\cdot d\vec{S}$</td>
+                <td>$\nabla\times\vec{H} = \vec{j} + \dfrac{\partial\vec{D}}{\partial t}$</td>
+                <td>传导与位移电流共同激发磁场</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="sec-6-2">6.2 平面电磁波与坡印廷矢量</h2>
+        <p>在无源均匀介质中，沿 $+x$ 方向传播的平面简谐电磁波满足 $\vec{E} = E_y(x,t)\vec{j}$、$\vec{B} = B_z(x,t)\vec{k}$。</p>
+        <p>由麦克斯韦方程组的旋度方程可得：<span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button><span class="sidenote"><span class="sidenote-symbol">?</span> 平面简谐电磁波满足 $w_e = w_m$，即任一时刻电场与磁场携带的能量密度严格相等，总能量密度 $w = \varepsilon E^2$。</span></span></p>
+        $$\begin{cases} \dfrac{\partial E_y}{\partial x} = -\dfrac{\partial B_z}{\partial t} = -\mu\dfrac{\partial H_z}{\partial t} \\[10pt] \dfrac{\partial H_z}{\partial x} = -\varepsilon\dfrac{\partial E_y}{\partial t} \end{cases}$$
+        <p>消元得到一维波动方程，相速度（传播速度）为</p>
+        $$v = \frac{1}{\sqrt{\mu\varepsilon}} = \frac{c}{\sqrt{\varepsilon_r\mu_r}} = \frac{c}{n}, \qquad c = \frac{1}{\sqrt{\mu_0\varepsilon_0}} \approx 3.00 \times 10^8\ \mathrm{m/s}$$
+
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 540 190" width="540" height="190" role="img" aria-label="沿x轴传播的平面电磁波E与B正交示意图">
+            <defs>
+              <marker id="p2-fig8-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+              </marker>
+              <marker id="p2-fig8-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+              <marker id="p2-fig8-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+              </marker>
+            </defs>
+            <!-- Axes -->
+            <line x1="62" y1="98" x2="495" y2="98" class="svg-axis" marker-end="url(#p2-fig8-arr-muted)"/>
+            <line x1="62" y1="168" x2="62" y2="24" class="svg-axis" marker-end="url(#p2-fig8-arr-muted)"/>
+            <line x1="62" y1="98" x2="22" y2="146" class="svg-axis" marker-end="url(#p2-fig8-arr-muted)"/>
+            <text x="54" y="24" text-anchor="end" class="svg-label svg-label--thm">Eᵧ</text>
+            <text x="16" y="156" class="svg-label svg-label--eg">B_z</text>
+            <text x="502" y="102" class="svg-label-math">x (S = E×H)</text>
+            <!-- E wave (vertical sine) -->
+            <path d="M 62 98 C 98 18, 134 18, 170 98 C 206 178, 242 178, 278 98 C 314 18, 350 18, 386 98 C 422 178, 458 178, 476 130" class="svg-curve-thm"/>
+            <!-- E field vectors -->
+            <line x1="90" y1="98" x2="90" y2="54" stroke="var(--thm)" stroke-width="1.2" marker-end="url(#p2-fig8-arr-thm)"/>
+            <line x1="116" y1="98" x2="116" y2="38" stroke="var(--thm)" stroke-width="1.2" marker-end="url(#p2-fig8-arr-thm)"/>
+            <line x1="142" y1="98" x2="142" y2="54" stroke="var(--thm)" stroke-width="1.2" marker-end="url(#p2-fig8-arr-thm)"/>
+            <line x1="224" y1="98" x2="224" y2="156" stroke="var(--thm)" stroke-width="1.2" marker-end="url(#p2-fig8-arr-thm)"/>
+            <line x1="332" y1="98" x2="332" y2="38" stroke="var(--thm)" stroke-width="1.2" marker-end="url(#p2-fig8-arr-thm)"/>
+            <!-- B wave (slanted sine in xz plane) -->
+            <path d="M 62 98 C 82 132, 118 148, 170 98 C 222 48, 258 64, 278 98 C 298 132, 334 148, 386 98 C 422 64, 450 62, 470 84" class="svg-curve-eg"/>
+            <!-- B field vectors -->
+            <line x1="116" y1="98" x2="96" y2="128" stroke="var(--eg)" stroke-width="1.2" marker-end="url(#p2-fig8-arr-eg)"/>
+            <line x1="224" y1="98" x2="244" y2="68" stroke="var(--eg)" stroke-width="1.2" marker-end="url(#p2-fig8-arr-eg)"/>
+            <line x1="332" y1="98" x2="312" y2="128" stroke="var(--eg)" stroke-width="1.2" marker-end="url(#p2-fig8-arr-eg)"/>
+            <!-- Wavelength bracket -->
+            <line x1="116" y1="18" x2="332" y2="18" class="svg-curve-muted"/>
+            <text x="224" y="14" text-anchor="middle" class="svg-label-math">λ</text>
+            <text x="418" y="28" class="svg-label svg-label--thm">E ⊥ B ⊥ c（横波、同相）</text>
+          </svg>
+          <figcaption>图 6-2 平面简谐电磁波传播与 $\vec{E},\vec{B},\vec{S}$ 右手正交关系</figcaption>
+        </figure>
+
+        <ul class="outline">
+          <li><strong>振幅关系</strong>：真空中 $\vec{E}$、$\vec{B}$ 同相位且满足 $\dfrac{E}{B} = c$（一般介质中 $E/B = v$）。</li>
+          <li><strong>坡印廷矢量（能流密度）与光强</strong>：方向给出能量传播方向，大小为单位时间垂直通过单位面积的电磁能量：
+            $$\vec{S}(t) = \vec{E}(t)\times\vec{H}(t) = \frac{1}{\mu}\vec{E}(t)\times\vec{B}(t)$$
+            <ul class="outline">
+              <li><span class="anno">真空中时间平均能流密度（波强 / 光强）：$I = \bar{S} = \dfrac{E_0 B_0}{2\mu_0} = \dfrac{E_0^2}{2\mu_0 c}$</span></li>
+              <li><span class="anno">一般透明介质中：$I = \dfrac{1}{2}\sqrt{\dfrac{\varepsilon}{\mu}}\,E_0^2$</span></li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="sec-6-3">6.3 电磁学核心场量与定理对照</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比较项</th>
+                <th>静电场（有介质）</th>
+                <th>稳恒磁场（有介质）</th>
+                <th>感应 / 辐射电磁场</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>基本场量与辅助场量</td>
+                <td>$\vec{E}$，$\vec{D} = \varepsilon_0\vec{E}+\vec{P}=\varepsilon\vec{E}$</td>
+                <td>$\vec{B}$，$\vec{H} = \vec{B}/\mu_0 - \vec{M} = \vec{B}/\mu$</td>
+                <td>$\vec{E},\vec{B}$ 相互激发耦合</td>
+              </tr>
+              <tr>
+                <td>通量方程</td>
+                <td>$\oint \vec{D}\cdot d\vec{S} = \sum q_0$</td>
+                <td>$\oint \vec{B}\cdot d\vec{S} = 0$</td>
+                <td>两条高斯定律形式不变</td>
+              </tr>
+              <tr>
+                <td>环量方程</td>
+                <td>$\oint \vec{E}\cdot d\vec{l} = 0$（保守）</td>
+                <td>$\oint \vec{H}\cdot d\vec{l} = \sum I_{\text{in}}$（非保守）</td>
+                <td>$\oint \vec{E}\cdot d\vec{l}=-\dot\Phi_B$，$\oint \vec{H}\cdot d\vec{l}=\sum I+\dot\Phi_D$</td>
+              </tr>
+              <tr>
+                <td>能量密度</td>
+                <td>$w_e = \frac{1}{2}\vec{D}\cdot\vec{E} = \frac{1}{2}\varepsilon E^2$</td>
+                <td>$w_m = \frac{1}{2}\vec{B}\cdot\vec{H} = \frac{B^2}{2\mu}$</td>
+                <td>$w = w_e + w_m$（平面波 $w_e = w_m$）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== 7 几何光学 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-7"><span class="sec-num">7</span>几何光学</h1>
+
+        <h2 id="sec-7-1">7.1 光程、费马原理与球面成像</h2>
+        <p>在折射率为 $n$ 的介质中，光沿路径传播几何距离 $r$ 所对应的<span class="mark-key">光程</span>定义为 $L = nr$（非均匀介质中 $L = \int n\,ds$）。</p>
+        <p><span class="mark-key">费马原理</span>指出光沿光程取极值的路径传播，由此可导出斯涅耳折射定律 $n_1\sin\alpha_1 = n_2\sin\alpha_2$。</p>
+        <ul class="outline">
+          <li><strong>球面镜公式</strong>（傍轴近似）：
+            $$\frac{1}{s} + \frac{1}{s'} = \frac{2}{R} = \frac{1}{f}, \qquad f = \frac{R}{2}$$
+            <ul class="outline">
+              <li><span class="anno">符号规则：曲率中心与出射光线同侧取 $R &gt; 0$，异侧取 $R &lt; 0$。</span></li>
+              <li><span class="anno">横向放大率：$m = -\dfrac{s'}{s}$（$m &lt; 0$ 倒立，$m &gt; 0$ 正立，$|m| &gt; 1$ 放大）。</span></li>
+            </ul>
+          </li>
+          <li><strong>单球面折射的高斯公式</strong>（物方折射率 $n_1$，像方折射率 $n_2$）：
+            $$\frac{n_1}{s} + \frac{n_2}{s'} = \frac{n_2 - n_1}{r}$$
+            $$\begin{cases} f_1 = \dfrac{n_1 r}{n_2 - n_1} & \text{（物方焦距，} s' \to \infty\text{）} \\[10pt] f_2 = \dfrac{n_2 r}{n_2 - n_1} & \text{（像方焦距，} s \to \infty\text{）} \end{cases} \implies \frac{n_1}{s} + \frac{n_2}{s'} = \frac{n_1}{f_1} = \frac{n_2}{f_2}$$
+          </li>
+        </ul>
+
+        <h2 id="sec-7-2">7.2 薄透镜成像与磨镜者公式</h2>
+        <p>联立两球面的折射公式并忽略中心厚度，即得<span class="mark-key">磨镜者公式</span>：</p>
+        $$\frac{1}{f} = \left(\frac{n}{n_0} - 1\right)\left(\frac{1}{r_1} - \frac{1}{r_2}\right) \xrightarrow{\text{空气中 } n_0 \approx 1} \frac{1}{f} = (n - 1)\left(\frac{1}{r_1} - \frac{1}{r_2}\right)$$
+        <p>空气中薄透镜满足高斯公式及横向放大率（含牛顿形式）：</p>
+        $$\frac{1}{f} = \frac{1}{s} + \frac{1}{s'}, \qquad V = -\frac{s'}{s} = -\frac{f}{s - f} = -\frac{s' - f}{f}$$
+        <p>凸透镜（$f &gt; 0$）三段成像分支：</p>
+        $$\text{凸透镜（} f &gt; 0\text{）：}\begin{cases} s &gt; 2f \implies f &lt; s' &lt; 2f & \text{倒立、缩小实像（照相机）} \\[4pt] f &lt; s &lt; 2f \implies s' &gt; 2f & \text{倒立、放大实像（投影仪）} \\[4pt] s &lt; f \implies s' &lt; 0 & \text{正立、放大虚像（放大镜）} \end{cases}$$
+
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 560 205" width="560" height="205" role="img" aria-label="凸透镜三条典型光线成像作图示意图">
+            <defs>
+              <marker id="p2-fig9-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+              <marker id="p2-fig9-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+              </marker>
+              <marker id="p2-fig9-arr-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--def)"/>
+              </marker>
+            </defs>
+            <!-- Optical axis -->
+            <line x1="24" y1="108" x2="536" y2="108" class="svg-axis"/>
+            <!-- Convex lens -->
+            <path d="M 276 26 Q 290 108 276 190 Q 262 108 276 26 Z" class="svg-fill-thm"/>
+            <!-- Foci -->
+            <circle cx="186" cy="108" r="2.8" class="svg-dot"/>
+            <circle cx="366" cy="108" r="2.8" class="svg-dot"/>
+            <circle cx="96" cy="108" r="2.2" fill="var(--muted)"/>
+            <text x="186" y="124" text-anchor="middle" class="svg-label-math">F</text>
+            <text x="366" y="124" text-anchor="middle" class="svg-label-math">F'</text>
+            <text x="96" y="124" text-anchor="middle" class="svg-label-muted">2F</text>
+            <text x="276" y="124" text-anchor="middle" class="svg-label-math">O</text>
+            <!-- Object (s > 2f) -->
+            <line x1="70" y1="108" x2="70" y2="54" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#p2-fig9-arr-thm)"/>
+            <text x="64" y="52" text-anchor="end" class="svg-label">物</text>
+            <!-- Ray 1: parallel in, through F' -->
+            <polyline points="70,54 276,54 434,151" class="svg-curve-thm" marker-mid="url(#p2-fig9-arr-thm)"/>
+            <!-- Ray 2: through O straight -->
+            <line x1="70" y1="54" x2="434" y2="151" class="svg-curve-def"/>
+            <!-- Wait: check intersection!
+                 f = 90, s = 276 - 70 = 206 -> 1/s' = 1/90 - 1/206 = 116/18540 -> s' = 159.8 -> x = 435.8
+                 height y' = -54 * (159.8 / 206) = -41.9 -> y = 108 + 41.9 = 149.9 -->
+            <!-- Ray 3: through F, parallel out -->
+            <polyline points="70,54 276,150 436,150" class="svg-curve-eg"/>
+            <!-- Real image (inverted, diminished) -->
+            <line x1="436" y1="108" x2="436" y2="148" stroke="var(--eg)" stroke-width="2.2" marker-end="url(#p2-fig9-arr-eg)"/>
+            <text x="444" y="156" class="svg-label svg-label--eg">实像（倒立缩小）</text>
+            <!-- Legend -->
+            <text x="155" y="45" class="svg-label svg-label--thm">1° 平行入 → 焦点出</text>
+            <text x="155" y="172" class="svg-label svg-label--eg">2° 焦点入 → 平行出</text>
+            <text x="348" y="88" class="svg-label svg-label--def">3° 过光心 O 不偏折</text>
+          </svg>
+          <figcaption>图 7-1 凸透镜三条典型光线作图（$s &gt; 2f$ 成倒立缩小实像）</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>透镜类型</th>
+                <th>物距范围</th>
+                <th>像距范围</th>
+                <th>像的性质</th>
+                <th>典型应用</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="3">凸透镜（$f &gt; 0$）</td>
+                <td>$s &gt; 2f$</td>
+                <td>$f &lt; s' &lt; 2f$</td>
+                <td>倒立、缩小实像</td>
+                <td>照相机</td>
+              </tr>
+              <tr>
+                <td>$f &lt; s &lt; 2f$</td>
+                <td>$s' &gt; 2f$</td>
+                <td>倒立、放大实像</td>
+                <td>投影仪</td>
+              </tr>
+              <tr>
+                <td>$s &lt; f$</td>
+                <td>$s' &lt; 0$</td>
+                <td>正立、放大虚像</td>
+                <td>放大镜</td>
+              </tr>
+              <tr>
+                <td>凹透镜（$f &lt; 0$）</td>
+                <td>任意实物 $s &gt; 0$</td>
+                <td>$s' &lt; 0$</td>
+                <td>正立、缩小虚像</td>
+                <td>近视眼镜、取景器</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="sec-7-3">7.3 常见光学仪器与实际光学系统</h2>
+        <ul class="outline">
+          <li><strong>放大镜</strong>（视角放大率）：$M = \dfrac{\theta'}{\theta} = \dfrac{d_0}{f}$，其中明视距离 $d_0 = 0.25\ \mathrm{m}$。<span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button><span class="sidenote"><span class="sidenote-symbol">?</span> 高斯公式采用实正虚负符号惯例：凸透镜 $f &gt; 0$、凹透镜 $f &lt; 0$；实物 $s &gt; 0$，实像 $s' &gt; 0$、虚像 $s' &lt; 0$。</span></span></li>
+          <li><strong>复式显微镜</strong>（物镜、目镜均为短焦距）：
+            <ul class="outline">
+              <li>成像：物镜成倒立放大实像，目镜再将其放大至无穷远成虚像。</li>
+              <li>光学筒长 $\Delta$ 为物镜像方焦点与目镜物方焦点间距：
+                $$M_{\text{total}} = V_{\text{obj}}\cdot M_{\text{eye}} = -\frac{\Delta}{f_{\text{obj}}}\cdot\frac{d_0}{f_{\text{eye}}}$$
+              </li>
+            </ul>
+          </li>
+          <li><strong>开普勒望远镜</strong>（长焦物镜 + 短焦目镜）：
+            <ul class="outline">
+              <li>物镜像方焦点与目镜物方焦点重合，构成无焦系统。</li>
+              <li>远物平行光经物镜汇聚成倒立缩小实像，再经目镜以平行光射入人眼：
+                $$M = -\frac{f_{\text{obj}}}{f_{\text{eye}}}$$
+              </li>
+            </ul>
+          </li>
+          <li><strong>实际光学系统的像差与光圈</strong>：
+            <ul class="outline">
+              <li>傍轴近似局限：非近轴光线不能严格交于一点，形成弥散圆（球差等单色像差）。</li>
+              <li>光圈与 $F$ 值：$F = f/D$（$D$ 为入瞳有效孔径）。
+                <ul class="outline">
+                  <li>大光圈（$F$ 小、$D$ 大）：通光量大、曝光时间短，但非近轴光线多、景深浅、背景虚化明显。</li>
+                  <li>小光圈（$F$ 大）：景深大、像质锐利，但通光量小且受衍射限制。</li>
+                </ul>
+              </li>
+              <li>复合透镜组：通过凹凸透镜曲率配对抵消单色像差，利用不同色散材料构成消色差透镜组。</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== 8 波动光学：光的干涉 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-8"><span class="sec-num">8</span>波动光学：光的干涉</h1>
+
+        <h2 id="sec-8-1">8.1 光波特征与相干条件</h2>
+        <p>可见光波长范围约为 $400\text{--}760\ \mathrm{nm}$。</p>
+        <ul class="outline">
+          <li>按发光机制区分：荧光（短余辉）与磷光（长余辉）、热光源与冷光源。</li>
+          <li>谱线宽度 $\Delta\lambda$ 定义为光强降至峰值一半处的波长宽度（半峰全宽），激光的 $\Delta\lambda$ 极窄、单色性极好。</li>
+        </ul>
+
+        <figure class="svg-figure svg-figure--margin svg-figure--framed">
+          <svg viewBox="0 0 226 148" width="226" height="148" role="img" aria-label="谱线强度分布与半峰全宽Δλ示意图">
+            <defs>
+              <marker id="p2-fig10-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+              </marker>
+            </defs>
+            <line x1="28" y1="118" x2="208" y2="118" class="svg-axis" marker-end="url(#p2-fig10-arr-muted)"/>
+            <line x1="36" y1="126" x2="36" y2="16" class="svg-axis" marker-end="url(#p2-fig10-arr-muted)"/>
+            <!-- Spectral peak curve -->
+            <path d="M 52 117 C 78 116, 94 96, 104 66 C 110 44, 114 30, 122 30 C 130 30, 134 44, 140 66 C 150 96, 166 116, 192 117" class="svg-curve-thm" fill="var(--thm-tint)" fill-opacity="0.45"/>
+            <!-- Half-max line -->
+            <line x1="36" y1="74" x2="142" y2="74" class="svg-curve-muted"/>
+            <line x1="101" y1="74" x2="101" y2="118" class="svg-curve-warn"/>
+            <line x1="143" y1="74" x2="143" y2="118" class="svg-curve-warn"/>
+            <line x1="122" y1="30" x2="122" y2="118" class="svg-curve-muted"/>
+            <line x1="101" y1="130" x2="143" y2="130" stroke="var(--warn)" stroke-width="1.4"/>
+            <text x="28" y="24" text-anchor="end" class="svg-label-math">I</text>
+            <text x="31" y="34" text-anchor="end" class="svg-label-math">I₀</text>
+            <text x="31" y="78" text-anchor="end" class="svg-label-muted">I₀/2</text>
+            <text x="206" y="130" text-anchor="end" class="svg-label-math">λ</text>
+            <text x="122" y="143" text-anchor="middle" class="svg-label svg-label--warn">Δλ</text>
+          </svg>
+          <figcaption>图 8-1 谱线宽度 $\Delta\lambda$ 定义</figcaption>
+        </figure>
+
+        <ul class="outline">
+          <li><strong>相干条件</strong>：
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>频率相同；</li>
+              <li><span class="step-mark">2°</span>振动方向相同（或有平行分量）；</li>
+              <li><span class="step-mark">3°</span>具有恒定相位差。<span class="anno">（两束光振幅相当可保证条纹明暗对比度最大。）</span></li>
+            </ul>
+          </li>
+          <li><strong>相位差与光程差</strong>：真空波长为 $\lambda$ 的两列相干波在 $P$ 点相遇时
+            $$\Delta\varphi = (\varphi_2 - \varphi_1) - \frac{2\pi}{\lambda}(L_2 - L_1), \qquad \delta = n_2 r_2 - n_1 r_1$$
+            <span class="anno anno--block">介质中光程 $L = nr$ 在相同相位差标准下等价于真空中的传播距离 $nr$。</span>
+          </li>
+          <li><strong>双光束合成光强</strong>：当 $I_1 = I_2 = I_0$ 时
+            $$I = 4I_0\cos^2\!\left(\frac{\Delta\varphi}{2}\right)$$
+            $$\begin{cases} \text{亮纹：}\ \Delta\varphi = \pm 2k\pi \iff \delta = \pm k\lambda, & k = 0,1,2,\dots \\[6pt] \text{暗纹：}\ \Delta\varphi = \pm(2k-1)\pi \iff \delta = \pm(2k-1)\dfrac{\lambda}{2}, & k = 1,2,3,\dots \end{cases}$$
+          </li>
+        </ul>
+
+        <h2 id="sec-8-2">8.2 分波阵面干涉：杨氏双缝与等效装置</h2>
+        <p>利用同一光源波阵面上不同部分作为相干次波源，称为<span class="mark-key">分波阵面法</span>（体现空间相干性）。典型装置包括杨氏双缝、洛埃镜（反射端引入半波损失）、菲涅耳双棱镜和菲涅耳双面镜。</p>
+
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 560 202" width="560" height="202" role="img" aria-label="杨氏双缝干涉与薄膜等倾干涉双子图">
+            <defs>
+              <marker id="p2-fig11-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+            </defs>
+            <!-- Left panel: Young's double slit -->
+            <rect x="8" y="8" width="266" height="186" rx="4" fill="none" stroke="var(--hairline)" stroke-width="1"/>
+            <text x="141" y="25" text-anchor="middle" class="svg-label svg-label--thm">杨氏双缝干涉</text>
+            <!-- Slit barrier -->
+            <line x1="70" y1="42" x2="70" y2="70" stroke="var(--ink)" stroke-width="2.6"/>
+            <line x1="70" y1="80" x2="70" y2="122" stroke="var(--ink)" stroke-width="2.6"/>
+            <line x1="70" y1="132" x2="70" y2="162" stroke="var(--ink)" stroke-width="2.6"/>
+            <!-- Screen -->
+            <line x1="230" y1="36" x2="230" y2="166" stroke="var(--ink)" stroke-width="2"/>
+            <!-- Centerline -->
+            <line x1="70" y1="101" x2="230" y2="101" class="svg-curve-muted"/>
+            <!-- Rays to P -->
+            <line x1="70" y1="75" x2="230" y2="56" class="svg-curve-thm"/>
+            <line x1="70" y1="127" x2="230" y2="56" class="svg-curve-def"/>
+            <!-- Wavefront perp -->
+            <line x1="70" y1="75" x2="86" y2="120" class="svg-curve-warn"/>
+            <text x="61" y="79" text-anchor="end" class="svg-label-math">S₁</text>
+            <text x="61" y="131" text-anchor="end" class="svg-label-math">S₂</text>
+            <text x="53" y="105" text-anchor="end" class="svg-label-math">d</text>
+            <text x="238" y="60" class="svg-label-math">P</text>
+            <text x="238" y="105" class="svg-label-math">O</text>
+            <text x="150" y="114" text-anchor="middle" class="svg-label-math">D</text>
+            <text x="141" y="182" text-anchor="middle" class="svg-label-muted">Δr ≈ d·x / D，Δx = λD / d</text>
+
+            <!-- Right panel: Thin film equal inclination -->
+            <rect x="286" y="8" width="266" height="186" rx="4" fill="none" stroke="var(--hairline)" stroke-width="1"/>
+            <text x="419" y="25" text-anchor="middle" class="svg-label svg-label--def">薄膜等倾干涉（平行膜）</text>
+            <!-- Film slab -->
+            <rect x="306" y="96" width="224" height="44" class="svg-fill-def"/>
+            <text x="320" y="88" class="svg-label-math">n₁</text>
+            <text x="320" y="122" class="svg-label-math">n₂</text>
+            <text x="320" y="155" class="svg-label-math">n₁</text>
+            <!-- Thickness d -->
+            <line x1="516" y1="96" x2="516" y2="140" class="svg-axis"/>
+            <text x="524" y="122" class="svg-label-math">d</text>
+            <!-- Incident & reflected/refracted rays -->
+            <line x1="336" y1="42" x2="386" y2="96" class="svg-curve-thm" marker-end="url(#p2-fig11-arr-thm)"/>
+            <line x1="386" y1="96" x2="436" y2="42" class="svg-curve-thm" marker-end="url(#p2-fig11-arr-thm)"/>
+            <polyline points="386,96 410,140 434,96 484,42" class="svg-curve-eg"/>
+            <!-- Normal -->
+            <line x1="386" y1="62" x2="386" y2="140" class="svg-curve-muted"/>
+            <!-- Labels -->
+            <text x="374" y="72" text-anchor="end" class="svg-label-math">i</text>
+            <text x="438" y="42" class="svg-label-math">a</text>
+            <text x="488" y="42" class="svg-label-math">b</text>
+            <text x="419" y="182" text-anchor="middle" class="svg-label-muted">δ = 2d√(n₂² − n₁²sin²i) ± λ/2</text>
+          </svg>
+          <figcaption>图 8-2 分波阵面（杨氏双缝）与分振幅（薄膜等倾）干涉光路</figcaption>
+        </figure>
+
+        <ul class="outline">
+          <li><strong>杨氏双缝公式</strong>（缝距 $d$，缝屏距 $D \gg d$）：<span class="line-break">装置对称确保 $\varphi_1 = \varphi_2$，光程差 $\Delta r \approx \dfrac{d}{D}x$：</span>
+            $$\begin{cases} \text{亮条纹：}\ \Delta\varphi = \pm 2k\pi,\quad x = \pm\dfrac{k\lambda D}{d}, & k = 0,1,2,\dots \\[10pt] \text{暗条纹：}\ \Delta\varphi = \pm(2k-1)\pi,\quad x = \pm\dfrac{(2k-1)\lambda D}{2d}, & k = 1,2,\dots \end{cases}$$
+            $$\Delta x = \frac{\lambda D}{d}\ \text{（等间距），} \qquad \Delta x_{\text{展宽}} = \frac{\Delta\lambda\,D}{d}$$
+          </li>
+          <li><strong>透镜等光程与梯度折射率焦距推导</strong>：
+            <ul class="outline">
+              <li>凸透镜中厚边薄，将平面波转换为球面波且不引入额外光程差。</li>
+              <li>对于厚度 $d$、折射率分布 $n(y) = n_0(1 - a y^2)$ 的平板傍轴透镜，轴上与距轴 $y$ 处光程差满足：
+                $$\begin{aligned} \Delta L(y) &= [n(0) - n(y)]\,d = n_0 a d y^2 \\ &= \sqrt{f^2 + y^2} - f \approx \frac{y^2}{2f}\quad (y \ll f) \\ \implies\quad f &= \frac{1}{2n_0 a d} \end{aligned}$$
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <figure class="svg-figure svg-figure--compact svg-figure--framed">
+          <svg viewBox="0 0 390 176" width="390" height="176" role="img" aria-label="梯度折射率平板透镜傍轴焦距推导光路图">
+            <defs>
+              <marker id="p2-fig20-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+            </defs>
+            <!-- Optical axis -->
+            <line x1="22" y1="90" x2="368" y2="90" class="svg-curve-muted"/>
+            <!-- GRIN slab -->
+            <rect x="128" y="34" width="44" height="112" class="svg-fill-def"/>
+            <!-- Parabolic index profile n(y) on right of slab -->
+            <path d="M 176 36 Q 214 90 176 144" class="svg-curve-eg"/>
+            <text x="206" y="54" class="svg-label svg-label--eg">n(y)</text>
+            <text x="150" y="94" text-anchor="middle" class="svg-label svg-label--def">n₀</text>
+            <!-- Thickness d -->
+            <line x1="128" y1="26" x2="172" y2="26" class="svg-axis"/>
+            <text x="150" y="20" text-anchor="middle" class="svg-label-math">d</text>
+            <!-- Incident plane wave rays -->
+            <line x1="34" y1="50" x2="124" y2="50" class="svg-curve-thm" marker-end="url(#p2-fig20-arr-thm)"/>
+            <line x1="34" y1="90" x2="124" y2="90" class="svg-curve-thm" marker-end="url(#p2-fig20-arr-thm)"/>
+            <line x1="34" y1="130" x2="124" y2="130" class="svg-curve-thm" marker-end="url(#p2-fig20-arr-thm)"/>
+            <!-- Wavefront vertical dashed line -->
+            <line x1="78" y1="40" x2="78" y2="140" class="svg-grid"/>
+            <!-- Refracted rays converging to F -->
+            <line x1="172" y1="50" x2="314" y2="88" class="svg-curve-thm" marker-end="url(#p2-fig20-arr-thm)"/>
+            <line x1="172" y1="130" x2="314" y2="92" class="svg-curve-thm" marker-end="url(#p2-fig20-arr-thm)"/>
+            <circle cx="318" cy="90" r="3" class="svg-dot"/>
+            <text x="322" y="106" class="svg-label-math">F</text>
+            <!-- Coordinate y -->
+            <line x1="108" y1="90" x2="108" y2="52" class="svg-axis"/>
+            <text x="100" y="72" text-anchor="end" class="svg-label-math">y</text>
+            <!-- Focal length f -->
+            <line x1="172" y1="156" x2="318" y2="156" class="svg-axis"/>
+            <line x1="172" y1="150" x2="172" y2="160" class="svg-axis"/>
+            <line x1="318" y1="150" x2="318" y2="160" class="svg-axis"/>
+            <text x="245" y="170" text-anchor="middle" class="svg-label-muted">f = 1 / (2n₀ad)（√(f² + y²) − f ≈ y² / 2f）</text>
+          </svg>
+          <figcaption>图 8-3 梯度折射率平板透镜傍轴焦距推导光路</figcaption>
+        </figure>
+
+        <h2 id="sec-8-3">8.3 分振幅干涉：薄膜等倾与等厚</h2>
+        <p>利用薄膜上下表面反射（或透射）将同一入射波分成两束相干波，称为<span class="mark-key">分振幅法</span>。</p>
+        <p>光线从光疏介质（折射率小）射向光密介质（折射率大）发生反射时，相位突变 $\pi$，等价于附加半波光程差 $\dfrac{\lambda}{2}$（即<span class="mark-key">半波损失</span>）；透射光无半波损失。<span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">!</button><span class="sidenote"><span class="sidenote-symbol">!</span> 半波损失速判：仅比较反射界面两侧折射率，光疏射向光密（$n_{\text{入}} &lt; n_{\text{折}}$）有 $\lambda/2$ 附加光程差；两表面均有则相互抵消。</span></span></p>
+        <ul class="outline">
+          <li><strong>等倾干涉</strong>（厚度 $d$ 均匀，折射率 $n_1\text{–}n_2\text{–}n_1$）：同一圆环倾角 $i$ 相同、光程差仅取决于 $i$：
+            $$\delta = 2d\sqrt{n_2^2 - n_1^2\sin^2 i} \pm \frac{\lambda}{2}$$
+            <ul class="outline">
+              <li><span class="anno">$d$、$n_2$ 或 $i$ 越大条纹越密。</span></li>
+              <li><span class="anno">越靠中央 $i$ 越小、$\delta$ 越大、级数 $k$ 越高。</span></li>
+              <li><span class="anno">透射与反射条纹明暗互补（能量守恒）。</span></li>
+            </ul>
+          </li>
+          <li><strong>等厚干涉</strong>（厚度 $d$ 随位置变化，垂直入射 $i = 0$ 时 $\delta = 2n_2 d + \delta'$，$\delta' \in \{0, \lambda/2\}$）：
+            <ul class="outline">
+              <li><strong>劈尖干涉</strong>（楔角 $\theta$ 极小）：
+                <ul class="outline">
+                  <li>相邻亮（暗）纹对应厚度差 $\Delta d = \dfrac{\lambda}{2n_2\cos r}$，条纹间距 $l \approx \dfrac{\lambda}{2n_2\theta}$。</li>
+                  <li>检验光学平面平整度：条纹向劈尖<strong>薄处</strong>弯曲说明该处<strong>凹陷</strong>，向<strong>厚处</strong>弯曲说明<strong>凸起</strong>。</li>
+                </ul>
+              </li>
+              <li><strong>牛顿环</strong>（曲率半径 $R$ 的平凸透镜置于平板上，空气膜 $n_2 = 1$）：
+                <ul class="outline">
+                  <li>由几何关系 $r^2 = R^2 - (R-e)^2 \approx 2Re$ 得 $e \approx \dfrac{r^2}{2R}$。</li>
+                  <li>有半波损失时：
+                    $$\delta = 2e + \frac{\lambda}{2} = \begin{cases} k\lambda, & \text{明环} \\ (2k-1)\dfrac{\lambda}{2}, & \text{暗环} \end{cases}, \qquad r_{k+m}^2 - r_k^2 = m\lambda R$$
+                  </li>
+                  <li><span class="anno">中心为暗斑、级次最低，条纹呈“内疏外密”分布。</span></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 560 206" width="560" height="206" role="img" aria-label="薄膜等厚干涉与劈尖干涉光路双联示意图">
+            <defs>
+              <marker id="p2-fig21-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+              <marker id="p2-fig21-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+              </marker>
+            </defs>
+            <!-- Left panel: Non-uniform thin film equal thickness -->
+            <rect x="8" y="8" width="264" height="190" rx="4" fill="none" stroke="var(--hairline)" stroke-width="1"/>
+            <text x="140" y="25" text-anchor="middle" class="svg-label svg-label--thm">薄膜等厚干涉（非平行膜）</text>
+            <!-- Non-uniform film -->
+            <path d="M 28 96 Q 140 82 252 102 L 252 146 Q 140 132 28 150 Z" class="svg-fill-def"/>
+            <text x="44" y="82" class="svg-label-math">n₁</text>
+            <text x="44" y="128" class="svg-label-math">n₂</text>
+            <!-- Ray a in -->
+            <line x1="68" y1="42" x2="112" y2="91" class="svg-curve-thm" marker-end="url(#p2-fig21-arr-thm)"/>
+            <text x="64" y="42" text-anchor="end" class="svg-label-math">a</text>
+            <!-- Reflected ray b -->
+            <line x1="112" y1="91" x2="162" y2="42" class="svg-curve-thm" marker-end="url(#p2-fig21-arr-thm)"/>
+            <text x="166" y="42" class="svg-label-math">b</text>
+            <!-- Refracted ray a' inside & reflected out b' -->
+            <polyline points="112,91 138,139 170,92 222,42" class="svg-curve-eg" marker-end="url(#p2-fig21-arr-eg)"/>
+            <text x="138" y="156" text-anchor="middle" class="svg-label-math">a'</text>
+            <text x="226" y="42" class="svg-label-math">b'</text>
+            <!-- Local thickness d -->
+            <line x1="210" y1="96" x2="210" y2="140" class="svg-curve-warn"/>
+            <text x="218" y="122" class="svg-label svg-label--warn">d</text>
+            <text x="140" y="185" text-anchor="middle" class="svg-label-muted">δ = 2d√(n₂² − n₁²sin²i) + δ'（i = 0 ⇒ 2n₂d + δ'）</text>
+
+            <!-- Right panel: Wedge interference -->
+            <rect x="288" y="8" width="264" height="190" rx="4" fill="none" stroke="var(--hairline)" stroke-width="1"/>
+            <text x="420" y="25" text-anchor="middle" class="svg-label svg-label--def">劈尖干涉光路</text>
+            <!-- Wedge plates -->
+            <polygon points="316,138 524,138 524,96" class="svg-fill-thm"/>
+            <line x1="316" y1="138" x2="524" y2="138" stroke="var(--ink)" stroke-width="1.8"/>
+            <line x1="316" y1="138" x2="524" y2="96" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Angle theta -->
+            <path d="M 358 138 A 42 42 0 0 0 357 129" class="svg-axis"/>
+            <text x="369" y="133" class="svg-label-math">θ</text>
+            <text x="504" y="128" text-anchor="middle" class="svg-label-math">n₂</text>
+            <text x="350" y="106" class="svg-label-math">n₁</text>
+            <!-- Lens L and focus P -->
+            <ellipse cx="458" cy="64" rx="22" ry="5" class="svg-fill-eg"/>
+            <text x="488" y="68" class="svg-label-math">L</text>
+            <circle cx="458" cy="36" r="2.6" class="svg-dot"/>
+            <text x="466" y="40" class="svg-label-math">P</text>
+            <!-- Source S rays -->
+            <line x1="366" y1="42" x2="438" y2="113" class="svg-curve-thm" marker-end="url(#p2-fig21-arr-thm)"/>
+            <text x="360" y="44" text-anchor="end" class="svg-label-math">S</text>
+            <!-- Reflected b and b' converging through L to P -->
+            <line x1="438" y1="113" x2="448" y2="66" class="svg-curve-thm"/>
+            <line x1="448" y1="62" x2="457" y2="38" class="svg-curve-thm"/>
+            <polyline points="438,113 456,138 470,107 468,66" class="svg-curve-eg"/>
+            <line x1="468" y1="62" x2="459" y2="38" class="svg-curve-eg"/>
+            <text x="434" y="92" text-anchor="end" class="svg-label-math">b</text>
+            <text x="478" y="92" class="svg-label-math">b'</text>
+            <!-- Thickness d -->
+            <line x1="524" y1="96" x2="524" y2="138" class="svg-curve-warn"/>
+            <text x="531" y="120" class="svg-label svg-label--warn">d</text>
+            <text x="420" y="185" text-anchor="middle" class="svg-label-muted">l ≈ λ / (2n₂θ)；向薄处弯 ⇒ 凹陷，向厚处弯 ⇒ 凸起</text>
+          </svg>
+          <figcaption>图 8-4 薄膜等厚干涉与劈尖干涉光路</figcaption>
+        </figure>
+
+        <figure class="svg-figure svg-figure--margin svg-figure--framed">
+          <svg viewBox="0 0 226 154" width="226" height="154" role="img" aria-label="牛顿环平凸透镜与平板间空气膜厚度几何关系">
+            <!-- Glass plate -->
+            <rect x="20" y="114" width="186" height="22" class="svg-fill-def"/>
+            <!-- Lens arc -->
+            <path d="M 32 70 A 150 150 0 0 0 194 70 Z" class="svg-fill-thm"/>
+            <!-- Center axis -->
+            <line x1="113" y1="22" x2="113" y2="122" class="svg-curve-muted"/>
+            <!-- Contact point and thickness e at r -->
+            <line x1="113" y1="100" x2="164" y2="100" class="svg-axis"/>
+            <line x1="164" y1="100" x2="164" y2="114" class="svg-curve-warn" stroke-width="2"/>
+            <text x="139" y="95" text-anchor="middle" class="svg-label-math">r</text>
+            <text x="172" y="110" class="svg-label svg-label--warn">e</text>
+            <text x="113" y="42" text-anchor="middle" class="svg-label svg-label--thm">曲率半径 R</text>
+            <text x="113" y="148" text-anchor="middle" class="svg-label-muted">e ≈ r² / (2R)，中心为暗斑</text>
+          </svg>
+          <figcaption>图 8-5 牛顿环几何关系示意图</figcaption>
+        </figure>
+
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 560 190" width="560" height="190" role="img" aria-label="增透膜与高反射膜结构及半波损失对比示意图">
+            <defs>
+              <marker id="p2-fig12-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+            </defs>
+            <!-- Left: AR coating -->
+            <rect x="10" y="10" width="262" height="170" rx="4" fill="none" stroke="var(--hairline)" stroke-width="1"/>
+            <text x="141" y="29" text-anchor="middle" class="svg-label svg-label--def">增透膜（n₁ &lt; n₂ &lt; n₃，双半波损失抵消）</text>
+            <rect x="46" y="70" width="190" height="32" class="svg-fill-def"/>
+            <rect x="46" y="102" width="190" height="34" class="svg-fill-thm"/>
+            <text x="141" y="61" text-anchor="middle" class="svg-label-math">n₁ = 1</text>
+            <text x="141" y="90" text-anchor="middle" class="svg-label-math">n₂ = 1.38 (d)</text>
+            <text x="141" y="123" text-anchor="middle" class="svg-label-math">n₃ = 1.5</text>
+            <line x1="92" y1="42" x2="92" y2="70" class="svg-curve-thm" marker-end="url(#p2-fig12-arr-thm)"/>
+            <line x1="190" y1="42" x2="190" y2="70" class="svg-curve-thm" marker-end="url(#p2-fig12-arr-thm)"/>
+            <text x="141" y="155" text-anchor="middle" class="svg-label-muted">相消：2n₂d = (2k+1)λ/2</text>
+            <text x="141" y="170" text-anchor="middle" class="svg-label svg-label--def">d_min = λ / (4n₂)</text>
+
+            <!-- Right: HR coating -->
+            <rect x="288" y="10" width="262" height="170" rx="4" fill="none" stroke="var(--hairline)" stroke-width="1"/>
+            <text x="419" y="29" text-anchor="middle" class="svg-label svg-label--eg">高反射膜（n₁ &lt; n₂ &gt; n₃，δ' = λ/2）</text>
+            <rect x="324" y="70" width="190" height="32" class="svg-fill-eg"/>
+            <rect x="324" y="102" width="190" height="34" class="svg-fill-thm"/>
+            <text x="419" y="61" text-anchor="middle" class="svg-label-math">n₁ = 1</text>
+            <text x="419" y="90" text-anchor="middle" class="svg-label-math">n₂ = 2.35 (d)</text>
+            <text x="419" y="123" text-anchor="middle" class="svg-label-math">n₃ = 1.5</text>
+            <line x1="370" y1="42" x2="370" y2="70" class="svg-curve-thm" marker-end="url(#p2-fig12-arr-thm)"/>
+            <line x1="468" y1="42" x2="468" y2="70" class="svg-curve-thm" marker-end="url(#p2-fig12-arr-thm)"/>
+            <text x="419" y="155" text-anchor="middle" class="svg-label-muted">增强：2n₂d + λ/2 = kλ</text>
+            <text x="419" y="170" text-anchor="middle" class="svg-label svg-label--eg">d_min = λ / (4n₂)</text>
+          </svg>
+          <figcaption>图 8-6 增透膜与高反射膜的折射率配置与最小膜厚（取最小厚度以减小吸收损耗）</figcaption>
+        </figure>
+        <p><strong>增透膜与高反射膜条件推导</strong>（平行单色光垂直入射，反射光程差 $\delta = 2n_2 d + \delta'$）：</p>
+        $$\delta = 2n_2 d + \delta' = \begin{cases} k\lambda & \text{（反射增强）} \\[4pt] (2k+1)\dfrac{\lambda}{2} & \text{（反射相消）} \end{cases} \qquad (k = 0,\pm 1,\pm 2,\dots)$$
+        $$\begin{cases} \text{增透膜（}n_1 &lt; n_2 &lt; n_3\text{，}\delta'=0\text{）：} & 2n_2 d = (2k+1)\dfrac{\lambda}{2} \implies d = \dfrac{(2k+1)\lambda}{4n_2} \xrightarrow{k=0} d_{\min} = \dfrac{\lambda}{4n_2} \\[12pt] \text{高反射膜（}n_1 &lt; n_2 &gt; n_3\text{，}\delta'=\dfrac{\lambda}{2}\text{）：} & 2n_2 d + \dfrac{\lambda}{2} = k\lambda \implies d = \left(k - \dfrac{1}{2}\right)\dfrac{\lambda}{2n_2} \xrightarrow{k=1} d_{\min} = \dfrac{\lambda}{4n_2} \end{cases}$$
+
+        <h2 id="sec-8-4">8.4 迈克耳孙干涉仪与光的相干性</h2>
+        <p>迈克耳孙干涉仪利用分束板 $G_1$ 与等厚补偿板 $G_2$（抵消两臂玻璃光程差）将入射光分为两束垂直反射光，分别射向可动镜 $M_1$ 与固定镜 $M_2$。</p>
+        <p>设 $M_1$ 的虚像为 $M_1'$，则当 $M_1' \parallel M_2$ 时观察到<span class="mark-key">等倾干涉</span>，倾斜时观察到<span class="mark-key">等厚干涉</span>。</p>
+
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 540 190" width="540" height="190" role="img" aria-label="迈克耳孙干涉仪光路简图">
+            <defs>
+              <marker id="p2-fig14-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+            </defs>
+            <!-- Source S -->
+            <circle cx="80" cy="108" r="7" class="svg-fill-eg"/>
+            <text x="64" y="112" text-anchor="end" class="svg-label-math">S</text>
+            <!-- Beam splitter G1 (45 deg) -->
+            <line x1="210" y1="138" x2="270" y2="78" stroke="var(--thm)" stroke-width="3"/>
+            <text x="206" y="148" text-anchor="end" class="svg-label-muted">分束板 G₁</text>
+            <!-- Compensator G2 (45 deg) -->
+            <line x1="242" y1="138" x2="302" y2="78" stroke="var(--def)" stroke-width="2" stroke-dasharray="4 2"/>
+            <text x="308" y="138" class="svg-label-muted">补偿板 G₂</text>
+            <!-- Mirror M1 (top) -->
+            <line x1="205" y1="24" x2="275" y2="24" stroke="var(--ink)" stroke-width="3"/>
+            <text x="284" y="28" class="svg-label-math">M₁（可动）</text>
+            <!-- Virtual image M1' -->
+            <line x1="205" y1="42" x2="275" y2="42" class="svg-curve-muted"/>
+            <text x="198" y="46" text-anchor="end" class="svg-label-muted">M₁'</text>
+            <!-- Mirror M2 (right) -->
+            <line x1="398" y1="74" x2="398" y2="142" stroke="var(--ink)" stroke-width="3"/>
+            <text x="408" y="112" class="svg-label-math">M₂（固定）</text>
+            <!-- Eye / detector E -->
+            <ellipse cx="240" cy="172" rx="14" ry="8" class="svg-fill-thm"/>
+            <text x="262" y="176" class="svg-label-math">E（观察屏）</text>
+            <!-- Light paths -->
+            <line x1="88" y1="108" x2="240" y2="108" class="svg-curve-eg" marker-end="url(#p2-fig14-arr-thm)"/>
+            <line x1="240" y1="108" x2="240" y2="24" class="svg-curve-thm"/>
+            <line x1="240" y1="108" x2="398" y2="108" class="svg-curve-def"/>
+            <line x1="240" y1="108" x2="240" y2="164" class="svg-curve-thm"/>
+            <!-- Formula callout -->
+            <text x="415" y="42" class="svg-label svg-label--thm">M₁ 移 Δd ⇒ Δδ = 2nΔd = Nλ</text>
+            <text x="415" y="60" class="svg-label-muted">插厚 e 介质片：Δδ = 2(n−1)e</text>
+          </svg>
+          <figcaption>图 8-7 迈克耳孙干涉仪光路结构与条纹计数公式</figcaption>
+        </figure>
+
+        <ul class="outline">
+          <li><strong>条纹移动公式</strong>：
+            $$\begin{cases} \text{移动 } M_1\text{ 距离 } d： & \Delta\delta = 2nd = N\lambda \iff d = \dfrac{N\lambda}{2n} \iff \lambda = \dfrac{2nd}{N} \\[10pt] \text{插入折射率 } n\text{、厚 } e\text{ 薄片：} & \Delta\delta = 2(n - 1)e = N\lambda \end{cases}$$
+          </li>
+          <li><strong>时间相干性</strong>（受限于单色性 $\Delta\lambda$，$L_c$ 为单次辐射波列长度）：
+            $$\begin{cases} L_c = \dfrac{\lambda^2}{\Delta\lambda}, \qquad \tau = \dfrac{L_c}{c} \\[8pt] \text{干涉条件：}\ \delta &lt; L_c \end{cases}$$
+          </li>
+          <li><strong>空间相干性</strong>（受限于光源线度 $a$，光源到双缝距 $D'$、缝距 $d$）：
+            $$\begin{cases} a_{\max} = \dfrac{D'}{d}\lambda, \qquad d_{\text{coh}} = \dfrac{D'}{a}\lambda \\[8pt] \text{干涉条件：}\ a &lt; a_{\max}\ \text{或}\ d &lt; d_{\text{coh}} \end{cases}$$
+          </li>
+        </ul>
+
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 540 192" width="540" height="192" role="img" aria-label="扩展光源空间相干性示意图：光源宽度 a、双缝间距 d 及干涉条纹叠加">
+            <!-- Extended source -->
+            <rect x="64" y="66" width="12" height="60" rx="2" class="svg-fill-eg"/>
+            <text x="58" y="72" text-anchor="end" class="svg-label-muted" font-size="10">子波源 1</text>
+            <text x="58" y="128" text-anchor="end" class="svg-label-muted" font-size="10">子波源 2</text>
+            <line x1="84" y1="66" x2="84" y2="126" class="svg-axis"/>
+            <text x="93" y="100" class="svg-label-math">a</text>
+            <!-- Double slit screen -->
+            <line x1="230" y1="26" x2="230" y2="62" stroke="var(--ink)" stroke-width="2.6"/>
+            <line x1="230" y1="72" x2="230" y2="120" stroke="var(--ink)" stroke-width="2.6"/>
+            <line x1="230" y1="130" x2="230" y2="166" stroke="var(--ink)" stroke-width="2.6"/>
+            <text x="230" y="54" text-anchor="middle" class="svg-label-math">S₁</text>
+            <text x="230" y="146" text-anchor="middle" class="svg-label-math">S₂</text>
+            <text x="218" y="100" text-anchor="end" class="svg-label-math">d</text>
+            <!-- Observation screen -->
+            <line x1="454" y1="24" x2="454" y2="168" stroke="var(--ink)" stroke-width="2"/>
+            <!-- Rays from center S0 -->
+            <line x1="76" y1="96" x2="230" y2="67" class="svg-curve-muted"/>
+            <line x1="76" y1="96" x2="230" y2="125" class="svg-curve-muted"/>
+            <!-- Rays from edge source 1 (thm) -->
+            <line x1="76" y1="68" x2="230" y2="67" class="svg-curve-thm"/>
+            <line x1="76" y1="68" x2="230" y2="125" class="svg-curve-thm"/>
+            <line x1="230" y1="67" x2="454" y2="82" class="svg-curve-thm"/>
+            <line x1="230" y1="125" x2="454" y2="82" class="svg-curve-thm"/>
+            <!-- Rays from edge source 2 (def) -->
+            <line x1="76" y1="124" x2="230" y2="67" class="svg-curve-def"/>
+            <line x1="76" y1="124" x2="230" y2="125" class="svg-curve-def"/>
+            <line x1="230" y1="67" x2="454" y2="110" class="svg-curve-def"/>
+            <line x1="230" y1="125" x2="454" y2="110" class="svg-curve-def"/>
+            <!-- Intensity wave schematic on screen -->
+            <path d="M 460 32 Q 478 44 460 56 Q 478 68 460 80 Q 478 92 460 104 Q 478 116 460 128 Q 478 140 460 152" class="svg-curve-thm"/>
+            <path d="M 460 44 Q 478 56 460 68 Q 478 80 460 92 Q 478 104 460 116 Q 478 128 460 140 Q 478 152 460 164" class="svg-curve-def"/>
+            <text x="485" y="100" class="svg-label-muted" font-size="10">条纹错位</text>
+            <text x="485" y="114" class="svg-label-muted" font-size="10">对比度↓</text>
+            <!-- Distances D' and D -->
+            <line x1="76" y1="166" x2="230" y2="166" class="svg-axis"/>
+            <text x="153" y="182" text-anchor="middle" class="svg-label-math">D'</text>
+            <line x1="230" y1="166" x2="454" y2="166" class="svg-axis"/>
+            <text x="342" y="182" text-anchor="middle" class="svg-label-math">D</text>
+            <!-- Labels P, O -->
+            <text x="446" y="100" text-anchor="end" class="svg-label-math">O</text>
+            <text x="342" y="22" text-anchor="middle" class="svg-label-muted">a_max = (D'/d)λ，d_coh = (D'/a)λ（超过即条纹模糊消失）</text>
+          </svg>
+          <figcaption>图 8-8 扩展光源空间相干性示意图</figcaption>
+        </figure>
+      </section>
+
+      <!-- ==================== 9 波动光学：衍射与偏振 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-9"><span class="sec-num">9</span>波动光学：衍射与偏振</h1>
+
+        <h2 id="sec-9-1">9.1 惠更斯–菲涅耳原理与单缝夫琅禾费衍射</h2>
+        <p>光偏离直线传播绕过障碍物的现象称为衍射（当孔/缝尺度 $a \approx \lambda$ 或 $a &lt; \lambda$ 时显著）。</p>
+        <p><span class="mark-key">惠更斯–菲涅耳原理</span>指出：同一波阵面 $S$ 上各面积元发出的子波均为相干波，场点 $P$ 处总振动是全部子波相干叠加的积分。</p>
+        <p>按距离分为菲涅耳衍射（有限远）与夫琅禾费衍射（光源与观察屏均为平行光/无穷远）。</p>
+
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 560 198" width="560" height="198" role="img" aria-label="单缝夫琅禾费衍射半波带划分与光强分布图">
+            <defs>
+              <marker id="p2-fig15-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+              </marker>
+            </defs>
+            <!-- Left: Half-wave zones -->
+            <rect x="8" y="8" width="260" height="182" rx="4" fill="none" stroke="var(--hairline)" stroke-width="1"/>
+            <text x="138" y="25" text-anchor="middle" class="svg-label svg-label--thm">单缝半波带划分</text>
+            <line x1="78" y1="36" x2="78" y2="62" stroke="var(--ink)" stroke-width="2.6"/>
+            <line x1="78" y1="138" x2="78" y2="164" stroke="var(--ink)" stroke-width="2.6"/>
+            <!-- Slit with 2 half-wave zones -->
+            <line x1="78" y1="100" x2="105" y2="100" class="svg-curve-muted"/>
+            <line x1="78" y1="62" x2="210" y2="96" class="svg-curve-thm"/>
+            <line x1="78" y1="100" x2="210" y2="134" class="svg-curve-def"/>
+            <line x1="78" y1="138" x2="210" y2="172" class="svg-curve-thm"/>
+            <!-- Wavefront perpendicular AC -->
+            <line x1="78" y1="62" x2="102" y2="146" class="svg-curve-warn"/>
+            <text x="64" y="65" text-anchor="end" class="svg-label-math">A</text>
+            <text x="64" y="141" text-anchor="end" class="svg-label-math">B</text>
+            <text x="52" y="104" text-anchor="end" class="svg-label-math">a</text>
+            <text x="111" y="154" class="svg-label-math">C</text>
+            <text x="150" y="62" class="svg-label-muted">a sinθ = λ</text>
+            <text x="138" y="180" text-anchor="middle" class="svg-label-muted">分 2 个半波带 → 一级暗纹</text>
+
+            <!-- Right: Intensity curve sinc^2(u) -->
+            <rect x="280" y="8" width="272" height="182" rx="4" fill="none" stroke="var(--hairline)" stroke-width="1"/>
+            <text x="416" y="25" text-anchor="middle" class="svg-label svg-label--def">光强 I(θ) = I₀ (sin u / u)²</text>
+            <line x1="298" y1="146" x2="536" y2="146" class="svg-axis" marker-end="url(#p2-fig15-arr-muted)"/>
+            <line x1="416" y1="156" x2="416" y2="36" class="svg-axis" marker-end="url(#p2-fig15-arr-muted)"/>
+            <!-- sinc^2 approximation path -->
+            <path d="M 308 144 C 318 140, 326 140, 336 146 C 346 142, 356 130, 366 138 C 373 144, 376 146, 380 146 C 390 140, 400 48, 416 48 C 432 48, 442 140, 452 146 C 456 146, 459 144, 466 138 C 476 130, 486 142, 496 146 C 506 140, 514 140, 524 144" class="svg-curve-thm" fill="var(--thm-tint)" fill-opacity="0.4"/>
+            <text x="424" y="45" class="svg-label-math">I₀</text>
+            <text x="380" y="160" text-anchor="middle" class="svg-label-muted">−λ/a</text>
+            <text x="452" y="160" text-anchor="middle" class="svg-label-muted">+λ/a</text>
+            <text x="342" y="160" text-anchor="middle" class="svg-label-muted">−2λ/a</text>
+            <text x="490" y="160" text-anchor="middle" class="svg-label-muted">+2λ/a</text>
+            <text x="416" y="179" text-anchor="middle" class="svg-label-muted">中央明纹角宽 2λ/a（含绝大多数能量）</text>
+          </svg>
+          <figcaption>图 9-1 单缝夫琅禾费衍射半波带法与光强分布曲线</figcaption>
+        </figure>
+
+        <ul class="outline">
+          <li><strong>半波带法明暗纹条件</strong>（正入射，缝宽 $a$）：
+            $$\delta = a\sin\theta = \begin{cases} 0, & \text{中央明纹（角宽 } 2\lambda/a\text{）} \\[4pt] \pm k\lambda\ (k=1,2,\dots), & \text{暗纹（偶数个半波带成对相消）} \\[4pt] \pm\dfrac{2k+1}{2}\lambda\ (k=1,2,\dots), & \text{次明纹（奇数个半波带余一不抵消）} \end{cases}$$
+          </li>
+          <li><strong>斜入射衍射</strong>（入射角 $\varphi$）：$\delta = a(\sin\theta \mp \sin\varphi)$（入射与衍射光线在法线<strong>异侧</strong>取减，<strong>同侧</strong>取加）；中央明纹向光线倾斜方向移动。</li>
+          <li><strong>振幅矢量法光强分布</strong>：令 $u = \dfrac{\pi a\sin\theta}{\lambda}$（恰好为边缘光线相位差的一半），则
+            $$A_\theta = N A_1\frac{\sin u}{u}, \qquad I(\theta) = I_0\!\left(\frac{\sin u}{u}\right)^2$$
+          </li>
+        </ul>
+
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 560 194" width="560" height="194" role="img" aria-label="斜入射单缝夫琅禾费衍射双联图：异侧相减与同侧相加">
+            <defs>
+              <marker id="p2-fig23-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+              <marker id="p2-fig23-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+              </marker>
+            </defs>
+            <!-- Left panel: opposite side of normal (minus) -->
+            <rect x="8" y="8" width="264" height="178" rx="4" fill="none" stroke="var(--hairline)" stroke-width="1"/>
+            <text x="140" y="25" text-anchor="middle" class="svg-label svg-label--thm">异侧：δ = a(sinθ − sinφ)</text>
+            <!-- Slit -->
+            <line x1="120" y1="36" x2="120" y2="62" stroke="var(--ink)" stroke-width="2.6"/>
+            <line x1="120" y1="124" x2="120" y2="152" stroke="var(--ink)" stroke-width="2.6"/>
+            <text x="112" y="62" text-anchor="end" class="svg-label-math">A</text>
+            <text x="112" y="130" text-anchor="end" class="svg-label-math">B</text>
+            <text x="110" y="96" text-anchor="end" class="svg-label-math">a</text>
+            <!-- Normals -->
+            <line x1="48" y1="62" x2="194" y2="62" class="svg-grid"/>
+            <line x1="48" y1="124" x2="194" y2="124" class="svg-grid"/>
+            <!-- Incident parallel rays tilted up-right (from lower-left) -->
+            <line x1="46" y1="88" x2="117" y2="63" class="svg-curve-thm" marker-end="url(#p2-fig23-arr-thm)"/>
+            <line x1="46" y1="150" x2="117" y2="125" class="svg-curve-thm" marker-end="url(#p2-fig23-arr-thm)"/>
+            <text x="64" y="75" class="svg-label-math">φ</text>
+            <!-- Incident wavefront perp -->
+            <line x1="120" y1="62" x2="100" y2="131" class="svg-curve-warn"/>
+            <text x="90" y="146" text-anchor="end" class="svg-label-muted" font-size="10">a sinφ</text>
+            <!-- Diffracted rays tilted up-right (same side? No: normal separates!) -->
+            <!-- For opposite sides of normal: incident comes from above normal (down-right), diffracted goes up-right -->
+            <line x1="120" y1="62" x2="230" y2="42" class="svg-curve-eg" marker-end="url(#p2-fig23-arr-eg)"/>
+            <line x1="120" y1="124" x2="230" y2="104" class="svg-curve-eg" marker-end="url(#p2-fig23-arr-eg)"/>
+            <text x="172" y="57" class="svg-label-math">θ</text>
+            <line x1="120" y1="124" x2="134" y2="59" class="svg-curve-def"/>
+            <text x="150" y="138" class="svg-label-muted" font-size="10">a sinθ</text>
+            <!-- Screen -->
+            <line x1="238" y1="36" x2="238" y2="154" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="245" y="48" class="svg-label-math">P</text>
+            <text x="140" y="173" text-anchor="middle" class="svg-label-muted">入射与衍射均偏向同侧，光程差相减</text>
+
+            <!-- Right panel: same side of normal (plus) -->
+            <rect x="288" y="8" width="264" height="178" rx="4" fill="none" stroke="var(--hairline)" stroke-width="1"/>
+            <text x="420" y="25" text-anchor="middle" class="svg-label svg-label--def">同侧：δ = a(sinθ + sinφ)</text>
+            <!-- Slit -->
+            <line x1="400" y1="36" x2="400" y2="62" stroke="var(--ink)" stroke-width="2.6"/>
+            <line x1="400" y1="124" x2="400" y2="152" stroke="var(--ink)" stroke-width="2.6"/>
+            <text x="392" y="62" text-anchor="end" class="svg-label-math">A</text>
+            <text x="392" y="130" text-anchor="end" class="svg-label-math">B</text>
+            <text x="390" y="96" text-anchor="end" class="svg-label-math">a</text>
+            <!-- Normals -->
+            <line x1="328" y1="62" x2="474" y2="62" class="svg-grid"/>
+            <line x1="328" y1="124" x2="474" y2="124" class="svg-grid"/>
+            <!-- Incident parallel rays tilted down-right (from upper-left) -->
+            <line x1="328" y1="38" x2="397" y2="61" class="svg-curve-thm" marker-end="url(#p2-fig23-arr-thm)"/>
+            <line x1="328" y1="100" x2="397" y2="123" class="svg-curve-thm" marker-end="url(#p2-fig23-arr-thm)"/>
+            <text x="348" y="57" class="svg-label-math">φ</text>
+            <line x1="400" y1="124" x2="380" y2="55" class="svg-curve-warn"/>
+            <text x="372" y="48" text-anchor="end" class="svg-label-muted" font-size="10">a sinφ</text>
+            <!-- Diffracted rays tilted up-right (same upper half as incident ray's normal side!) -->
+            <line x1="400" y1="62" x2="510" y2="42" class="svg-curve-eg" marker-end="url(#p2-fig23-arr-eg)"/>
+            <line x1="400" y1="124" x2="510" y2="104" class="svg-curve-eg" marker-end="url(#p2-fig23-arr-eg)"/>
+            <text x="452" y="57" class="svg-label-math">θ</text>
+            <line x1="400" y1="124" x2="414" y2="59" class="svg-curve-def"/>
+            <text x="430" y="138" class="svg-label-muted" font-size="10">a sinθ</text>
+            <!-- Screen -->
+            <line x1="518" y1="36" x2="518" y2="154" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="525" y="48" class="svg-label-math">P</text>
+            <text x="420" y="173" text-anchor="middle" class="svg-label-muted">入射与衍射在法线同侧，光程差相加</text>
+          </svg>
+          <figcaption>图 9-2 斜入射单缝衍射光程差符号判据（异侧取减，同侧取加）</figcaption>
+        </figure>
+
+        <h2 id="sec-9-2">9.2 衍射光栅与缺级、分辨本领</h2>
+        <p>由 $N$ 条等宽（$a$）、等间距（$b$）狭缝周期排列构成，光栅常数 $d = a + b$。</p>
+        <p>相邻狭缝光程差 $\delta_{\text{adj}} = d\sin\theta$（由于 $d$ 通常很小，$\theta$ 较大，<span class="warn">一般不作 $\sin\theta \approx \tan\theta \approx \theta$ 近似</span>）。</p>
+        <ul class="outline">
+          <li><strong>光栅方程与暗纹</strong>：
+            $$\begin{cases} \text{主极大：}\ d\sin\theta = \pm k\lambda, & k = 0,1,2,\dots,\ |k| &lt; d/\lambda \\[6pt] \text{暗纹：}\ Nd\sin\theta = \pm k'\lambda, & k' = 0,1,2,\dots,\ k' \neq kN \end{cases}$$
+            <span class="anno anno--block">两相邻主极大间有 $N-1$ 条暗纹与 $N-2$ 个次极大；第 $k$ 级主极大角宽度与相邻主极大角间距为：</span>
+            $$\Delta\theta_w = \frac{2\lambda}{Nd\cos\theta_k}, \qquad \Delta\theta_k = \frac{\lambda}{d\cos\theta_k}$$
+          </li>
+          <li><strong>总光强与缺级现象</strong>：单缝衍射因子与 $N$ 缝干涉因子的乘积
+            $$I(\theta) = I_0\!\left(\frac{\sin u}{u}\right)^2\left(\frac{\sin N\alpha}{\sin\alpha}\right)^2, \qquad u = \frac{\pi a\sin\theta}{\lambda},\ \alpha = \frac{\pi d\sin\theta}{\lambda}$$
+            <p>当某一衍射角 $\theta$ 同时满足光栅主极大与单缝衍射暗纹时发生缺级（与 $\lambda$ 无关）：</p>
+            $$\begin{cases} d\sin\theta = k_2\lambda & \text{（光栅主极大）} \\[6pt] a\sin\theta = k_1\lambda,\ k_1 = \pm 1,\pm 2,\dots & \text{（单缝衍射暗纹）} \end{cases} \implies k_2 = \frac{d}{a}k_1$$
+            <p class="aside">计算步骤：</p>
+            <ol class="outline">
+              <li><span class="step-mark">1°</span>由 $|\sin\theta| &lt; 1$ 定最高级次 $|k| &lt; d/\lambda$；</li>
+              <li><span class="step-mark">2°</span>剔除缺级 $k_2 = \frac{d}{a}k_1$；</li>
+              <li><span class="step-mark">3°</span>单缝中央明纹包络内可见亮纹满足 $|k| &lt; d/a$。</li>
+            </ol>
+          </li>
+          <li><strong>光栅分辨本领</strong>：
+            <ul class="outline">
+              <li>白光入射时 $k=0$ 级为白光，$k \ge 1$ 级按波长色散成内紫外红光谱。</li>
+              <li>由瑞利判据，$\lambda + \Delta\lambda$ 的第 $k$ 级主极大恰好落在 $\lambda$ 的第 $k$ 级主极大旁第一暗纹（$k' = kN + 1$）上：
+                $$\begin{cases} d\sin\theta = k(\lambda + \Delta\lambda) & \text{（}\lambda+\Delta\lambda\text{ 第 } k\text{ 级主极大）} \\[6pt] Nd\sin\theta = (kN + 1)\lambda & \text{（}\lambda\text{ 第 } k\text{ 级旁第一暗纹）} \end{cases} \implies R = \frac{\lambda}{\Delta\lambda} = kN$$
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 540 185" width="540" height="185" role="img" aria-label="光栅衍射主极大与单缝包络缺级示意图（d/a=3）">
+            <defs>
+              <marker id="p2-fig16-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+              </marker>
+            </defs>
+            <line x1="28" y1="150" x2="514" y2="150" class="svg-axis" marker-end="url(#p2-fig16-arr-muted)"/>
+            <line x1="270" y1="158" x2="270" y2="20" class="svg-axis" marker-end="url(#p2-fig16-arr-muted)"/>
+            <!-- Single-slit diffraction envelope -->
+            <path d="M 52 146 C 72 132, 92 134, 114 150 C 148 134, 198 30, 270 30 C 342 30, 392 134, 426 150 C 448 134, 468 132, 488 146" class="svg-curve-warn"/>
+            <!-- Principal maxima spikes (d/a=3, spacing 52px -> missing at k=±3 i.e. x=114, 426) -->
+            <line x1="270" y1="150" x2="270" y2="30" stroke="var(--thm)" stroke-width="3"/>
+            <line x1="218" y1="150" x2="218" y2="66" stroke="var(--thm)" stroke-width="2.6"/>
+            <line x1="322" y1="150" x2="322" y2="66" stroke="var(--thm)" stroke-width="2.6"/>
+            <line x1="166" y1="150" x2="166" y2="128" stroke="var(--thm)" stroke-width="2.4"/>
+            <line x1="374" y1="150" x2="374" y2="128" stroke="var(--thm)" stroke-width="2.4"/>
+            <line x1="62" y1="150" x2="62" y2="140" stroke="var(--thm)" stroke-width="2"/>
+            <line x1="478" y1="150" x2="478" y2="140" stroke="var(--thm)" stroke-width="2"/>
+            <!-- Missing orders marked with hollow circles -->
+            <circle cx="114" cy="150" r="4" class="svg-node svg-node--eg"/>
+            <circle cx="426" cy="150" r="4" class="svg-node svg-node--eg"/>
+            <!-- Labels -->
+            <text x="270" y="166" text-anchor="middle" class="svg-label-muted">0</text>
+            <text x="218" y="166" text-anchor="middle" class="svg-label-muted">−1</text>
+            <text x="322" y="166" text-anchor="middle" class="svg-label-muted">+1</text>
+            <text x="166" y="166" text-anchor="middle" class="svg-label-muted">−2</text>
+            <text x="374" y="166" text-anchor="middle" class="svg-label-muted">+2</text>
+            <text x="114" y="166" text-anchor="middle" class="svg-label svg-label--eg">−3(缺)</text>
+            <text x="426" y="166" text-anchor="middle" class="svg-label svg-label--eg">+3(缺)</text>
+            <text x="62" y="166" text-anchor="middle" class="svg-label-muted">−4</text>
+            <text x="478" y="166" text-anchor="middle" class="svg-label-muted">+4</text>
+            <text x="370" y="45" class="svg-label svg-label--warn">单缝衍射包络</text>
+            <text x="280" y="24" class="svg-label-math">I</text>
+            <text x="518" y="154" class="svg-label-math">k</text>
+          </svg>
+          <figcaption>图 9-3 衍射光栅主极大与缺级示意（$d/a = 3$，$k = \pm 3$ 缺失）</figcaption>
+        </figure>
+
+        <h2 id="sec-9-3">9.3 圆孔衍射、X 射线衍射与光刻分辨率</h2>
+        <ul class="outline">
+          <li><strong>圆孔衍射与艾里斑</strong>：孔径 $D$ 的圆孔产生中心最亮圆斑（艾里斑），由瑞利判据得最小分辨角、最小分辨间距与仪器分辨本领：
+            $$\sin\theta_1 \approx \theta_1 \approx 1.22\frac{\lambda}{D}, \qquad R_{\text{Airy}} = f\tan\theta_1 \approx 1.22\frac{\lambda}{D}f$$
+            $$\theta_{\min} = 1.22\frac{\lambda}{D}, \qquad \Delta y_{\min} = L\theta_{\min} = 1.22\frac{\lambda}{D}L, \qquad R_{\text{inst}} = \frac{1}{\theta_{\min}} = \frac{D}{1.22\lambda}$$
+          </li>
+          <li><strong>X 射线晶体衍射（布拉格方程）</strong>：$\lambda \in (0.01, 10)\ \mathrm{nm}$，晶体原子面构成三维空间光栅，衍射加强条件为
+            $$2d\sin\theta = k\lambda \qquad (k = 1,2,3,\dots)$$
+            <span class="anno anno--block"><span class="warn">$\theta$ 是掠射角（入射光与晶面的夹角），不是入射角。</span></span>
+          </li>
+          <li><strong>光刻机分辨率</strong>：浸没式光刻将介质内波长缩短为 $\lambda_0/n$，数值孔径 $\mathrm{NA} = n\sin\theta$（$k_1$ 为工艺因子）：
+            $$\theta_{\min} = 1.22\frac{\lambda_0}{nD}, \qquad R_{\text{litho}} = k_1\frac{\lambda_0}{\mathrm{NA}}, \qquad \mathrm{NA} = n\sin\theta$$
+          </li>
+        </ul>
+
+        <h2 id="sec-9-4">9.4 光的偏振、马吕斯定律与布儒斯特定律</h2>
+        <p>光波的偏振态分为五类，其中线偏振、圆偏振、椭圆偏振合称为<span class="mark-key">完全偏振光</span>：<span class="sidenote-wrap"><button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button><span class="sidenote"><span class="sidenote-symbol">?</span> 自然光通过任意偏振片后光强减半为 $I_0/2$；此后每再过一块偏振片，才按马吕斯定律乘以 $\cos^2\alpha$。</span></span></p>
+        $$\begin{aligned} &\text{自然光：}\ I_x = I_y = \tfrac{1}{2}I_0\text{（无固定相位差）} \\ &\text{完全偏振光}\begin{cases} \text{线偏振光：} & \Delta\varphi = 0\ \text{或}\ \pi \\[2pt] \text{圆偏振光：} & I_x = I_y,\ \Delta\varphi = \pm\pi/2 \\[2pt] \text{椭圆偏振光：} & I_x \neq I_y,\ \Delta\varphi \neq 0,\pi,\pm\pi/2 \end{cases} \\ &\text{部分偏振光：自然光与完全偏振光的非相干叠加} \end{aligned}$$
+        <ul class="outline">
+          <li><strong>马吕斯定律</strong>：
+            <ul class="outline">
+              <li>自然光通过任意偏振片后光强恒为 $I_1 = \dfrac{1}{2}I_0$。</li>
+              <li>光强为 $I_0$ 的线偏振光通过偏振化方向与振动方向夹角为 $\alpha$ 的检偏器后，透射光强为
+                $$I = I_0\cos^2\alpha \qquad (A = A_0\cos\alpha)$$
+              </li>
+            </ul>
+          </li>
+          <li><strong>菲涅耳反射与布儒斯特定律</strong>：
+            <ul class="outline">
+              <li>光经介质界面反射/折射时，$s$（垂直入射面）分量反射增强、$p$（平行入射面）分量透射增强，通常二者均为部分偏振光。</li>
+              <li>当入射角等于<span class="mark-key">起偏振角（布儒斯特角）</span> $i_B$ 时，$r_p = 0$，反射光为垂直入射面的完全线偏振光，且反射线与折射线正交：
+                $$\tan i_B = \frac{n_2}{n_1}, \qquad i_B + r_B = 90^\circ$$
+              </li>
+              <li><span class="anno">应用：</span>
+                <ol class="outline">
+                  <li><span class="step-mark">1°</span>玻璃片堆（多次反射滤去 $s$ 分量得高纯透射线偏振光）；</li>
+                  <li><span class="step-mark">2°</span>布儒斯特窗（激光谐振腔两端使 $p$ 分量无反射损耗输出）。</li>
+                </ol>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <figure class="svg-figure svg-figure--framed">
+          <svg viewBox="0 0 540 190" width="540" height="190" role="img" aria-label="布儒斯特定律反射折射正交与渥拉斯顿棱镜分光示意图">
+            <defs>
+              <marker id="p2-fig17-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+            </defs>
+            <!-- Left: Brewster angle -->
+            <rect x="8" y="8" width="258" height="174" rx="4" fill="none" stroke="var(--hairline)" stroke-width="1"/>
+            <text x="137" y="25" text-anchor="middle" class="svg-label svg-label--thm">布儒斯特定律（tan i_B = n₂/n₁）</text>
+            <rect x="20" y="96" width="234" height="72" class="svg-fill-def"/>
+            <line x1="137" y1="36" x2="137" y2="164" class="svg-curve-muted"/>
+            <!-- Incident ray -->
+            <line x1="48" y1="42" x2="137" y2="96" class="svg-curve-thm" marker-end="url(#p2-fig17-arr-thm)"/>
+            <!-- Reflected ray (s-polarized only) -->
+            <line x1="137" y1="96" x2="226" y2="42" class="svg-curve-warn" marker-end="url(#p2-fig17-arr-thm)"/>
+            <!-- Refracted ray (perp to reflected) -->
+            <line x1="137" y1="96" x2="176" y2="160" class="svg-curve-eg"/>
+            <!-- Right angle mark between reflected & refracted -->
+            <polyline points="148,89 156,102 145,109" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+            <text x="128" y="64" text-anchor="end" class="svg-label-math">i_B</text>
+            <text x="148" y="138" class="svg-label-math">r_B</text>
+            <text x="208" y="42" class="svg-label svg-label--warn">全 s 偏振</text>
+            <text x="32" y="114" class="svg-label-math">n₂</text>
+            <text x="32" y="88" class="svg-label-math">n₁</text>
+            <text x="137" y="177" text-anchor="middle" class="svg-label-muted">i_B + r_B = 90°，r_p = 0</text>
+
+            <!-- Right: Wollaston prism -->
+            <rect x="278" y="8" width="254" height="174" rx="4" fill="none" stroke="var(--hairline)" stroke-width="1"/>
+            <text x="405" y="25" text-anchor="middle" class="svg-label svg-label--def">渥拉斯顿棱镜（空间分束）</text>
+            <!-- Two right-angle crystal halves -->
+            <polygon points="354,48 456,48 354,142" class="svg-fill-thm"/>
+            <polygon points="456,48 456,142 354,142" class="svg-fill-eg"/>
+            <!-- Input ray -->
+            <line x1="296" y1="95" x2="405" y2="95" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Split rays -->
+            <polyline points="405,95 456,82 512,68" class="svg-curve-thm"/>
+            <polyline points="405,95 456,110 512,126" class="svg-curve-eg"/>
+            <text x="380" y="68" text-anchor="middle" class="svg-label-muted">光轴 ∥</text>
+            <text x="434" y="132" text-anchor="middle" class="svg-label-muted">光轴 ⊙</text>
+            <text x="515" y="72" class="svg-label svg-label--thm">e 光</text>
+            <text x="515" y="130" class="svg-label svg-label--eg">o 光</text>
+            <text x="405" y="172" text-anchor="middle" class="svg-label-muted">交界面光轴正交：o→e，e→o 发生偏折</text>
+          </svg>
+          <figcaption>图 9-4 布儒斯特定律反射起偏与渥拉斯顿棱镜分光</figcaption>
+        </figure>
+
+        <h2 id="sec-9-5">9.5 双折射、偏振棱镜与波片</h2>
+        <p>由 $n = \sqrt{\varepsilon_r\mu_r}$，各向异性晶体中沿不同方向介电常数不同（单轴晶体 $\varepsilon_x = \varepsilon_y \neq \varepsilon_z$，双轴晶体三者互异）。</p>
+        <p>光线沿<span class="mark-key">光轴</span>传播时不发生双折射；由光轴与光线构成的平面称为主平面。</p>
+        <ul class="outline">
+          <li><strong>$o$ 光与 $e$ 光</strong>（均为线偏振光）：
+            <ul class="outline">
+              <li>寻常光（$o$ 光）：遵守折射定律，折射率 $n_o = c/v_o$ 为常数，波阵面为球面，振动垂直于主平面。</li>
+              <li>非常光（$e$ 光）：一般不遵守折射定律，折射率随方向变化，波阵面为椭球面，振动平行于主平面。</li>
+            </ul>
+          </li>
+          <li><strong>正晶体与负晶体</strong>：正晶体（如石英）满足 $n_o &lt; n_e$（$v_o &gt; v_e$）；负晶体（如方解石）满足 $n_o &gt; n_e$（$v_o &lt; v_e$）。</li>
+          <li><strong>偏振棱镜</strong>：尼科耳棱镜利用全反射吸收滤掉 $o$ 光、保留 $e$ 光；渥拉斯顿棱镜利用两块光轴正交晶体将 $o,e$ 光在空间上分开。</li>
+          <li><strong>波片（晶片）</strong>：光轴平行于表面的平行平板。<span class="line-break">线偏振光垂直入射时，$o$ 光与 $e$ 光同向传播但速率不同，透射后产生光程差与相位差：</span>
+            $$\delta = |n_e - n_o|\,d, \qquad \Delta\varphi = \frac{2\pi |n_e - n_o|\,d}{\lambda}$$
+            <ul class="outline">
+              <li><span class="anno">$\Delta\varphi = \pi/2$ 为四分之一波片（可将线偏振转为椭圆/圆偏振）。</span></li>
+              <li><span class="anno">$\Delta\varphi = \pi$ 为半波片（旋转线偏振振动方向）。</span></li>
+            </ul>
+          </li>
+        </ul>
+
+        <figure class="svg-figure svg-figure--margin svg-figure--framed">
+          <svg viewBox="0 0 226 150" width="226" height="150" role="img" aria-label="波片内o光球面波阵面与e光椭球波阵面示意图">
+            <!-- Plate -->
+            <rect x="26" y="42" width="174" height="72" class="svg-fill-def"/>
+            <!-- Optic axis line -->
+            <line x1="34" y1="54" x2="192" y2="54" class="svg-curve-muted"/>
+            <!-- Point source O on top surface -->
+            <circle cx="113" cy="42" r="2.8" class="svg-dot"/>
+            <!-- o-wave semicircle -->
+            <path d="M 73 42 A 40 40 0 0 0 153 42" class="svg-curve-thm"/>
+            <!-- e-wave semi-ellipse (negative crystal v_e > v_o along perp? Wait: horizontal optic axis -> speed perp to optic axis is v_e vertically, v_o horizontally!) -->
+            <path d="M 73 42 A 40 58 0 0 0 153 42" class="svg-curve-eg"/>
+            <text x="113" y="34" text-anchor="middle" class="svg-label-muted">光轴 ∥ 表面（负晶体示例）</text>
+            <text x="90" y="75" class="svg-label svg-label--thm">o 光</text>
+            <text x="128" y="96" class="svg-label svg-label--eg">e 光</text>
+            <text x="113" y="138" text-anchor="middle" class="svg-label-muted">Δφ = 2π|nₑ − nₒ|d / λ</text>
+          </svg>
+          <figcaption>图 9-5 波片内 $o$ 光与 $e$ 光子波阵面</figcaption>
+        </figure>
+      </section>
+
+      <!-- ==================== 10 作业精选与期中典型题 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-10"><span class="sec-num">10</span>作业精选与期中典型题</h1>
+        <p>以下 14 道题精选自期中复习与第 9–19 章作业，覆盖以下全部核心题型：</p>
+        <ul class="outline">
+          <li><strong>电磁学</strong>：高斯定理、电介质电容器、电流积分、安培环路、霍尔效应、磁介质、电磁感应、麦克斯韦能流。</li>
+          <li><strong>光学</strong>：几何成像、双缝与牛顿环干涉、衍射光栅、偏振。</li>
+        </ul>
+
+        <p><span class="tag tag--eg">题 1</span> 半径各为 $r_1$ 和 $r_2$（$r_1 &lt; r_2$）的两个同心球壳之间的空间充满非导电物质，并带有均匀体电荷密度 $\rho$。</p>
+        <p>取无穷远为电势零点，求各区域电势 $V(r)$：</p>
+        <ol class="outline">
+          <li><span class="step-mark">1°</span>$r &gt; r_2$；</li>
+          <li><span class="step-mark">2°</span>$r_1 &lt; r &lt; r_2$；</li>
+          <li><span class="step-mark">3°</span>$r &lt; r_1$。</li>
+        </ol>
+        <figure class="svg-figure svg-figure--compact svg-figure--framed">
+          <svg viewBox="0 0 280 166" width="280" height="166" role="img" aria-label="同心球壳带均匀体电荷与三区域高斯球面分层示意">
+            <defs>
+              <marker id="p2-fig24-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+            </defs>
+            <!-- Outer Gaussian sphere r > r2 -->
+            <circle cx="110" cy="83" r="68" class="svg-curve-warn"/>
+            <!-- Charged shell r1 <= r <= r2 -->
+            <circle cx="110" cy="83" r="50" class="svg-fill-thm"/>
+            <!-- Inner cavity r < r1 -->
+            <circle cx="110" cy="83" r="24" fill="var(--surface-raised)" stroke="var(--thm)" stroke-width="1.3"/>
+            <!-- Center dot -->
+            <circle cx="110" cy="83" r="2.2" class="svg-dot"/>
+            <!-- Radii lines -->
+            <line x1="110" y1="83" x2="128" y2="69" class="svg-axis"/>
+            <text x="122" y="81" class="svg-label-math" font-size="11">r₁</text>
+            <line x1="110" y1="83" x2="110" y2="33" class="svg-axis"/>
+            <text x="101" y="54" text-anchor="end" class="svg-label-math" font-size="11">r₂</text>
+            <line x1="110" y1="83" x2="175" y2="83" class="svg-curve-thm" marker-end="url(#p2-fig24-arr-thm)"/>
+            <text x="163" y="76" class="svg-label svg-label--thm" font-size="11">r</text>
+            <!-- Density label inside shell -->
+            <text x="74" y="87" text-anchor="middle" class="svg-label svg-label--thm" font-size="12">ρ</text>
+            <!-- Region legend on right -->
+            <text x="192" y="56" class="svg-label svg-label--warn" font-size="11">1° r &gt; r₂</text>
+            <text x="192" y="80" class="svg-label svg-label--thm" font-size="11">2° r₁ &lt; r &lt; r₂</text>
+            <text x="192" y="104" class="svg-label-muted" font-size="11">3° r &lt; r₁ (E=0)</text>
+            <text x="192" y="128" class="svg-label-muted" font-size="10">虚线：高斯球面 C_R</text>
+          </svg>
+          <figcaption>图 10-1 同心球壳电荷分布与高斯面分层</figcaption>
+        </figure>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>当 $r &gt; r_2$ 时，取半径为 $r$ 的同心高斯球面，包围总电荷 $Q = \frac{4}{3}\pi(r_2^3 - r_1^3)\rho$：
+                $$E(r) = \frac{\rho(r_2^3 - r_1^3)}{3\varepsilon_0 r^2} \implies V(r) = \int_r^\infty E(u)\,du = \frac{\rho(r_2^3 - r_1^3)}{3\varepsilon_0 r}$$
+              </li>
+              <li><span class="step-mark">2°</span>当 $r_1 &lt; r &lt; r_2$ 时，高斯面内电荷为 $\frac{4}{3}\pi(r^3 - r_1^3)\rho$，故
+                $$E(r) = \frac{\rho(r^3 - r_1^3)}{3\varepsilon_0 r^2} = \frac{\rho}{3\varepsilon_0}\left(r - \frac{r_1^3}{r^2}\right)$$
+                <span class="line-break">由外向内连续积分：</span>
+                $$\begin{aligned}
+                V(r) &= V(r_2) + \int_r^{r_2} \frac{\rho}{3\varepsilon_0}\left(u - \frac{r_1^3}{u^2}\right)du \\
+                &= \frac{\rho}{3\varepsilon_0}\left(r_2^2 - \frac{r_1^3}{r_2}\right) + \frac{\rho}{3\varepsilon_0}\left[\frac{r_2^2 - r^2}{2} + r_1^3\left(\frac{1}{r_2} - \frac{1}{r}\right)\right] \\
+                &= \frac{\rho}{3\varepsilon_0}\left(\frac{3r_2^2 - r^2}{2} - \frac{r_1^3}{r}\right)
+                \end{aligned}$$
+              </li>
+              <li><span class="step-mark">3°</span>当 $r &lt; r_1$ 时，高斯面内无电荷，故 $E = 0$，腔内为等势体：
+                $$V(r) = V(r_1) = \frac{\rho}{2\varepsilon_0}(r_2^2 - r_1^2)$$
+              </li>
+            </ul>
+            <p>汇总各区域电势分布：</p>
+            $$V(r) = \begin{cases} \dfrac{\rho}{2\varepsilon_0}(r_2^2 - r_1^2), & r &lt; r_1 \\[10pt] \dfrac{\rho}{3\varepsilon_0}\left(\dfrac{3r_2^2 - r^2}{2} - \dfrac{r_1^3}{r}\right), & r_1 \le r \le r_2 \\[10pt] \dfrac{\rho(r_2^3 - r_1^3)}{3\varepsilon_0 r}, & r &gt; r_2 \end{cases}$$
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 2</span> 无限大均匀带电平面（面电荷密度 $\sigma$）中心被挖去半径为 $R$ 的圆孔，求过圆心垂直于平面的轴线上距圆心 $z$（$z &gt; 0$）处的电场强度 $\vec{E}$。</p>
+        <figure class="svg-figure svg-figure--compact svg-figure--framed">
+          <svg viewBox="0 0 340 162" width="340" height="162" role="img" aria-label="无限大均匀带电平面中心挖去半径 R 圆孔及轴线上场点 z 示意图">
+            <defs>
+              <marker id="p2-fig25-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+            </defs>
+            <!-- Infinite charged plane (parallelogram perspective) -->
+            <polygon points="34,116 112,72 306,72 228,116" class="svg-fill-def"/>
+            <!-- Hole of radius R -->
+            <ellipse cx="170" cy="94" rx="44" ry="15" fill="var(--surface-raised)" stroke="var(--def)" stroke-width="1.5"/>
+            <!-- Plus charges on plane -->
+            <text x="90" y="99" class="svg-label svg-label--def">+</text>
+            <text x="114" y="84" class="svg-label svg-label--def">+</text>
+            <text x="234" y="90" class="svg-label svg-label--def">+</text>
+            <text x="256" y="82" class="svg-label svg-label--def">+</text>
+            <text x="218" y="109" class="svg-label svg-label--def">+</text>
+            <text x="72" y="111" class="svg-label svg-label--def">+</text>
+            <text x="268" y="105" class="svg-label-math">σ</text>
+            <!-- Radius R of hole -->
+            <line x1="170" y1="94" x2="213" y2="94" class="svg-axis"/>
+            <text x="192" y="89" text-anchor="middle" class="svg-label-math" font-size="11">R</text>
+            <!-- Axis z -->
+            <line x1="170" y1="146" x2="170" y2="20" class="svg-axis" marker-end="url(#p2-fig25-arr-thm)"/>
+            <text x="178" y="26" class="svg-label-math">z</text>
+            <!-- Point P on axis -->
+            <circle cx="170" cy="40" r="2.8" class="svg-dot"/>
+            <text x="178" y="44" class="svg-label-math">P(0,0,z)</text>
+            <!-- E vector at P -->
+            <line x1="170" y1="40" x2="170" y2="22" class="svg-curve-thm" marker-end="url(#p2-fig25-arr-thm)"/>
+            <text x="160" y="34" text-anchor="end" class="svg-label svg-label--thm">E</text>
+            <!-- Gaussian pillbox hint (dashed) -->
+            <path d="M 148 56 A 22 7 0 0 1 192 56" class="svg-curve-muted"/>
+            <path d="M 148 56 A 22 7 0 0 0 192 56" class="svg-curve-muted"/>
+            <line x1="148" y1="56" x2="148" y2="128" class="svg-curve-muted"/>
+            <line x1="192" y1="56" x2="192" y2="128" class="svg-curve-muted"/>
+            <path d="M 148 128 A 22 7 0 0 0 192 128" class="svg-curve-muted"/>
+            <text x="170" y="154" text-anchor="middle" class="svg-label-muted">挖补法：完整无限大平面 (+σ) + 半径 R 圆盘 (−σ)</text>
+          </svg>
+          <figcaption>图 10-2 带圆孔无限大均匀带电平面示意</figcaption>
+        </figure>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>用挖补法将带孔平面视作完整无限大平面（$\vec{E}_1$）与带电 $-\sigma$、半径 $R$ 的圆盘（$\vec{E}_2$）叠加。</li>
+              <li><span class="step-mark">2°</span>分别计算两项场强：
+                <ul class="outline">
+                  <li>完整无限大平面在轴线上的场强由高斯定理得 $\vec{E}_1 = \dfrac{\sigma}{2\varepsilon_0}\vec{k}$；</li>
+                  <li>半径 $R$ 圆盘取环元 $dq = -2\pi r\sigma\,dr$：
+                    $$E_2 = \int_0^R \frac{z(-2\pi r\sigma\,dr)}{4\pi\varepsilon_0(z^2 + r^2)^{3/2}} = -\frac{\sigma}{2\varepsilon_0}\left(1 - \frac{z}{\sqrt{R^2 + z^2}}\right)$$
+                  </li>
+                </ul>
+              </li>
+              <li><span class="step-mark">3°</span>叠加得总场强：
+                $$\vec{E} = \vec{E}_1 + \vec{E}_2 = \frac{\sigma z}{2\varepsilon_0\sqrt{R^2 + z^2}}\,\vec{k}$$
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 3</span> 电容为 $C = 900\ \mathrm{pF}$ 的平行板空气电容器充电至 $U = 900\ \mathrm{V}$。断开电源后：</p>
+        <ol class="outline">
+          <li><span class="step-mark">1°</span>若在板间充满相对介电常数 $\varepsilon_r = 2$ 的介质，求电能变化 $\Delta W$；</li>
+          <li><span class="step-mark">2°</span>将此充满介质的电容器与另一完全相同且同样充电至电量 $Q$（充满空气）的电容器并联，再求系统电能变化 $\Delta W'$。</li>
+        </ol>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>断开电源后电量守恒：
+                <ul class="outline">
+                  <li>$Q = CU = 8.1 \times 10^{-7}\ \mathrm{C}$，初始能量 $W_0 = \frac{1}{2}CU^2 = 3.645 \times 10^{-4}\ \mathrm{J}$。</li>
+                  <li>插入介质后 $C' = \varepsilon_r C = 1.8 \times 10^{-9}\ \mathrm{F}$，新能量为
+                    $$W' = \frac{Q^2}{2C'} = \frac{W_0}{\varepsilon_r} = 1.8225 \times 10^{-4}\ \mathrm{J}$$
+                  </li>
+                  <li>能量减少 $\Delta W = W_0 - W' = 1.8225 \times 10^{-4}\ \mathrm{J}$（电场力把介质吸入做正功）。</li>
+                </ul>
+              </li>
+              <li><span class="step-mark">2°</span>两电容器并联过程：
+                <ul class="outline">
+                  <li>并联前总电量 $Q_{\text{总}} = 2Q$，总初能量 $W_{\text{总}} = W_0 + W' = 5.4675 \times 10^{-4}\ \mathrm{J}$。</li>
+                  <li>并联后总电容 $C_{\text{总}} = C + C' = 3C = 2.7 \times 10^{-9}\ \mathrm{F}$，达到等势平衡后
+                    $$W_{\text{总}}' = \frac{(2Q)^2}{2(C + C')} = 4.86 \times 10^{-4}\ \mathrm{J}, \qquad \Delta W' = W_{\text{总}} - W_{\text{总}}' = 6.075 \times 10^{-5}\ \mathrm{J}$$
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 4</span> 一电阻器具有截头正圆锥体的形状，上下底面半径分别为 $a$ 和 $b$，高为 $l$，电阻率为 $\rho$。</p>
+        <p>若锥度很小，假定任意横截面上电流密度均匀，求此锥体的电阻 $R$。</p>
+        <figure class="svg-figure svg-figure--compact svg-figure--framed">
+          <svg viewBox="0 0 290 164" width="290" height="164" role="img" aria-label="截头正圆锥体电阻器，上底半径 a，下底半径 b，高 l 及微元圆盘 dz 示意">
+            <defs>
+              <marker id="p2-fig26-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+            </defs>
+            <!-- Cone frustum body -->
+            <polygon points="104,32 156,32 186,128 74,128" class="svg-fill-thm"/>
+            <!-- Bottom ellipse -->
+            <path d="M 74 128 A 56 14 0 0 0 186 128" class="svg-fill-thm"/>
+            <path d="M 74 128 A 56 14 0 0 1 186 128" class="svg-curve-muted"/>
+            <!-- Top ellipse -->
+            <ellipse cx="130" cy="32" rx="26" ry="7" class="svg-fill-thm"/>
+            <!-- Slice element dz -->
+            <rect x="89" y="76" width="82" height="9" class="svg-fill-eg"/>
+            <text x="84" y="84" text-anchor="end" class="svg-label svg-label--eg" font-size="11">dz</text>
+            <line x1="130" y1="80" x2="170" y2="80" class="svg-curve-eg"/>
+            <text x="150" y="74" text-anchor="middle" class="svg-label svg-label--eg" font-size="11">r(z)</text>
+            <!-- Center axis z -->
+            <line x1="130" y1="14" x2="130" y2="146" class="svg-curve-muted"/>
+            <line x1="130" y1="32" x2="156" y2="32" class="svg-axis"/>
+            <text x="143" y="23" text-anchor="middle" class="svg-label-math">a</text>
+            <line x1="130" y1="128" x2="186" y2="128" class="svg-axis"/>
+            <text x="156" y="148" text-anchor="middle" class="svg-label-math">b</text>
+            <!-- Height l -->
+            <line x1="208" y1="32" x2="208" y2="128" class="svg-axis"/>
+            <line x1="203" y1="32" x2="213" y2="32" class="svg-axis"/>
+            <line x1="203" y1="128" x2="213" y2="128" class="svg-axis"/>
+            <text x="220" y="84" class="svg-label-math">l</text>
+            <!-- Current direction -->
+            <line x1="48" y1="112" x2="48" y2="56" class="svg-curve-thm" marker-end="url(#p2-fig26-arr-thm)"/>
+            <text x="40" y="86" text-anchor="end" class="svg-label svg-label--thm">I</text>
+            <text x="242" y="128" class="svg-label-muted" font-size="11">电阻率 ρ</text>
+          </svg>
+          <figcaption>图 10-3 截头正圆锥体电阻器与串联微元圆盘</figcaption>
+        </figure>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>沿轴线建 $z$ 轴（$z=0$ 在半径 $a$ 端，$z=l$ 在半径 $b$ 端），截面半径线性变化为 $r(z) = a + \dfrac{b - a}{l}z$。</li>
+              <li><span class="step-mark">2°</span>取厚度 $dz$ 的薄圆盘串联微元，其电阻 $dR = \rho\dfrac{dz}{\pi r(z)^2}$，积分得：
+                $$R = \int_0^l \frac{\rho\,dz}{\pi\left(a + \frac{b-a}{l}z\right)^2} = \frac{\rho l}{\pi(b-a)}\left[-\frac{1}{a + \frac{b-a}{l}z}\right]_0^l = \frac{\rho l}{\pi ab}$$
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 5</span> 一无限长同轴电缆由半径为 $a$ 的实心内导体与内、外半径分别为 $b, c$ 的薄壁外导体圆筒组成，两导体通有等大反向、均匀分布的电流 $I$。</p>
+        <p>求四个区域内的磁感应强度 $B(r)$：</p>
+        <ol class="outline">
+          <li><span class="step-mark">1°</span>$r \le a$；</li>
+          <li><span class="step-mark">2°</span>$a &lt; r \le b$；</li>
+          <li><span class="step-mark">3°</span>$b &lt; r \le c$；</li>
+          <li><span class="step-mark">4°</span>$r &gt; c$。</li>
+        </ol>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <p>取与电缆同轴、半径为 $r$ 的圆形安培环路，由轴对称性有 $B\cdot 2\pi r = \mu_0 I_{\text{in}}$：</p>
+            $$B(r) = \begin{cases} \dfrac{\mu_0 I r}{2\pi a^2}, & 0 \le r \le a \\[6pt] \dfrac{\mu_0 I}{2\pi r}, & a &lt; r \le b \\[6pt] \dfrac{\mu_0 I}{2\pi r}\dfrac{c^2 - r^2}{c^2 - b^2}, & b &lt; r \le c \\[6pt] 0, & r &gt; c \end{cases}$$
+            <p class="aside">注：区域 3 中环路包围净电流为 $I_{\text{in}} = I - I\dfrac{\pi(r^2 - b^2)}{\pi(c^2 - b^2)} = I\dfrac{c^2 - r^2}{c^2 - b^2}$。</p>
+            <p class="aside">区域 4 净电流为零，故同轴电缆具有天然磁屏蔽效果。</p>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 6</span> 厚 $a$、宽 $b$ 的半导体薄片沿 $+x$ 方向通电流 $I$，置于沿 $+z$（或 $-z$）方向的匀强磁场 $B$ 中，测得霍尔电势差 $\Delta U$ 与极性方向符合电子偏转。</p>
+        <p>试判定半导体类型并给出载流子浓度 $n$ 的表达式。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>由 $q\vec{v}\times\vec{B} = q\vec{E}_H$ 与测得的电势高低判定漂移速度方向沿 $-\vec{i}$（与电流方向相反），故载流子为电子，属于 <strong>n 型半导体</strong>。</li>
+              <li><span class="step-mark">2°</span>稳态时联立受力平衡、霍尔电压与电流微观式，消去 $v$ 得载流子浓度：
+                $$\begin{cases} qE_H = qvB \\ \Delta U = E_H b = vBb \\ I = envab \end{cases} \implies n = \frac{IB}{ea\,\Delta U}$$
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 7</span> 一环形螺绕环平均周长 $L$，绕有 $N$ 匝线圈并通有电流 $I$，环内充满铁芯，测得横截面积 $S$ 上的磁通量为 $\Phi_B$。写出求以下各量的表达式：</p>
+        <ol class="outline">
+          <li><span class="step-mark">1°</span>$H, B, M$；</li>
+          <li><span class="step-mark">2°</span>铁芯表面磁化电流面密度 $j_m$；</li>
+          <li><span class="step-mark">3°</span>相对磁导率 $\mu_r$。</li>
+        </ol>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>由有介质的安培环路定理 $\oint \vec{H}\cdot d\vec{l} = NI$ 与磁通量定义联立：
+                $$\begin{cases} H = \dfrac{NI}{L}, \qquad B = \dfrac{\Phi_B}{S} \\[8pt] M = \dfrac{B}{\mu_0} - H = \dfrac{\Phi_B}{\mu_0 S} - \dfrac{NI}{L} \end{cases}$$
+              </li>
+              <li><span class="step-mark">2°</span>表面磁化电流面密度数值等于磁化强度：$j_m = M$。</li>
+              <li><span class="step-mark">3°</span>相对磁导率 $\mu_r = \dfrac{B}{\mu_0 H} = \dfrac{\Phi_B L}{\mu_0 N I S}$。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 8</span> 半径为 $a$、高度为 $b$、电阻率为 $\rho$ 的铝圆盘置于垂直盘面的匀强磁场中，磁场以恒定变化率 $dB/dt = k$ 变化。</p>
+        <p>忽略感应电流自身的附加磁场，求盘内总涡旋感应电流 $I$。</p>
+        <figure class="svg-figure svg-figure--compact svg-figure--framed">
+          <svg viewBox="0 0 320 158" width="320" height="158" role="img" aria-label="处于变化匀强磁场中的铝圆盘及同心微元圆环示意图">
+            <defs>
+              <marker id="p2-fig27-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+              <marker id="p2-fig27-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--eg)"/>
+              </marker>
+            </defs>
+            <!-- Aluminum disk (3D cylinder) -->
+            <path d="M 88 76 L 88 112 A 72 22 0 0 0 232 112 L 232 76 Z" class="svg-fill-def"/>
+            <ellipse cx="160" cy="76" rx="72" ry="22" class="svg-fill-thm"/>
+            <!-- Concentric elemental ring r, dr -->
+            <ellipse cx="160" cy="76" rx="44" ry="13.5" class="svg-curve-eg" fill="var(--eg-tint)" fill-opacity="0.55"/>
+            <ellipse cx="160" cy="76" rx="34" ry="10.4" fill="var(--thm-tint)" stroke="var(--eg)" stroke-width="1.2"/>
+            <!-- Axis arrow B upward -->
+            <line x1="160" y1="76" x2="160" y2="18" class="svg-curve-thm" marker-end="url(#p2-fig27-arr-thm)"/>
+            <text x="169" y="28" class="svg-label svg-label--thm">B (dB/dt = k)</text>
+            <!-- Side B arrows -->
+            <line x1="48" y1="98" x2="48" y2="52" class="svg-curve-thm" marker-end="url(#p2-fig27-arr-thm)"/>
+            <text x="38" y="78" text-anchor="end" class="svg-label svg-label--thm">B</text>
+            <!-- Eddy current arrow on ring -->
+            <path d="M 178 88 A 44 13.5 0 0 1 142 88" class="svg-curve-eg" marker-end="url(#p2-fig27-arr-eg)"/>
+            <text x="160" y="109" text-anchor="middle" class="svg-label svg-label--eg" font-size="11">dI</text>
+            <!-- Radius r and a -->
+            <line x1="160" y1="76" x2="199" y2="76" class="svg-curve-eg"/>
+            <text x="182" y="71" text-anchor="middle" class="svg-label svg-label--eg" font-size="11">r</text>
+            <line x1="160" y1="76" x2="229" y2="82" class="svg-axis"/>
+            <text x="216" y="72" class="svg-label-math" font-size="11">a</text>
+            <!-- Height b -->
+            <line x1="246" y1="76" x2="246" y2="112" class="svg-axis"/>
+            <line x1="241" y1="76" x2="251" y2="76" class="svg-axis"/>
+            <line x1="241" y1="112" x2="251" y2="112" class="svg-axis"/>
+            <text x="256" y="98" class="svg-label-math">b</text>
+            <text x="160" y="148" text-anchor="middle" class="svg-label-muted">微元圆环：径向宽 dr、高 b、电阻率 ρ（各环并联）</text>
+          </svg>
+          <figcaption>图 10-4 匀强变化磁场中的铝圆盘与微元圆环</figcaption>
+        </figure>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>在盘内取半径 $r$、径向宽 $dr$、高 $b$ 的同心微元圆环：
+                $$\begin{aligned} dR &= \rho\frac{2\pi r}{b\,dr}, \qquad \mathcal{E} = \frac{d\Phi_B}{dt} = \pi r^2 k \\ dI &= \frac{\mathcal{E}}{dR} = \frac{kbr\,dr}{2\rho} \end{aligned}$$
+              </li>
+              <li><span class="step-mark">2°</span>各同心微元圆环在电动势驱动下互为并联关系，沿径向积分得总感应电流：
+                $$I = \int_0^a dI = \frac{kb}{2\rho}\int_0^a r\,dr = \frac{kba^2}{4\rho}$$
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 9</span> 长 $L$、半径 $R$ 的薄壁绝缘圆筒表面均匀带电（面密度 $\sigma$），从静止起绕轴以恒定角加速度 $\alpha$ 加速转动（即 $\omega = \alpha t$）。忽略边缘效应，求：</p>
+        <ol class="outline">
+          <li><span class="step-mark">1°</span>筒内磁场 $B(t)$；</li>
+          <li><span class="step-mark">2°</span>筒壁处感生涡旋电场 $E$；</li>
+          <li><span class="step-mark">3°</span>筒壁处坡印廷矢量 $S$；</li>
+          <li><span class="step-mark">4°</span>验证进入圆筒的总能流功率等于筒内磁能增加率。</li>
+        </ol>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>等效面电流密度 $j_s = \sigma\omega R = \sigma\alpha R t$，筒内匀强磁场 $B(t) = \mu_0 j_s = \mu_0\sigma\alpha R t$。</li>
+              <li><span class="step-mark">2°</span>对半径 $R$ 的同心圆周应用法拉第定律：
+                $$2\pi R E = \pi R^2\frac{dB}{dt} \implies E = \frac{R}{2}\mu_0\sigma\alpha R = \frac{1}{2}\mu_0\sigma\alpha R^2$$
+              </li>
+              <li><span class="step-mark">3°</span>$\vec{E}$ 沿切向、$\vec{B}$ 沿轴向，坡印廷矢量指向圆筒内部，大小为
+                $$S = \frac{EB}{\mu_0} = \frac{1}{2}\mu_0\sigma^2\alpha^2 R^3 t$$
+              </li>
+              <li><span class="step-mark">4°</span>验证能量守恒：
+                <ul class="outline">
+                  <li>经侧面积 $2\pi RL$ 流入的总功率 $\Phi_S = S\cdot 2\pi RL = \pi\mu_0\sigma^2\alpha^2 R^4 L t$；</li>
+                  <li>而筒内磁能增加率为
+                    $$\frac{d}{dt}\left(\frac{B^2}{2\mu_0}\cdot \pi R^2 L\right) = \frac{\pi R^2 L}{\mu_0}B\frac{dB}{dt} = \pi\mu_0\sigma^2\alpha^2 R^4 L t = \Phi_S$$
+                  </li>
+                  <li>二者完全相等，印证电磁能守恒。</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 10</span> 某复式显微镜两透镜焦距分别为 $f_1$（物镜）和 $f_2$（目镜），两镜筒长（间距）为 $L$，若末像成在无穷远处。</p>
+        <p>已知 $s_1' = L - f_2 = 21\ \mathrm{cm}$、$s_1 = 10.5\ \mathrm{mm}$、$f_2 = 2\ \mathrm{cm}$，求该显微镜的总视角放大率 $M$。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>物镜横向放大率：$\beta_1 = -\dfrac{s_1'}{s_1} = -\dfrac{210\ \mathrm{mm}}{10.5\ \mathrm{mm}} = -20$。</li>
+              <li><span class="step-mark">2°</span>目镜视角放大率（明视距离 $d_0 = 25\ \mathrm{cm}$）：$M_2 = \dfrac{d_0}{f_2} = \dfrac{25}{2} = 12.5$。</li>
+              <li><span class="step-mark">3°</span>总视角放大率大小：$M = |\beta_1| M_2 = 20 \times 12.5 = 250$（成倒立放大虚像）。</li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 11</span> 杨氏双缝实验中，缝距 $d = 0.7\ \mathrm{mm}$，缝屏距 $D = 100\ \mathrm{cm}$，入射光波长 $\lambda = 500\ \mathrm{nm}$。</p>
+        <p>现将光源 $S$ 向下微移使 $SS_1 - SS_2 = \lambda/2$，再在 $S_2$ 后贴折射率 $n = 1.5$、厚 $l$ 的透明薄膜。</p>
+        <p>观察到屏中心 $O$ 点变为第 $4$ 级暗纹，求：</p>
+        <ol class="outline">
+          <li><span class="step-mark">1°</span>薄膜厚度 $l$；</li>
+          <li><span class="step-mark">2°</span>中央明纹距 $O$ 点的距离；</li>
+          <li><span class="step-mark">3°</span>两第 $2$ 级明纹距 $O$ 点的位置。</li>
+        </ol>
+        <figure class="svg-figure svg-figure--compact svg-figure--framed">
+          <svg viewBox="0 0 380 166" width="380" height="166" role="img" aria-label="杨氏双缝实验光源 S 下移且 S2 后粘贴透明薄膜光路示意图">
+            <!-- Center axis -->
+            <line x1="24" y1="84" x2="352" y2="84" class="svg-curve-muted"/>
+            <!-- Source S shifted downward -->
+            <circle cx="48" cy="100" r="3" class="svg-dot"/>
+            <text x="38" y="104" text-anchor="end" class="svg-label-math">S</text>
+            <!-- Double slit screen -->
+            <line x1="140" y1="22" x2="140" y2="48" stroke="var(--ink)" stroke-width="2.6"/>
+            <line x1="140" y1="58" x2="140" y2="110" stroke="var(--ink)" stroke-width="2.6"/>
+            <line x1="140" y1="120" x2="140" y2="146" stroke="var(--ink)" stroke-width="2.6"/>
+            <text x="132" y="45" text-anchor="end" class="svg-label-math">S₁</text>
+            <text x="132" y="130" text-anchor="end" class="svg-label-math">S₂</text>
+            <!-- Film behind S2 -->
+            <rect x="142" y="104" width="12" height="22" class="svg-fill-eg"/>
+            <text x="160" y="134" class="svg-label svg-label--eg" font-size="10">薄膜 n, l</text>
+            <!-- Observation screen -->
+            <line x1="336" y1="18" x2="336" y2="150" stroke="var(--ink)" stroke-width="2"/>
+            <text x="344" y="88" class="svg-label-math">O</text>
+            <text x="344" y="52" class="svg-label-math">P</text>
+            <!-- Rays S -> S1, S2 -> P and O -->
+            <line x1="48" y1="100" x2="140" y2="53" class="svg-curve-thm"/>
+            <line x1="48" y1="100" x2="140" y2="115" class="svg-curve-def"/>
+            <line x1="140" y1="53" x2="336" y2="84" class="svg-curve-thm"/>
+            <line x1="154" y1="115" x2="336" y2="84" class="svg-curve-def"/>
+            <line x1="140" y1="53" x2="336" y2="48" class="svg-curve-muted"/>
+            <line x1="154" y1="115" x2="336" y2="48" class="svg-curve-muted"/>
+            <!-- Distance labels -->
+            <line x1="140" y1="148" x2="336" y2="148" class="svg-axis"/>
+            <text x="238" y="160" text-anchor="middle" class="svg-label-muted">D = 100 cm，d = 0.7 mm，SS₁ − SS₂ = λ/2</text>
+            <text x="116" y="88" text-anchor="end" class="svg-label-math" font-size="11">d</text>
+          </svg>
+          <figcaption>图 10-5 光源下移与 $S_2$ 后贴薄膜的双缝干涉光路</figcaption>
+        </figure>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>联立 $O$ 点光程差与第 $4$ 级暗纹条件：
+                $$\begin{cases} \Delta L(0) = [SS_2 + (n - 1)l] - SS_1 = (n - 1)l - \dfrac{\lambda}{2} = 0.5l - \dfrac{\lambda}{2} \\[8pt] \Delta L(0) = \dfrac{2\times 4 - 1}{2}\lambda = \dfrac{7}{2}\lambda \end{cases} \implies 0.5l = 4\lambda \implies l = 8\lambda = 4\ \mu\mathrm{m}$$
+              </li>
+              <li><span class="step-mark">2°</span>屏上坐标 $x$ 处（向上为正）光程差 $\Delta L(x) = \dfrac{d}{D}x + \dfrac{7}{2}\lambda$。<span class="line-break">令 $\Delta L(x_0) = 0$ 得</span>
+                $$x_0 = -\frac{7}{2}\frac{\lambda D}{d} = -\frac{7}{2}\times\frac{500\times 10^{-9}\times 1}{0.7\times 10^{-3}} = -2.5\ \mathrm{mm}$$
+                <span class="anno anno--block">中央明纹位于 $O$ 点下方 $2.5\ \mathrm{mm}$ 处。</span>
+              </li>
+              <li><span class="step-mark">3°</span>令 $\Delta L(x_{\pm 2}) = \pm 2\lambda$，因 $\Delta x = \lambda D/d = \frac{5}{7}\ \mathrm{mm}$，得
+                $$x_{+2} = \left(2 - \frac{7}{2}\right)\Delta x = -\frac{15}{14}\ \mathrm{mm}, \qquad x_{-2} = \left(-2 - \frac{7}{2}\right)\Delta x = -\frac{55}{14}\ \mathrm{mm}$$
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 12</span> 曲率半径 $R = 1.0\ \mathrm{m}$ 的凸透镜（$n_1 = 1.50$）置于由冕牌玻璃（$n_4 = 1.50$，左）和火石玻璃（$n_3 = 1.75$，右）拼接的平板上。</p>
+        <p>中间充满二硫化碳液体（$n_2 = 1.65$）。</p>
+        <p>用 $\lambda = 589\ \mathrm{nm}$ 的钠黄光垂直照射，定性说明两侧图样特征并求中心外第 $10$ 个暗环在两侧的膜厚与半径。</p>
+        <figure class="svg-figure svg-figure--compact svg-figure--framed">
+          <svg viewBox="0 0 360 156" width="360" height="156" role="img" aria-label="平凸透镜置于左右拼接玻璃平板间充满二硫化碳液体的牛顿环装置图">
+            <defs>
+              <marker id="p2-fig29-arr-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+            </defs>
+            <!-- Liquid layer n2 background -->
+            <rect x="44" y="58" width="272" height="34" class="svg-fill-eg"/>
+            <!-- Convex lens n1 (tangent to plate at y=92) -->
+            <path d="M 52 58 A 260 260 0 0 0 308 58 Z" class="svg-fill-thm"/>
+            <!-- Left glass plate n4 = 1.50 -->
+            <rect x="44" y="92" width="136" height="32" class="svg-fill-def"/>
+            <!-- Right glass plate n3 = 1.75 -->
+            <rect x="180" y="92" width="136" height="32" class="svg-fill-warn"/>
+            <!-- Seam line -->
+            <line x1="180" y1="26" x2="180" y2="128" class="svg-curve-muted"/>
+            <!-- Incident vertical light rays -->
+            <line x1="112" y1="24" x2="112" y2="52" class="svg-curve-thm" marker-end="url(#p2-fig29-arr-thm)"/>
+            <line x1="248" y1="24" x2="248" y2="52" class="svg-curve-thm" marker-end="url(#p2-fig29-arr-thm)"/>
+            <text x="180" y="16" text-anchor="middle" class="svg-label-muted" font-size="10">λ = 589 nm 垂直入射</text>
+            <!-- Index labels -->
+            <text x="180" y="76" text-anchor="middle" class="svg-label svg-label--thm" font-size="11">n₁ = 1.50</text>
+            <text x="54" y="84" class="svg-label svg-label--eg" font-size="10">n₂=1.65</text>
+            <text x="306" y="84" text-anchor="end" class="svg-label svg-label--eg" font-size="10">n₂=1.65</text>
+            <text x="112" y="112" text-anchor="middle" class="svg-label svg-label--def" font-size="11">冕牌 n₄ = 1.50</text>
+            <text x="248" y="112" text-anchor="middle" class="svg-label svg-label--warn" font-size="11">火石 n₃ = 1.75</text>
+            <text x="180" y="144" text-anchor="middle" class="svg-label-muted">左：n₁ &lt; n₂ &gt; n₄（有半波损失）　右：n₁ &lt; n₂ &lt; n₃（抵消）</text>
+          </svg>
+          <figcaption>图 10-6 充液拼接平板牛顿环实验装置</figcaption>
+        </figure>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span><strong>半波损失判定</strong>：
+                <ul class="outline">
+                  <li><strong>左侧</strong>（$n_1 = 1.50 &lt; n_2 = 1.65 &gt; n_4 = 1.50$）：<span class="line-break">仅上表面有半波损失，光程差 $\Delta L_{\text{左}} = 2n_2 e + \dfrac{\lambda}{2}$，中心（$e=0$）为<strong>暗纹</strong>。</span></li>
+                  <li><strong>右侧</strong>（$n_1 = 1.50 &lt; n_2 = 1.65 &lt; n_3 = 1.75$）：<span class="line-break">上下表面均发生半波损失而抵消，光程差 $\Delta L_{\text{右}} = 2n_2 e$，中心（$e=0$）为<strong>明纹</strong>。</span></li>
+                </ul>
+                故两侧呈现“半明半暗”错开互补的内疏外密同心半环图样。
+                <figure class="svg-figure svg-figure--compact svg-figure--framed">
+                  <svg viewBox="0 0 260 148" width="260" height="148" role="img" aria-label="两侧半明半暗错开互补的内疏外密同心半环干涉图样定性示意">
+                    <!-- Left half: dark center (dark semicircles at r=0, 26, 42, 54) -->
+                    <path d="M 130 6 A 62 62 0 0 0 130 130 Z" fill="var(--surface-raised)" stroke="var(--hairline)" stroke-width="1"/>
+                    <path d="M 130 12 A 56 56 0 0 0 130 124" fill="none" stroke="var(--ink)" stroke-width="3.2"/>
+                    <path d="M 130 22 A 46 46 0 0 0 130 114" fill="none" stroke="var(--ink)" stroke-width="3.8"/>
+                    <path d="M 130 35 A 33 33 0 0 0 130 101" fill="none" stroke="var(--ink)" stroke-width="4.5"/>
+                    <path d="M 130 56 A 12 12 0 0 0 130 80 Z" fill="var(--ink)"/>
+                    <!-- Right half: bright center (dark semicircles staggered between left) -->
+                    <path d="M 130 6 A 62 62 0 0 1 130 130 Z" fill="var(--surface-raised)" stroke="var(--hairline)" stroke-width="1"/>
+                    <path d="M 130 17 A 51 51 0 0 1 130 119" fill="none" stroke="var(--ink)" stroke-width="3.4"/>
+                    <path d="M 130 28 A 40 40 0 0 1 130 108" fill="none" stroke="var(--ink)" stroke-width="4.1"/>
+                    <path d="M 130 44 A 24 24 0 0 1 130 92" fill="none" stroke="var(--ink)" stroke-width="5.2"/>
+                    <!-- Divider seam -->
+                    <line x1="130" y1="6" x2="130" y2="130" class="svg-curve-warn"/>
+                    <text x="64" y="143" text-anchor="middle" class="svg-label-muted" font-size="11">左：中心暗（n₄=1.50）</text>
+                    <text x="196" y="143" text-anchor="middle" class="svg-label-muted" font-size="11">右：中心明（n₃=1.75）</text>
+                  </svg>
+                  <figcaption>图 10-7 两侧错开互补的内疏外密同心半环图样（定性）</figcaption>
+                </figure>
+              </li>
+              <li><span class="step-mark">2°</span>由 $e = \dfrac{r^2}{2R}$，中心外第 $10$ 个暗环：
+                <ul class="outline">
+                  <li>左侧（中心本身是第 $1$ 暗环 $k=1$，中心外第 $10$ 暗环对应 $k=11$）：
+                    $$2n_2 e_{\text{左}} + \frac{\lambda}{2} = \frac{2\times 11 - 1}{2}\lambda \implies e_{\text{左}} = \frac{10\lambda}{2n_2} \approx 1.78\ \mu\mathrm{m},\quad r_{\text{左}} = \sqrt{2Re_{\text{左}}} \approx 1.89\ \mathrm{mm}$$
+                  </li>
+                  <li>右侧（中心为明纹，中心外第 $10$ 暗环对应 $k=10$）：
+                    $$2n_2 e_{\text{右}} = \frac{2\times 10 - 1}{2}\lambda \implies e_{\text{右}} = \frac{19\lambda}{4n_2} \approx 1.70\ \mu\mathrm{m},\quad r_{\text{右}} = \sqrt{2Re_{\text{右}}} \approx 1.84\ \mathrm{mm}$$
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 13</span> 用单色光（$\lambda = 600\ \mathrm{nm}$）垂直照射某光栅。</p>
+        <p>已知相邻主极大满足 $\sin\theta_{k+1} - \sin\theta_k = 0.1$，且第 $4$ 级主极大刚好缺级。求：</p>
+        <ol class="outline">
+          <li><span class="step-mark">1°</span>光栅常数 $d$；</li>
+          <li><span class="step-mark">2°</span>可能最小缝宽 $a_{\min}$ 与缝间不透光宽 $b$；</li>
+          <li><span class="step-mark">3°</span>屏上实际能看到的全部主极大级次。</li>
+        </ol>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>由 $d(\sin\theta_{k+1} - \sin\theta_k) = \lambda$ 得 $d = \dfrac{600\times 10^{-9}}{0.1} = 6.0\ \mu\mathrm{m}$。</li>
+              <li><span class="step-mark">2°</span>第 $4$ 级主极大与单缝衍射暗纹联立发生缺级（$k' \in \mathbb{N}^*$）：
+                $$\begin{cases} d\sin\theta = 4\lambda \\ a\sin\theta = k'\lambda \end{cases} \implies \frac{d}{a} = \frac{4}{k'} \xrightarrow{k'=1} a_{\min} = \frac{d}{4} = 1.5\ \mu\mathrm{m}, \qquad b = d - a_{\min} = 4.5\ \mu\mathrm{m}$$
+              </li>
+              <li><span class="step-mark">3°</span>确定实际可见级次：
+                <ul class="outline">
+                  <li>由 $|\sin\theta| &lt; 1$ 得 $|k| &lt; \dfrac{d}{\lambda} = 10$（理论级次 $0,\pm 1,\dots,\pm 9$）。</li>
+                  <li>因 $d/a = 4$，故 $k = \pm 4, \pm 8$ 缺级。</li>
+                  <li>实际可见级次为 $k = 0, \pm 1, \pm 2, \pm 3, \pm 5, \pm 6, \pm 7, \pm 9$（共 $15$ 条）。</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 14</span> 一束光强为 $I_0$ 的自然光依次通过起偏器 $P_1$ 与检偏器 $P_2$。求检偏器与起偏器偏振化方向夹角 $\alpha$ 满足以下条件时的锐角值：</p>
+        <ol class="outline">
+          <li><span class="step-mark">1°</span>透射光强为最大透射光强的 $\dfrac{1}{3}$；</li>
+          <li><span class="step-mark">2°</span>透射光强为原自然光强 $I_0$ 的 $\dfrac{1}{3}$。</li>
+        </ol>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <p>自然光通过起偏器后光强 $I_1 = I_{\max} = \dfrac{1}{2}I_0$；再经检偏器由马吕斯定律得 $I_2 = \dfrac{1}{2}I_0\cos^2\alpha$。</p>
+            $$\begin{cases} \text{1°}\ I_2 = \dfrac{1}{3}I_{\max} \implies \cos^2\alpha = \dfrac{1}{3} \implies \alpha = \arccos\!\left(\dfrac{1}{\sqrt{3}}\right) \approx 54.74^\circ \\[10pt] \text{2°}\ I_2 = \dfrac{1}{3}I_0 \implies \dfrac{1}{2}\cos^2\alpha = \dfrac{1}{3} \implies \cos^2\alpha = \dfrac{2}{3} \implies \alpha = \arccos\!\left(\sqrt{\dfrac{2}{3}}\right) \approx 35.26^\circ \end{cases}$$
+          </div>
+        </details>
+      </section>
+
+      <nav class="note-bottom-nav" aria-label="页面底部导航">
+        <a class="note-bottom-link" href="../index.html">← 返回课程主页</a>
+        <a class="note-bottom-link" id="noteBottomTop" href="#lectureMain">↑ 回到顶部</a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="../assets/courses.js"></script>
+  <script defer src="../assets/lecture.js"></script>
+</body>
+</html>

@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var hubEmpty = document.getElementById("hubEmpty");
   var hubResetBtn = document.getElementById("hubResetBtn");
   if (hubCourseList && catalog.length) {
-    var categoryOrder = ["数学", "物理", "计算机"];
+    var categoryOrder = ["数学", "物理", "电子", "计算机"];
     var categories = [];
     catalog.forEach(function (item) {
       var cat = item.category || item.course;
