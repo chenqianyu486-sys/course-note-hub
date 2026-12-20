@@ -33,7 +33,7 @@
       <details class="toc-course-switcher">
         <summary>切换课程</summary>
         <ul class="toc-course-list" id="tocCourseList">
-          <li><a href="../notes/pde.html" aria-current="page">偏微分方程 笔记<span class="toc-course-meta">数学 · 2026-12-19</span></a></li>
+          <li><a href="../notes/pde.html" aria-current="page">偏微分方程 笔记<span class="toc-course-meta">数学 · 2026-12-21</span></a></li>
         </ul>
       </details>
     </div>
@@ -69,8 +69,8 @@
         <h1 class="note-header-title">偏微分方程</h1>
         <div class="note-header-meta">
           <span><span class="tag tag--thm">数学</span>大二秋冬 · 手写笔记</span>
-          <span>OneNote 原稿 12 页</span>
-          <span>2026-12-19</span>
+          <span>OneNote 原稿 14 页</span>
+          <span>2026-12-21</span>
         </div>
       </header>
 
@@ -1073,9 +1073,293 @@
         </ul>
       </section>
 
-      <!-- ==================== 8 作业精选 ==================== -->
+      <!-- ==================== 8 格林函数法 ==================== -->
       <section class="lecture-section">
-        <h1 id="sec-8"><span class="sec-num">8</span>作业精选</h1>
+        <h1 id="sec-8"><span class="sec-num">8</span>格林函数法</h1>
+
+        <h2 id="sec-8-1">8.1 格林公式与基本解</h2>
+        <p>由广义 Stokes 公式 $\displaystyle\int_{\partial\Omega} \omega = \int_\Omega d\omega$，可统一写出二维格林公式与三维散度定理：</p>
+        $$\oint_{\partial D} P\,dx + Q\,dy = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) dx\,dy, \qquad \iiint_\Omega \nabla\cdot\vec{w}\,dV = \iint_{\partial\Omega} \vec{w}\cdot\vec{n}\,dS.$$
+        <p>在散度定理中取 $\vec{w} = u\nabla v$ 并利用 $\nabla\cdot(u\nabla v) = \nabla u\cdot\nabla v + u\Delta v$，依次得到两个格林公式：</p>
+        <ul class="outline">
+          <li><strong>第一格林公式：</strong>
+            $$\int_\Omega u\Delta v\,dV = \int_{\partial\Omega} u\frac{\partial v}{\partial n}\,dS - \int_\Omega \nabla u\cdot\nabla v\,dV.$$
+          </li>
+          <li><strong>第二格林公式</strong><span class="anno">（对调 $u, v$ 相减消去梯度内积项）</span>：
+            $$\int_\Omega (v\Delta u - u\Delta v)\,dV = \int_{\partial\Omega}\left(v\frac{\partial u}{\partial n} - u\frac{\partial v}{\partial n}\right) dS.$$
+          </li>
+        </ul>
+
+        <section class="knot knot--def" id="def-fundamental-sol">
+          <p><span class="knot-label">Definition 4</span><span class="knot-title">（线性微分算子的基本解）</span><span class="knot-dot">.</span><span class="line-break">设 $L$ 为线性微分算子，$M_0$ 为固定源点，$M$ 为动点。</span><span class="line-break">全空间方程</span></p>
+          $$L\,U(M, M_0) = \delta(M - M_0)$$
+          <p>的解 $U(M, M_0)$ 称为 $L$ 的基本解。</p>
+        </section>
+
+        <div class="star-note">
+          Dirac $\delta$ 函数的三条核心性质：
+          <ul class="outline">
+            <li>$M \neq M_0$ 时 $\delta(M - M_0) = 0$；</li>
+            <li>全空间积分 $\displaystyle\int \delta(M - M_0)\,dV = 1$；</li>
+            <li>筛选性：对 $M_0 \in \Omega$，有 $\displaystyle\int_\Omega f(M)\,\delta(M - M_0)\,dV = f(M_0)$。</li>
+          </ul>
+          <span class="aside anno--block">例如热传导算子 $u_t - a^2 u_{xx} = \delta(t - t_0)\delta(x - x_0)$、二维 Laplace 算子 $u_{xx} + u_{yy} = \delta(x - x_0)\delta(y - y_0)$。本节约定符号 $-\Delta u = f$，故 Laplace 基本解 $\Gamma$ 满足 $-\Delta\Gamma = \delta$。</span>
+        </div>
+
+        <p><strong>三维 Laplace 基本解推导</strong>（求解 $-\Delta\Gamma(M, M_0) = \delta(M - M_0)$，$M \in \mathbb{R}^3$）：</p>
+
+        <figure class="svg-figure svg-figure--margin svg-figure--framed">
+          <svg viewBox="0 0 228 164" width="228" height="164" role="img" aria-label="以源点 M0 为球心、半径为 ε 的球域 Dε 及其径向外法向量 n = er">
+            <defs>
+              <marker id="pde-fig8-arrow-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+              </marker>
+            </defs>
+            <circle cx="96" cy="92" r="46" class="svg-fill-thm"/>
+            <ellipse cx="96" cy="92" rx="46" ry="14" class="svg-curve-muted" stroke-opacity="0.55"/>
+            <circle cx="96" cy="92" r="2.8" class="svg-dot"/>
+            <text x="90" y="110" text-anchor="middle" class="svg-label-math">M₀</text>
+            <!-- Radius ε -->
+            <line x1="96" y1="92" x2="132" y2="63" class="svg-curve-def"/>
+            <text x="111" y="72" text-anchor="end" class="svg-label svg-label--def">ε</text>
+            <!-- Outward normal -->
+            <line x1="132" y1="63" x2="170" y2="33" class="svg-curve-thm" marker-end="url(#pde-fig8-arrow-thm)"/>
+            <text x="176" y="30" text-anchor="middle" class="svg-label svg-label--thm">n = eᵣ</text>
+            <text x="176" y="45" text-anchor="middle" class="svg-label-muted">（沿径向）</text>
+            <!-- Domain / boundary labels -->
+            <text x="58" y="64" text-anchor="middle" class="svg-label-math">Dε</text>
+            <text x="96" y="153" text-anchor="middle" class="svg-label-muted">边界 ∂Dε = Sε</text>
+          </svg>
+          <figcaption>图 8：围绕源点 $M_0$ 的球域 $D_\varepsilon$ 与外法向 $\mathbf{n} = \mathbf{e}_r$</figcaption>
+        </figure>
+
+        <ul class="outline">
+          <li><span class="step-mark">1°</span>以 $M_0$ 为球心引入球坐标 $(r, \theta, \varphi)$，其中 $r = |M - M_0|$。</li>
+          <li><span class="step-mark">2°</span>由球对称性知 $\Gamma = \Gamma(r)$，方程化为
+            $$-\Delta\Gamma = -\frac{1}{r^2}\frac{d}{dr}\!\left(r^2\frac{d\Gamma}{dr}\right) = \delta(M - M_0).$$
+          </li>
+          <li><span class="step-mark">3°</span>当 $r &gt; 0$ 时 $\delta = 0$，即 $\dfrac{d}{dr}(r^2\Gamma') = 0$。
+            <span class="line-break">连续积分两次得 $r^2\Gamma' = C$ 与 $\Gamma(r) = A + \dfrac{B}{r}$（$B = -C$）。</span>
+          </li>
+          <li><span class="step-mark">4°</span>取以 $M_0$ 为球心、半径 $\varepsilon$ 的球 $D_\varepsilon$（边界 $\partial D_\varepsilon = S_\varepsilon$），
+            <span class="line-break">在第二格林公式中取 $u = \Gamma$、$v \equiv 1$（即 $\Delta v = 0,\ \frac{\partial v}{\partial n} = 0$）并两边取负号：</span>
+            <span class="sidenote-wrap">
+              <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button>
+              <span class="sidenote"><span class="sidenote-symbol">?</span> 严格而言 $\Gamma$ 在 $M_0$ 处奇异，此处对 $D_\varepsilon$ 应用格林公式是在广义函数（弱解）意义下匹配球面通量。</span>
+            </span>
+            $$\iiint_{D_\varepsilon} (-\Delta\Gamma)\,dV = \iint_{S_\varepsilon}\left(-\frac{\partial\Gamma}{\partial n}\right) dS.$$
+            <ul class="outline">
+              <li>左端：由 $-\Delta\Gamma = \delta(M - M_0)$ 得 $\mathrm{LHS} = \iiint_{D_\varepsilon}\delta(M - M_0)\,dV = 1$；</li>
+              <li>右端：球面上 $\dfrac{\partial\Gamma}{\partial n} = \dfrac{d\Gamma}{dr} = -\dfrac{B}{r^2}$，故
+                $$\mathrm{RHS} = \iint_{S_\varepsilon} \frac{B}{r^2}\,dS = \frac{B}{\varepsilon^2}\cdot 4\pi\varepsilon^2 = 4\pi B.$$
+              </li>
+              <li>联立得 $B = \dfrac{1}{4\pi}$；取无穷远衰减常数 $A = 0$，即得三维 Laplace 基本解。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <p><strong>二维 Laplace 基本解推导</strong>（极坐标 $\Delta\Gamma = \dfrac{1}{r}\dfrac{d}{dr}\!\left(r\dfrac{d\Gamma}{dr}\right)$）：</p>
+        <ul class="outline">
+          <li><span class="step-mark">1°</span>在 $r &gt; 0$ 时解 $r\Gamma' = C$，积分得 $\Gamma(r) = A + B\ln r$（$B = C$）。</li>
+          <li><span class="step-mark">2°</span>取半径为 $\varepsilon$ 的圆周 $C_\varepsilon$，注意外法向符号：
+            $$1 = -\int_{C_\varepsilon} \frac{d\Gamma}{dr}\,ds = -\frac{B}{\varepsilon}\cdot 2\pi\varepsilon = -2\pi B \implies B = -\frac{1}{2\pi}.$$
+            <span class="aside anno--block"><span class="warn">符号提示：</span>二维与三维的待定系数符号相反，三维为 $+1/(4\pi r)$，二维为 $-(\ln r)/(2\pi) = \frac{1}{2\pi}\ln\frac{1}{r}$。</span>
+          </li>
+        </ul>
+
+        <div class="star-note star-note--thm">
+          取 $A = 0$，三维与二维 Laplace 算子（$-\Delta\Gamma = \delta$）的基本解统一汇总：
+          $$\Gamma_3(M, M_0) = \frac{1}{4\pi r} = \frac{1}{4\pi\sqrt{(x-x_0)^2 + (y-y_0)^2 + (z-z_0)^2}}, \qquad \Gamma_2(M, M_0) = -\frac{1}{2\pi}\ln r = \frac{1}{2\pi}\ln\frac{1}{r}.$$
+        </div>
+
+        <h2 id="sec-8-2">8.2 Dirichlet 格林函数与 Poisson 解</h2>
+
+        <section class="knot knot--def" id="def-green-dirichlet">
+          <p><span class="knot-label">Definition 5</span><span class="knot-title">（Dirichlet 格林函数）</span><span class="knot-dot">.</span><span class="line-break">满足定解条件的基本解称为格林函数。对有界或无界区域 $\Omega$（边界 $S = \partial\Omega$），</span><span class="line-break">满足齐次 Dirichlet 边界的格林函数 $G(M, M_0)$ 定义为：</span></p>
+          $$\begin{cases} -\Delta_M G(M, M_0) = \delta(M - M_0), &amp; M \in \Omega, \\ G(M, M_0) = 0, &amp; M \in S. \end{cases}$$
+        </section>
+
+        <p>
+          基本解 $\Gamma(M, M_0)$ 无边值条件，对应无界全空间；格林函数 $G(M, M_0)$ 则绑定期望区域的边界条件。
+          <span class="sidenote-wrap">
+            <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button>
+            <span class="sidenote"><span class="sidenote-symbol">?</span> 部分教材将右端记为 $k\,\delta(M - M_0)$（如 $k = 4\pi$ 或 $2\pi$），不失一般性这里取 $k = 1$。</span>
+          </span>
+        </p>
+
+        <p><span class="accent">对称性（互易性）：</span>对任意 $M_1, M_2 \in \Omega$，有 $G(M_1, M_2) = G(M_2, M_1)$。</p>
+        <div class="proof">
+          <p><span class="proof-label">Proof.</span>设 $-\Delta_M G(M, M_i) = k\,\delta(M - M_i)$ 且 $G(M, M_i)\big|_S = 0$（$i = 1, 2$）。
+            <span class="line-break">在第二格林公式中代入 $u(M) = G(M, M_1)$、$v(M) = G(M, M_2)$：</span>
+            <span class="sidenote-wrap">
+              <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">!</button>
+              <span class="sidenote"><span class="sidenote-symbol">!</span> 原稿第二项误写为 $-kG(M_1, M_2)$，正确应为 $-\bigl(-k\delta(M-M_2)\bigr) = +k\delta(M-M_2)$。</span>
+            </span>
+          </p>
+          $$\begin{aligned}
+            \mathrm{LHS} &= \iiint_\Omega \bigl[G(M, M_2)(-k\delta(M - M_1)) - G(M, M_1)(-k\delta(M - M_2))\bigr]\,dV_M \\
+                         &= -k\,G(M_1, M_2) + k\,G(M_2, M_1).
+          \end{aligned}$$
+          <p>由边界条件 $u\big|_S = v\big|_S = 0$ 得 $\mathrm{RHS} = \iint_S \bigl(v\frac{\partial u}{\partial n} - u\frac{\partial v}{\partial n}\bigr) dS = 0$，故 $G(M_1, M_2) = G(M_2, M_1)$。<span class="qed" aria-hidden="true"></span></p>
+        </div>
+
+        <section class="knot knot--thm" id="thm-poisson-green">
+          <p><span class="knot-label">Theorem 6</span><span class="knot-title">（Poisson 方程 Dirichlet 问题的格林函数解）</span><span class="knot-dot">.</span><span class="line-break">在区域 $\Omega \subset \mathbb{R}^n$（边界 $S$）上考虑定解问题</span></p>
+          $$\begin{cases} -\Delta u = f(M), &amp; M \in \Omega, \\ u = \varphi(M), &amp; M \in S. \end{cases}$$
+          <p>若 $G(M, M_0)$ 为 $\Omega$ 的 Dirichlet 格林函数（见 <a class="xref" href="#def-green-dirichlet">Definition 5</a>），则</p>
+          $$u(M_0) = \int_\Omega G(M, M_0)\,f(M)\,dV_M - \int_S \varphi(M)\,\frac{\partial G(M, M_0)}{\partial n}\,dS_M.$$
+        </section>
+
+        <div class="proof">
+          <p><span class="proof-label">Proof.</span>由 $\delta$ 筛选性与 $-\Delta_M G(M, M_0) = \delta(M - M_0)$，得</p>
+          $$u(M_0) = \int_\Omega \delta(M - M_0)\,u(M)\,dV_M = -\int_\Omega u(M)\,\Delta_M G(M, M_0)\,dV_M.$$
+          <p>对 $u(M)$ 与 $G(M, M_0)$ 套用第二格林公式：</p>
+          $$\int_\Omega (G\Delta_M u - u\Delta_M G)\,dV_M = \int_S \left(G\frac{\partial u}{\partial n} - u\frac{\partial G}{\partial n}\right) dS_M.$$
+          <p>移项并代入 $-\Delta_M u = f(M)$、$u\big|_S = \varphi(M)$ 与 $G\big|_S = 0$：</p>
+          $$\begin{aligned}
+            u(M_0) &= -\int_\Omega G\Delta_M u\,dV_M - \int_S \left(u\frac{\partial G}{\partial n} - G\frac{\partial u}{\partial n}\right) dS_M \\
+                   &= \int_\Omega G(M, M_0)\,f(M)\,dV_M - \int_S \varphi(M)\,\frac{\partial G(M, M_0)}{\partial n}\,dS_M.
+          \end{aligned}$$
+          <p>其中第二项中 $\frac{\partial G}{\partial n}$ 在边界 $S$ 上非正（因 $G &gt; 0$ 于 $\Omega$ 内、$G|_S = 0$），故 $-\frac{\partial G}{\partial n} \ge 0$。<span class="qed" aria-hidden="true"></span></p>
+        </div>
+
+        <h2 id="sec-8-3">8.3 辅助调和函数法（镜像法）</h2>
+        <p>令 $g(M, M_0) = G(M, M_0) - \Gamma(M, M_0)$，利用已知基本解 $-\Delta_M\Gamma(M, M_0) = \delta(M - M_0)$ 消去奇异性，将格林函数问题转化为常规 Laplace 边值问题：</p>
+        $$\begin{cases} -\Delta_M g(M, M_0) = 0, &amp; M \in \Omega \quad\text{（区域内处处调和）}, \\ g(M, M_0) = -\Gamma(M, M_0), &amp; M \in S \quad\text{（边界上恰抵消 }\Gamma\text{）}. \end{cases}$$
+
+        <div class="note">
+          <p class="note-lead">静电比拟：接地金属导体壳</p>
+          <p>将边界 $S$ 视为接地金属导体壳，在区域内 $M_0$ 处放置一个单位正电荷：</p>
+          <ul class="outline">
+            <li>由于边界接地，边界总电位恒为 $0$；</li>
+            <li>$\Gamma(M, M_0)$ 为正电荷 $M_0$ 在自由空间产生的电势；</li>
+            <li>$g(M, M_0)$ 为边界内侧感应负电荷产生的电势，等价于在 $\Omega$ 外设置镜像电荷；</li>
+            <li>$G(M, M_0) = \Gamma + g$ 即为 $M$ 点的真实叠加电位。</li>
+          </ul>
+        </div>
+
+        <section class="knot knot--eg" id="eg-green-halfspace">
+          <p><span class="knot-label">Example 3</span><span class="knot-title">（三维上半空间 Dirichlet 格林函数）</span><span class="knot-dot">.</span><span class="line-break">求半空间 $\Omega = \{(x,y,z) : z &gt; 0\}$（边界 $S = \{z = 0\}$，源点 $M_0(x_0, y_0, z_0)$，$z_0 &gt; 0$）的格林函数与 Poisson 问题解：</span></p>
+          $$\begin{cases} -\Delta u = f(x, y, z), &amp; z &gt; 0, \\ u(x, y, 0) = \varphi(x, y). \end{cases}$$
+        </section>
+
+        <figure class="svg-figure svg-figure--compact svg-figure--framed">
+          <svg viewBox="0 0 416 184" width="416" height="184" role="img" aria-label="三维上半空间镜像法示意图：源点 M0 与下半空间镜像负电荷 M1 关于 z=0 面对称">
+            <defs>
+              <marker id="pde-fig9-arrow-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--warn)"/>
+              </marker>
+            </defs>
+            <!-- Upper half-space shading -->
+            <rect x="24" y="14" width="368" height="78" fill="var(--thm-tint)"/>
+            <!-- Boundary plane z = 0 -->
+            <line x1="24" y1="92" x2="392" y2="92" class="svg-axis" style="stroke-width:1.8"/>
+            <text x="386" y="84" text-anchor="end" class="svg-label-muted">S: z = 0（接地）</text>
+            <text x="36" y="32" class="svg-label svg-label--thm">Ω: z &gt; 0</text>
+            <text x="36" y="166" class="svg-label-muted">镜像区: z &lt; 0</text>
+            <!-- Symmetry axis & distances -->
+            <line x1="158" y1="36" x2="158" y2="148" class="svg-curve-muted"/>
+            <line x1="158" y1="36" x2="254" y2="92" class="svg-curve-thm"/>
+            <line x1="158" y1="148" x2="254" y2="92" class="svg-curve-def" stroke-dasharray="4 3"/>
+            <!-- Points -->
+            <circle cx="158" cy="36" r="4" class="svg-node"/>
+            <circle cx="158" cy="148" r="4" class="svg-node svg-node--def"/>
+            <circle cx="254" cy="92" r="3" class="svg-dot"/>
+            <!-- Labels -->
+            <text x="146" y="34" text-anchor="end" class="svg-label svg-label--thm">M₀(x₀, y₀, z₀)</text>
+            <text x="168" y="39" class="svg-label svg-label--thm">+1</text>
+            <text x="146" y="152" text-anchor="end" class="svg-label svg-label--def">M₁(x₀, y₀, −z₀)</text>
+            <text x="168" y="152" class="svg-label svg-label--def">−1</text>
+            <text x="254" y="109" text-anchor="middle" class="svg-label-math">M(x, y, 0)</text>
+            <text x="218" y="59" class="svg-label svg-label--thm">rₘₘ₀</text>
+            <text x="218" y="132" class="svg-label svg-label--def">rₘₘ₁</text>
+            <!-- Outward normal -->
+            <line x1="336" y1="92" x2="336" y2="132" class="svg-curve-warn" marker-end="url(#pde-fig9-arrow-warn)"/>
+            <text x="336" y="150" text-anchor="middle" class="svg-label svg-label--warn">n = (0, 0, −1)</text>
+          </svg>
+          <figcaption>图 9：上半空间镜像法与边界外法向 $\mathbf{n} = (0, 0, -1)$（在 $z = 0$ 上 $r_{MM_0} = r_{MM_1}$）</figcaption>
+        </figure>
+
+        <ul class="outline">
+          <li><span class="step-mark">1°</span>在下半空间对称点 $M_1(x_0, y_0, -z_0)$ 放置单位负电荷：
+            <ul class="outline">
+              <li><span class="step-mark">1'</span>因 $M_1 \notin \Omega$，$g(M, M_0) = -\dfrac{1}{4\pi r_{MM_1}}$ 在上半空间 $\Omega$ 处处调和；</li>
+              <li><span class="step-mark">2'</span>在边界 $z = 0$ 处 $r_{MM_0} = r_{MM_1}$，总电位恒为 $0$。</li>
+            </ul>
+            $$G(M, M_0) = \frac{1}{4\pi r_{MM_0}} - \frac{1}{4\pi r_{MM_1}}.$$
+          </li>
+          <li><span class="step-mark">2°</span>计算边界外法向导数（外法向指向下方 $\mathbf{n} = (0, 0, -1)$，故 $\left.\frac{\partial G}{\partial n}\right|_{z=0} = -\left.\frac{\partial G}{\partial z}\right|_{z=0}$）：
+            <span class="line-break">由 $r^2 = (x-x_0)^2 + (y-y_0)^2 + (z-z_0)^2$ 求偏导得 $\dfrac{\partial r}{\partial z} = \dfrac{z - z_0}{r}$，从而 $\dfrac{\partial}{\partial z}\!\left(\dfrac{1}{r}\right) = -\dfrac{z - z_0}{r^3}$。</span>
+            $$\begin{aligned}
+              \frac{\partial G}{\partial z} &= \frac{1}{4\pi}\left[-\frac{z - z_0}{r_{MM_0}^3} + \frac{z + z_0}{r_{MM_1}^3}\right], \\
+              \left.\frac{\partial G}{\partial z}\right|_{z=0} &= \left.\frac{2z_0}{4\pi r^3}\right|_{z=0} = \frac{z_0}{2\pi\bigl[(x-x_0)^2 + (y-y_0)^2 + z_0^2\bigr]^{3/2}}, \\
+              \left.\frac{\partial G}{\partial n}\right|_{z=0} &= -\frac{z_0}{2\pi\bigl[(x-x_0)^2 + (y-y_0)^2 + z_0^2\bigr]^{3/2}}.
+            \end{aligned}$$
+          </li>
+          <li><span class="step-mark">3°</span>代入 <a class="xref" href="#thm-poisson-green">Theorem 6</a> 得上半空间 Poisson 方程解
+            <span class="sidenote-wrap">
+              <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">!</button>
+              <span class="sidenote"><span class="sidenote-symbol">!</span> 原稿第一重积分中误写为 $\frac{1}{r_{MM_0}} - \frac{1}{r_{MM_0}}$，已修正为 $\frac{1}{r_{MM_0}} - \frac{1}{r_{MM_1}}$。</span>
+            </span>：
+            $$u(x_0, y_0, z_0) = \frac{1}{4\pi}\iiint_{z &gt; 0}\left(\frac{1}{r_{MM_0}} - \frac{1}{r_{MM_1}}\right) f(x,y,z)\,dx\,dy\,dz + \frac{1}{2\pi}\iint_{\mathbb{R}^2} \frac{z_0\,\varphi(x,y)}{\bigl[(x-x_0)^2 + (y-y_0)^2 + z_0^2\bigr]^{3/2}}\,dx\,dy.$$
+          </li>
+        </ul>
+
+        <section class="knot knot--eg" id="eg-green-ball">
+          <p><span class="knot-label">Example 4</span><span class="knot-title">（三维球域 Dirichlet 格林函数）</span><span class="knot-dot">.</span><span class="line-break">求球域 $\Omega = \{x^2 + y^2 + z^2 &lt; R^2\}$（边界 $S = \{x^2 + y^2 + z^2 = R^2\}$，源点 $M_0 \in \Omega$ 且 $M_0 \neq O$）的 Dirichlet 格林函数。</span></p>
+        </section>
+
+        <figure class="svg-figure svg-figure--compact svg-figure--framed">
+          <svg viewBox="0 0 400 184" width="400" height="184" role="img" aria-label="球域反演对称点示意图：OM1 乘 OM0 等于 R 平方，三角形 OM1P 相似于 OM0P">
+            <!-- Ball cross section -->
+            <circle cx="112" cy="100" r="68" class="svg-fill-thm"/>
+            <!-- Ray O - M0 - M1 -->
+            <line x1="112" y1="100" x2="274" y2="100" class="svg-axis"/>
+            <!-- Segments OP, PM0, PM1 -->
+            <line x1="112" y1="100" x2="143.9" y2="40.0" class="svg-curve-muted"/>
+            <line x1="143.9" y1="40.0" x2="146" y2="100" class="svg-curve-thm"/>
+            <line x1="143.9" y1="40.0" x2="248" y2="100" class="svg-curve-def"/>
+            <!-- Points (geometrically exact: R=68, OM0=34, OM1=136) -->
+            <circle cx="112" cy="100" r="2.8" class="svg-dot"/>
+            <circle cx="146" cy="100" r="3.8" class="svg-node"/>
+            <circle cx="248" cy="100" r="3.8" class="svg-node svg-node--def"/>
+            <circle cx="143.9" cy="40.0" r="2.8" class="svg-dot"/>
+            <!-- Labels -->
+            <text x="104" y="114" text-anchor="end" class="svg-label-math">O</text>
+            <text x="146" y="116" text-anchor="middle" class="svg-label svg-label--thm">M₀</text>
+            <text x="248" y="116" text-anchor="middle" class="svg-label svg-label--def">M₁ (−q)</text>
+            <text x="144" y="30" text-anchor="middle" class="svg-label-math">P ∈ S</text>
+            <text x="119" y="68" text-anchor="end" class="svg-label-muted">R</text>
+            <!-- Similarity callout -->
+            <text x="292" y="54" text-anchor="middle" class="svg-label">△OM₁P ~ △OM₀P</text>
+            <text x="292" y="72" text-anchor="middle" class="svg-label-muted">rₒₘ₀ · rₒₘ₁ = R²</text>
+            <text x="282" y="148" text-anchor="middle" class="svg-label svg-label--thm">rₚₘ₀ / rₚₘ₁ = rₒₘ₀ / R</text>
+          </svg>
+          <figcaption>图 10：球域反演点几何关系（图中按 $r_{OM_0} = R/2$、$r_{OM_1} = 2R$ 精确绘制，原稿第 4 页附图）</figcaption>
+        </figure>
+
+        <ul class="outline">
+          <li><span class="step-mark">1°</span>在射线 $OM_0$ 延长线上取球面反演点 $M_1$（满足 $r_{OM_1}\cdot r_{OM_0} = R^2$，即 $M_1 = \dfrac{R^2}{|M_0|^2}M_0$），并放置电荷 $-q$。
+            <span class="line-break">对任意 $P \in S$，由 $\dfrac{r_{OM_0}}{R} = \dfrac{R}{r_{OM_1}}$ 及公共夹角 $\angle POM_0 = \angle M_1 OP$，得 $\triangle OM_1 P \sim \triangle OM_0 P$，故</span>
+            $$\frac{r_{PM_0}}{r_{PM_1}} = \frac{r_{OM_0}}{R}, \qquad \forall P \in S.$$
+          </li>
+          <li><span class="step-mark">2°</span>由球面边界总电位为零定出像电荷量：
+            $$G(P, M_0)\big|_S = \frac{1}{4\pi}\left(\frac{1}{r_{PM_0}} - \frac{q}{r_{PM_1}}\right) = 0 \implies q = \frac{r_{PM_1}}{r_{PM_0}} = \frac{R}{r_{OM_0}} &gt; 1.$$
+          </li>
+          <li><span class="step-mark">3°</span>因 $M_1$ 位于球外，$g(M, M_0) = -\dfrac{R}{4\pi r_{OM_0}\,r_{MM_1}}$ 在球内处处调和，得球域 Dirichlet 格林函数：
+            $$G(M, M_0) = \frac{1}{4\pi}\left(\frac{1}{r_{MM_0}} - \frac{R}{r_{OM_0}\,r_{MM_1}}\right).$$
+          </li>
+        </ul>
+
+        <div class="star-note star-note--thm">
+          特例（源点位于球心 $M_0 \to O$）：此时 $M_1 \to \infty$，且由 $r_{OM_0}\cdot r_{MM_1} = \sqrt{r_{OM_0}^2 r^2 - 2R^2 M\cdot M_0 + R^4} \to R^2$，退化为
+          $$G(M, O) = \frac{1}{4\pi}\left(\frac{1}{r} - \frac{1}{R}\right).$$
+        </div>
+      </section>
+
+      <!-- ==================== 9 作业精选 ==================== -->
+      <section class="lecture-section">
+        <h1 id="sec-9"><span class="sec-num">9</span>作业精选</h1>
 
         <p><span class="tag tag--eg">题 1</span>（第一次作业第 8 题）
           <span class="line-break">在波动方程 $u_{tt} = \Delta u$ 中令 $u = e^{ikt}v$，</span>
@@ -1302,7 +1586,7 @@
             <line x1="252" y1="48" x2="272" y2="48" class="svg-curve-thm"/>
             <text x="278" y="52" class="svg-label svg-label--thm">y₂(x) = sin x / √x</text>
           </svg>
-          <figcaption>图 8：$\frac{1}{2}$ 阶 Bessel 方程的两支线性无关解 $y_1(x)=\frac{\cos x}{\sqrt{x}}$ 与 $y_2(x)=\frac{\sin x}{\sqrt{x}}$（原稿第四次作业第 38 题附图）</figcaption>
+          <figcaption>图 11：$\frac{1}{2}$ 阶 Bessel 方程的两支线性无关解 $y_1(x)=\frac{\cos x}{\sqrt{x}}$ 与 $y_2(x)=\frac{\sin x}{\sqrt{x}}$（原稿第四次作业第 38 题附图）</figcaption>
         </figure>
         <details class="answer">
           <summary>解答</summary>
@@ -1401,6 +1685,145 @@
               </li>
               <li><span class="step-mark">4°</span>限制回 $x &gt; 0$，得半无界问题解（在 $x=0$ 处两指数项抵消，自动满足 $u|_{x=0}=0$）：
                 $$u(x,t) = \frac{1}{2a\sqrt{\pi t}}\int_0^{+\infty} \varphi(\xi)\!\left[e^{-\frac{(x-\xi)^2}{4a^2 t}} - e^{-\frac{(x+\xi)^2}{4a^2 t}}\right]d\xi + \frac{1}{2a\sqrt{\pi}}\int_0^t \frac{d\tau}{\sqrt{t-\tau}}\int_0^{+\infty} f(\xi,\tau)\!\left[e^{-\frac{(x-\xi)^2}{4a^2(t-\tau)}} - e^{-\frac{(x+\xi)^2}{4a^2(t-\tau)}}\right]d\xi.$$
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 13</span>（第六次作业第 2 题）
+          <span class="line-break">试证明在二维情况下调和函数 $u$ 的表达式为</span>
+        </p>
+        $$u(M_0) = \frac{1}{2\pi}\int_\Gamma \left[\ln\frac{1}{r}\frac{\partial u}{\partial n} - u\frac{\partial}{\partial n}\!\left(\ln\frac{1}{r}\right)\right] ds,$$
+        <p>其中 $L$ 为一条封闭的光滑曲线，$M_0$ 为 $L$ 所围区域中任意一点<span class="anno">（式中 $\Gamma$ 即边界曲线 $L$）</span>。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <figure class="svg-figure svg-figure--compact svg-figure--framed">
+              <svg viewBox="0 0 340 176" width="340" height="176" role="img" aria-label="二维调和函数表示公式的挖孔区域 Dε，外边界 L 与内圆周 Cε 及其外法向">
+                <defs>
+                  <marker id="pde-fig12-arrow-thm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--thm)"/>
+                  </marker>
+                  <marker id="pde-fig12-arrow-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--warn)"/>
+                  </marker>
+                </defs>
+                <!-- Outer closed smooth curve L enclosing annular D_eps -->
+                <path d="M 74,88 C 72,38 128,22 186,28 C 242,34 274,62 266,104 C 258,144 202,158 144,152 C 98,146 76,126 74,88 Z" class="svg-fill-thm"/>
+                <!-- Excised inner disk r <= eps -->
+                <circle cx="164" cy="92" r="28" fill="var(--bg)"/>
+                <circle cx="164" cy="92" r="28" class="svg-curve-def"/>
+                <circle cx="164" cy="92" r="2.6" class="svg-dot"/>
+                <text x="164" y="108" text-anchor="middle" class="svg-label-math">M₀</text>
+                <!-- Radius eps -->
+                <line x1="164" y1="92" x2="188" y2="78" class="svg-curve-def"/>
+                <text x="174" y="81" text-anchor="end" class="svg-label svg-label--def">ε</text>
+                <!-- Outward normal on C_eps pointing inward toward M0 -->
+                <line x1="142" y1="75" x2="156" y2="85" class="svg-curve-warn" marker-end="url(#pde-fig12-arrow-warn)"/>
+                <text x="108" y="68" text-anchor="middle" class="svg-label svg-label--warn">n = −eᵣ</text>
+                <!-- Outward normal on L -->
+                <line x1="258" y1="68" x2="288" y2="54" class="svg-curve-thm" marker-end="url(#pde-fig12-arrow-thm)"/>
+                <text x="298" y="54" class="svg-label svg-label--thm">n</text>
+                <!-- Region & boundary labels -->
+                <text x="220" y="104" text-anchor="middle" class="svg-label-math">Dε</text>
+                <text x="268" y="128" class="svg-label svg-label--thm">L</text>
+                <text x="184" y="130" class="svg-label svg-label--def">Cε</text>
+              </svg>
+              <figcaption>图 12：挖去小圆盘 $\{r \le \varepsilon\}$ 后的环形区域 $D_\varepsilon$（$C_\varepsilon$ 处 $D_\varepsilon$ 的外法向指向圆心）</figcaption>
+            </figure>
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>记 $r = |M - M_0| = \sqrt{(x - x_0)^2 + (y - y_0)^2}$，取 $v(M) = \ln\dfrac{1}{r} = -\ln r$。
+                <span class="line-break">以 $M_0$ 为圆心作足够小圆周 $C_\varepsilon : r = \varepsilon$（$0 &lt; \varepsilon &lt; 1$），记挖去圆盘 $\{r \le \varepsilon\}$ 后的区域为 $D_\varepsilon$，边界 $\partial D_\varepsilon = L \cup C_\varepsilon$。</span>
+              </li>
+              <li><span class="step-mark">2°</span>在 $D_\varepsilon$ 内 $r &gt; 0$，以 $M_0$ 为极点建立极坐标 $(r, \theta)$ 得
+                $$\Delta v = \frac{d^2 v}{dr^2} + \frac{1}{r}\frac{dv}{dr} = \frac{1}{r^2} - \frac{1}{r^2} = 0,$$
+                且已知 $\Delta u = 0$。在 $D_\varepsilon$ 上套用二维第二格林公式并拆分边界：
+                $$\begin{aligned}
+                  0 &= \iint_{D_\varepsilon} (v\Delta u - u\Delta v)\,d\sigma = \int_{L \cup C_\varepsilon}\left(v\frac{\partial u}{\partial n} - u\frac{\partial v}{\partial n}\right) ds \\
+                    &\implies \int_L\left[\ln\frac{1}{r}\frac{\partial u}{\partial n} - u\frac{\partial}{\partial n}\!\left(\ln\frac{1}{r}\right)\right] ds = -\int_{C_\varepsilon}\ln\frac{1}{r}\frac{\partial u}{\partial n}\,ds + \int_{C_\varepsilon} u\frac{\partial}{\partial n}\!\left(\ln\frac{1}{r}\right) ds.
+                \end{aligned}$$
+              </li>
+              <li><span class="step-mark">3°</span>令 $\varepsilon \to 0^+$ 分别求右端两项极限（$C_\varepsilon$ 上 $D_\varepsilon$ 的外法向指向圆心，故 $\dfrac{\partial}{\partial n} = -\dfrac{\partial}{\partial r}$）：
+                <ul class="outline">
+                  <li>第一项：在 $L$ 内闭域上 $\left|\dfrac{\partial u}{\partial n}\right| \le K$ 有界，故
+                    $$\left|-\int_{C_\varepsilon}\ln\frac{1}{r}\frac{\partial u}{\partial n}\,ds\right| \le K\left|\ln\frac{1}{\varepsilon}\right|\cdot 2\pi\varepsilon = 2\pi K\,\varepsilon|\ln\varepsilon| \xrightarrow{\varepsilon\to 0^+} 0.$$
+                  </li>
+                  <li>第二项：在 $C_\varepsilon$ 上 $\dfrac{\partial}{\partial n}\!\left(\ln\dfrac{1}{r}\right) = -\dfrac{\partial}{\partial r}(-\ln r) = \dfrac{1}{r} = \dfrac{1}{\varepsilon}$。由积分中值定理，存在 $M_\varepsilon \in C_\varepsilon$ 使
+                    $$\int_{C_\varepsilon} u\frac{\partial}{\partial n}\!\left(\ln\frac{1}{r}\right) ds = \frac{1}{\varepsilon}\int_{C_\varepsilon} u\,ds = \frac{1}{\varepsilon}\cdot u(M_\varepsilon)\cdot 2\pi\varepsilon = 2\pi\,u(M_\varepsilon) \xrightarrow{\varepsilon\to 0^+} 2\pi\,u(M_0).$$
+                  </li>
+                </ul>
+              </li>
+              <li><span class="step-mark">4°</span>合并并两边同除以 $2\pi$，得证：
+                $$u(M_0) = \frac{1}{2\pi}\int_\Gamma \left[\ln\frac{1}{r}\frac{\partial u}{\partial n} - u\frac{\partial}{\partial n}\!\left(\ln\frac{1}{r}\right)\right] ds.$$
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <p><span class="tag tag--eg">题 14</span>（第六次作业）试作出关于上半球域 $\Omega = \{M(x,y,z) : |M| &lt; R,\ z &gt; 0\}$ 的 Dirichlet 格林函数。</p>
+        <details class="answer">
+          <summary>解答</summary>
+          <div class="answer-body">
+            <figure class="svg-figure svg-figure--compact svg-figure--framed">
+              <svg viewBox="0 0 380 218" width="380" height="218" role="img" aria-label="上半球域四电荷镜像法截面示意图：源点 M0 与三个像电荷 M1、M0波浪、M1波浪">
+                <defs>
+                  <marker id="pde-fig13-arrow-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"/>
+                  </marker>
+                </defs>
+                <!-- Upper hemisphere cross-section (O=(150,110), R=62) -->
+                <path d="M 88,110 A 62,62 0 0,1 212,110 Z" class="svg-fill-thm"/>
+                <!-- Reflected lower semicircle -->
+                <path d="M 88,110 A 62,62 0 0,0 212,110" class="svg-curve-muted"/>
+                <!-- Base plane z = 0 and z axis -->
+                <line x1="56" y1="110" x2="328" y2="110" class="svg-axis" style="stroke-width:1.6"/>
+                <line x1="150" y1="196" x2="150" y2="20" class="svg-axis" marker-end="url(#pde-fig13-arrow-axis)"/>
+                <text x="142" y="23" text-anchor="end" class="svg-label-math">z</text>
+                <text x="330" y="104" text-anchor="end" class="svg-label-muted">z = 0 (D)</text>
+                <text x="108" y="64" text-anchor="end" class="svg-label svg-label--thm">S₊</text>
+                <text x="139" y="123" text-anchor="end" class="svg-label-math">O</text>
+                <!-- Rays (R=62, r0=31, r1=124, angle=35 deg) -->
+                <line x1="150" y1="110" x2="251.6" y2="38.9" class="svg-curve-muted" stroke-opacity="0.7"/>
+                <line x1="150" y1="110" x2="251.6" y2="181.1" class="svg-curve-muted" stroke-opacity="0.7"/>
+                <!-- Vertical symmetry dashed links -->
+                <line x1="175.4" y1="92.2" x2="175.4" y2="127.8" class="svg-curve-def" stroke-dasharray="3 2" stroke-opacity="0.75"/>
+                <line x1="251.6" y1="38.9" x2="251.6" y2="181.1" class="svg-curve-def" stroke-dasharray="3 2" stroke-opacity="0.65"/>
+                <!-- Charge points -->
+                <circle cx="175.4" cy="92.2" r="3.8" class="svg-node"/>
+                <circle cx="251.6" cy="38.9" r="3.8" class="svg-node svg-node--def"/>
+                <circle cx="175.4" cy="127.8" r="3.8" class="svg-node svg-node--def"/>
+                <circle cx="251.6" cy="181.1" r="3.8" class="svg-node svg-node--eg"/>
+                <!-- Labels -->
+                <text x="175.4" y="81" text-anchor="middle" class="svg-label svg-label--thm">M₀ (+1)</text>
+                <text x="260" y="42" class="svg-label svg-label--def">M₁ (−R/|M₀|)</text>
+                <text x="175.4" y="144" text-anchor="middle" class="svg-label svg-label--def">M̃₀ (−1)</text>
+                <text x="260" y="185" class="svg-label svg-label--eg">M̃₁ (+R/|M₀|)</text>
+                <text x="80" y="164" class="svg-label-muted">对称点与反演点</text>
+                <text x="80" y="179" class="svg-label-muted">均位于 Ω̄ 外</text>
+              </svg>
+              <figcaption>图 13：上半球域三次镜像截面图（过 $z$ 轴与 $M_0$ 的截面，图中按 $r_0 = R/2$、$r_1 = 2R$ 精确绘制）</figcaption>
+            </figure>
+            <ul class="outline">
+              <li><span class="step-mark">1°</span>边界分为上半球面 $S_+ = \{|M| = R,\ z \ge 0\}$ 与底面圆盘 $D = \{|M| \le R,\ z = 0\}$，需构造满足
+                $$\begin{cases} -\Delta_M G(M, M_0) = \delta(M - M_0), &amp; M \in \Omega, \\ G(M, M_0)\big|_{M \in \partial\Omega} = 0 \end{cases}$$
+                的格林函数（源点 $M_0(x_0, y_0, z_0) \in \Omega$，即 $|M_0| &lt; R,\ z_0 &gt; 0$）。
+              </li>
+              <li><span class="step-mark">2°</span>先后关于球面 $|M| = R$ 反演与平面 $z = 0$ 对称，设置三个像电荷：
+                <ul class="outline">
+                  <li>$M_0$ 关于球面的反演点 $M_1 = \dfrac{R^2}{|M_0|^2}M_0$，电荷 $-\dfrac{R}{|M_0|}$；</li>
+                  <li>$M_0$ 关于 $z = 0$ 的对称点 $\widetilde{M}_0 = (x_0, y_0, -z_0)$，电荷 $-1$；</li>
+                  <li>$\widetilde{M}_0$ 关于球面的反演点 $\widetilde{M}_1 = \dfrac{R^2}{|M_0|^2}\widetilde{M}_0$（亦为 $M_1$ 关于 $z = 0$ 的对称点，因 $|\widetilde{M}_0| = |M_0|$），电荷 $+\dfrac{R}{|M_0|}$。</li>
+                </ul>
+              </li>
+              <li><span class="step-mark">3°</span>叠加四个点电荷电势得上半球域 Dirichlet 格林函数：
+                $$G(M, M_0) = \frac{1}{4\pi}\left(\frac{1}{|M - M_0|} - \frac{R}{|M_0|\,|M - M_1|} - \frac{1}{|M - \widetilde{M}_0|} + \frac{R}{|M_0|\,|M - \widetilde{M}_1|}\right).$$
+              </li>
+              <li><span class="step-mark">4°</span>验证定解条件：
+                <ul class="outline">
+                  <li>区域内调和性：$|M_1| = |\widetilde{M}_1| = R^2/|M_0| &gt; R$ 且 $\widetilde{M}_0$ 满足 $z = -z_0 &lt; 0$，三点均在 $\overline{\Omega}$ 外，故后三项在 $\Omega$ 内调和；</li>
+                  <li>底面 $D$（$z = 0$）：$|M - M_0| = |M - \widetilde{M}_0|$ 且 $|M - M_1| = |M - \widetilde{M}_1|$，一、三项与二、四项两两抵消，$G\big|_D = 0$；</li>
+                  <li>球面 $S_+$（$|M| = R$）：由反演相似性有 $\dfrac{|M - M_0|}{|M - M_1|} = \dfrac{|M - \widetilde{M}_0|}{|M - \widetilde{M}_1|} = \dfrac{|M_0|}{R}$，一、二项与三、四项两两抵消，$G\big|_{S_+} = 0$。</li>
+                </ul>
               </li>
             </ul>
           </div>

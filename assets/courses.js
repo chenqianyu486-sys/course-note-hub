@@ -128,8 +128,8 @@ window.COURSE_HUB_CATALOG = [
     title: "偏微分方程 课程笔记",
     shortTitle: "偏微分方程 笔记",
     path: "notes/pde.html",
-    date: "2026-12-19",
-    summary: "莱布尼茨公式、二阶线性 PDE 分类与化标准型、行波法与延拓法、分离变量法与 S-L 固有值、ODE 级数解与 Frobenius 定理、Bessel/Legendre 方程、Fourier 积分变换与热核公式，附五次作业精选 12 题解答",
+    date: "2026-12-21",
+    summary: "莱布尼茨公式、二阶线性 PDE 分类与化标准型、行波法与延拓法、分离变量法与 S-L 固有值、ODE 级数解与 Frobenius 定理、Bessel/Legendre 方程、Fourier 积分变换与热核公式、格林函数法与镜像法，附六次作业精选 14 题解答",
     sections: [
       { label: "1 微积分基础", hash: "#sec-1" },
       { label: "2 叠加原理与化标准型", hash: "#sec-2" },
@@ -138,7 +138,8 @@ window.COURSE_HUB_CATALOG = [
       { label: "5 常微分方程的级数解", hash: "#sec-5" },
       { label: "6 Bessel 方程与 Legendre 方程", hash: "#sec-6" },
       { label: "7 Fourier 积分变换法", hash: "#sec-7" },
-      { label: "8 作业精选", hash: "#sec-8" }
+      { label: "8 格林函数法", hash: "#sec-8" },
+      { label: "9 作业精选", hash: "#sec-9" }
     ]
   },
   {
